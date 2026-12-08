@@ -43,7 +43,7 @@ node gate/check.mjs gate/examples/candidate-bad.json  gate/examples/source.txt  
 node gate/check.mjs gate/examples/candidate-good.json gate/examples/source.txt   # ✅ 게시 가능
 ```
 
-내 후보를 검사하려면 `gate/examples/` 의 JSON 형식(`excerpt`·`verdict`·`article`·`src`)으로 후보를 쓰고, 출처 본문을 텍스트 파일로 저장해 같은 명령에 넣습니다.
+내 후보를 검사하려면 `gate/examples/`(가상 예시 입력) 의 JSON 형식(`excerpt`·`verdict`·`article`·`src`)으로 후보를 쓰고, 출처 본문을 텍스트 파일로 저장해 같은 명령에 넣습니다.
 
 ## 스킬 다시 쓰기 (Hermes)
 
