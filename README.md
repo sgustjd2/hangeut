@@ -29,7 +29,7 @@ Hermes 수집·초안 (skills/hangeut-run, -write, -shops)
 필요한 것: Node.js 18 이상(게이트), Python 3(사이트 미리 보기). API 키 없이 실행됩니다.
 
 ```bash
-git clone <이 저장소 주소> hangeut-public && cd hangeut-public
+git clone https://github.com/sgustjd2/hangeut.git && cd hangeut
 
 # 1) 사이트 띄우기 → http://localhost:8000/today.html
 python3 -m http.server 8000 -d site
