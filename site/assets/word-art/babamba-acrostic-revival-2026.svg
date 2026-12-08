@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240">
+  <rect width="320" height="240" fill="#fdfcf8"/>
+  <style>
+    .ink {
+      fill: none;
+      stroke: #1c1c1c;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .detail { stroke-width: .85; }
+    .paper { fill: #fdfcf8; }
+    .slips {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: rustle 6s ease-in-out infinite;
+    }
+    .pop {
+      transform-box: fill-box;
+      transform-origin: 50% 90%;
+      animation: sway 6s ease-in-out infinite;
+    }
+    @keyframes rustle {
+      0%, 100% { transform: rotate(0deg); }
+      35% { transform: rotate(-1deg); }
+      65% { transform: rotate(1deg); }
+    }
+    @keyframes sway {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(3deg); }
+    }
+    @media (prefers-reduced-motion: reduce){ * { animation: none !important } }
+  </style>
+
+  <g class="ink">
+    <path class="detail" d="M51 190 Q159 193 269 189"/>
+    <g class="slips">
+      <path class="paper" d="M62 59 Q99 57 136 59 L135 82 Q99 80 62 83 Z"/>
+      <path class="paper" d="M62 95 Q99 93 136 95 L135 118 Q99 116 62 119 Z"/>
+      <path class="paper" d="M62 131 Q99 129 136 131 L135 154 Q99 152 62 155 Z"/>
+      <path class="detail" d="M72 70 Q87 69 100 70 M106 70 Q116 69 124 70
+        M72 106 Q85 105 94 106 M101 106 Q114 105 124 106
+        M72 142 Q84 141 99 142 M106 142 Q116 141 124 142"/>
+    </g>
+
+    <path class="detail" d="M145 71 Q171 73 181 100
+      M145 107 Q166 107 181 107
+      M145 143 Q170 141 181 114"/>
+    <path d="M177 103 Q181 107 185 107 Q181 111 177 112"/>
+
+    <g class="pop">
+      <path class="paper" d="M214 151 L214 177 Q218 185 223 177 L223 151 Z"/>
+      <path fill="#b8735d" d="M198 145 Q197 120 198 92
+        Q199 69 218 67 Q237 68 239 92 L239 145
+        Q238 153 231 154 L206 154 Q199 153 198 145 Z"/>
+      <path class="detail" d="M205 93 Q204 111 205 135
+        M231 91 Q233 108 232 128"/>
+      <path class="detail" d="M208 149 Q218 150 229 149"/>
+    </g>
+
+    <path class="detail" d="M247 76 l5 -5 M251 86 l7 -1 M244 67 l1 -7"/>
+    <path class="detail" d="M190 163 Q218 167 246 162"/>
+  </g>
+</svg>

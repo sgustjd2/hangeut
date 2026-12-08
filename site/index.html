@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#172540" />
+<title>한끗 — 요즘 유행 번역소 | 광고야 진짜야?</title>
+<meta name="description" content="스크롤을 내리며 보는 한끗 소개. 유행어와 SNS 맛집 후기를 번역하고, 광고 의심도와 후기 신뢰도를 따로 재는 방법을 에이전트·코드·사람의 흐름으로 보여 줍니다." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="한끗" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="한끗 스토리 — 요즘 유행, 광고야 진짜야?" />
+<meta property="og:description" content="스크롤로 보는 한끗: 번역, 광고 판별, 에이전트 흐름." />
+<link rel="canonical" href="https://az2mz.vercel.app/" />
+<meta property="og:url" content="https://az2mz.vercel.app/" />
+<meta property="og:image" content="https://az2mz.vercel.app/og.png" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebSite","@id":"https://az2mz.vercel.app/#website","url":"https://az2mz.vercel.app/","name":"한끗","alternateName":["AZ와 MZ는 한 끗 차이","az2mz"],"inLanguage":"ko-KR","description":"요즘 유행(밈·신조어·음식·디저트·핫플)을 1분에 번역하고, SNS 맛집이 광고인지 실제 후기인지 나눠 보는 트렌드 번역소.","publisher":{"@id":"https://az2mz.vercel.app/#org"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://az2mz.vercel.app/today.html?q={search_term_string}"},"query-input":"required name=search_term_string"}},
+ {"@type":"Organization","@id":"https://az2mz.vercel.app/#org","name":"한끗","url":"https://az2mz.vercel.app/","logo":"https://az2mz.vercel.app/icon-512.png"}
+]}
+</script>
+<link rel="icon" href="favicon.ico?v=char1" sizes="16x16 32x32 48x48" />
+<link rel="icon" type="image/png" href="icon-192.png?v=char1" sizes="192x192" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=char1" />
+<link rel="stylesheet" href="assets/styles.css?v=font1-20261208" />
+<link rel="stylesheet" href="assets/fun.css?v=mob1-20261207" />
+<link rel="stylesheet" href="assets/story.css?v=mob2-20261207" />
+</head>
+<body class="sty">
+<a class="skip-link" href="#sty-end">끝으로 건너뛰기</a>
+
+<header class="sty-bar">
+  <a class="sty-logo" href="index.html" aria-label="한끗 소개 첫 화면"><img src="assets/char/head.webp" alt="" width="31" height="30">한<b>끗</b></a>
+  <nav class="sty-dots" id="styDots" aria-label="장면 이동"></nav>
+  <a class="sty-home" href="today.html">서비스 열기</a>
+</header>
+<div class="sty-progress" aria-hidden="true"><i id="styProg"></i></div>
+
+<main id="styMain">
+
+  <!-- 0. 첫 장면 -->
+  <section class="sty-scene sty-hero" id="s0" data-title="시작" aria-labelledby="h0">
+    <div class="sty-chips" aria-hidden="true">
+      <span class="sty-chip c1">#내돈내산</span><span class="sty-chip c2">#협찬</span><span class="sty-chip c3">#웨이팅</span>
+      <span class="sty-chip c4">#체험단</span><span class="sty-chip c5">#또갈집</span><span class="sty-chip c6">#광고?</span>
+    </div>
+    <div class="sty-hero-in">
+      <p class="sty-kicker">트렌드 번역소 한끗</p>
+      <h1 id="h0">요즘 유행,<br><em>광고야 진짜야?</em></h1>
+      <p class="sty-sub">뜻은 쉽게, 후기는 따로따로 재서 보여 드려요.</p>
+      <a class="sty-hero-cta" href="today.html">오늘의 한끗 보기</a>
+    </div>
+    <img class="sty-mascot hero-m" src="assets/char/hero.webp" alt="" width="120" height="131">
+    <div class="sty-cue" aria-hidden="true"><span>아래로 내려 보세요</span><i></i></div>
+  </section>
+
+  <!-- 여정: 요즘 말 구름 사이로 올라간다. 층마다 속도가 달라 깊이가 생긴다 -->
+  <section class="sty-scene sty-track sty-jy" id="sW" data-title="요즘 말" data-steps="3" style="--h:520vh" aria-labelledby="hW">
+    <div class="sty-pin jy-pin">
+      <h2 class="sty-sr" id="hW">요즘 유행하는 말과 트렌드</h2>
+      <div class="jy-sky" aria-hidden="true"></div>
+      <div class="jy-stars" aria-hidden="true"></div>
+      <div class="jy-layer jy-far" id="jyFar" aria-hidden="true"></div>
+      <div class="jy-layer jy-mid" id="jyMid" aria-hidden="true"></div>
+      <img class="sty-mascot jy-m" src="assets/char/mz.webp" alt="" width="120" height="146">
+      <div class="jy-layer jy-near" id="jyNear" aria-hidden="true"></div>
+      <div class="jy-cap">
+        <p class="sty-step"><span>이 말,</span><span>무슨 뜻이에요?</span></p>
+        <p class="sty-step"><span>맛집 후기는</span><span><mark>광고</mark>인지 알 수 없고</span></p>
+        <p class="sty-step"><span>그래서 한끗이</span><span>하나씩 <mark>재 드려요</mark></span></p>
+      </div>
+      <div class="sty-ticks" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <!-- 1. 문제 -->
+  <section class="sty-scene sty-track" id="s1" data-title="문제" data-steps="3" style="--h:340vh" aria-labelledby="h1">
+    <div class="sty-pin sty-navy">
+      <h2 class="sty-sr" id="h1">한끗이 푸는 문제</h2>
+      <div class="sty-steps">
+        <p class="sty-step big"><span>처음 듣는 유행어,</span><span>어디서 찾아봐야 할지 <mark>막막하고</mark></span></p>
+        <p class="sty-step big"><span>맛집 후기에는</span><span><mark>광고</mark>가 섞여 있어</span><span>믿기 어렵고</span></p>
+        <p class="sty-step big"><span>그래서 한끗이</span><span><mark>뜻 · 단계 · 광고 여부 · 근거</mark>를</span><span>한 화면에 번역합니다</span></p>
+      </div>
+      <div class="sty-ticks" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <!-- 검색 장면: 쳐서 → 누르면 → 한 화면에 -->
+  <section class="sty-scene sty-track" id="sA" data-title="검색" data-steps="4" style="--h:440vh" aria-labelledby="hA">
+    <div class="sty-pin sty-paper">
+      <div class="act">
+        <h2 class="sty-h" id="hA">궁금한 말, 그냥 쳐 보세요</h2>
+        <div class="act-stage" aria-label="검색 예시 화면">
+          <div class="act-box">
+            <svg class="act-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg>
+            <span class="act-q" id="aQ"></span><i class="act-caret" aria-hidden="true"></i>
+            <button class="act-btn" type="button" tabindex="-1" aria-hidden="true">검색<span class="act-rp r1"></span><span class="act-rp r2"></span></button>
+          </div>
+          <div class="act-results" id="aRes"></div>
+          <div class="act-toast" aria-hidden="true">뜻 · 단계 · 근거가 한 번에</div>
+        </div>
+        <div class="sty-flowcap act-cap">
+          <p>궁금한 말이 생기면</p>
+          <p>검색창에 그대로 치고</p>
+          <p>한 번 누르면</p>
+          <p>뜻과 유행 단계, 근거 출처까지 한 화면에 나와요</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 후기 훑기 -->
+  <section class="sty-scene sty-track" id="s2" data-title="광고 판별" data-steps="4" style="--h:420vh" aria-labelledby="h2">
+    <div class="sty-pin sty-paper">
+      <div class="sty-split">
+        <div class="sty-copy">
+          <h2 id="h2" class="sty-h">광고인지 진짜인지,<br>점수 <mark>두 개</mark>로 따로 재요</h2>
+          <ol class="sty-caps">
+            <li>후기 문장부터 훑어요</li>
+            <li>광고 의심도를 재고</li>
+            <li>후기 신뢰도를 따로 재요</li>
+            <li>합치지 않고 둘 다 보여 드려요</li>
+          </ol>
+        </div>
+        <div class="sty-demo" aria-label="후기 분석 예시">
+          <div class="sty-paperx">
+            <span class="sty-tag">예시 후기</span>
+            <p>오늘 다녀온 카페 후기예요</p>
+            <p class="key"><i></i><span>업체에서 <b>제공받아</b> 작성했어요</span></p>
+            <p>분위기가 정말 좋았어요</p>
+            <span class="sty-found">대가성 문구 발견</span>
+          </div>
+          <div class="sty-meters">
+            <div class="sty-meter ad"><span>광고 의심</span><b data-to="0" id="mAd">0</b><i><u></u></i></div>
+            <div class="sty-meter tr"><span>후기 신뢰</span><b data-to="0" id="mTr">0</b><i><u></u></i></div>
+            <p class="sty-note" id="mNote">최근 분석 결과 · 추정치</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 브릿지: 한 문장 -->
+  <section class="sty-scene sty-bridge" id="sBr" data-prog data-title="한 끗 차이" aria-labelledby="hBr">
+    <img class="sty-mascot bridge-m" src="assets/char/search.webp" alt="" width="128" height="147">
+    <p class="sty-kicker">한끗이 하는 일</p>
+    <h2 id="hBr" class="sty-big"><span>AZ와 MZ는</span><span><mark>한 끗</mark> 차이</span></h2>
+    <p class="sty-sub">서로 다른 말을, 서로 믿을 수 있게.</p>
+  </section>
+
+  <!-- 3. 에이전트 흐름 -->
+  <section class="sty-scene sty-track" id="s3" data-title="에이전트 흐름" data-steps="5" style="--h:520vh" aria-labelledby="h3">
+    <div class="sty-pin sty-navy">
+      <h2 class="sty-h light" id="h3">AI가 모으고, 코드가 검증하고,<br>사람이 승인합니다</h2>
+      <div class="sty-flow">
+        <div class="sty-rail" aria-hidden="true"><i class="fill"></i><b class="dot"></b></div>
+        <ol class="sty-nodes">
+          <li class="k-ai"><span class="n">1</span><b>수집 · 분석</b><small>에이전트 팀</small></li>
+          <li class="k-ai"><span class="n">2</span><b>의심 검증</b><small>에이전트 팀</small></li>
+          <li class="k-co"><span class="n">3</span><b>코드 게이트</b><small>스크립트</small></li>
+          <li class="k-hu"><span class="n">4</span><b>사람 승인</b><small>보류된 것만</small></li>
+          <li class="k-co"><span class="n">5</span><b>게시 · 재판정</b><small>매일 자동</small></li>
+        </ol>
+      </div>
+      <div class="sty-flowcap">
+        <p>하루 3번, 슬롯마다 다른 분야를 수집하고 분석해요</p>
+        <p>최신성과 출처를 독립적으로 다시 확인해요</p>
+        <p>수치·매체명이 출처 본문에 있는지 문자열로 대조해요</p>
+        <p>못 채운 것만 사람이 보고 게시·버리기를 정해요</p>
+        <p>정적 페이지로 배포하고, 매일 유행 단계를 다시 판정해요</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 게이트 장면: 대조 → 통과 / 보류 → 사람 -->
+  <section class="sty-scene sty-track" id="sB" data-title="근거 대조" data-steps="5" style="--h:520vh" aria-labelledby="hB">
+    <div class="sty-pin sty-paper">
+      <div class="act">
+        <h2 class="sty-h" id="hB">서술의 수치는<br>출처 본문과 먼저 대조해요</h2>
+        <div class="act-stage act-gate" aria-label="근거 대조 예시">
+          <span class="act-eg">예시</span>
+          <div class="gate-row g1">
+            <p class="claim"><span>‘12월 3일 멜론 차트 195위’</span></p>
+            <svg class="gate-line" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6H114" pathLength="1"/><path d="M108 1l7 5-7 5" pathLength="1"/></svg>
+            <p class="src">…12월 3일 <mark>멜론 일간 차트 195위</mark>를 기록…</p>
+            <i class="verdict ok" aria-label="통과">✓</i>
+          </div>
+          <div class="gate-row g2">
+            <p class="claim"><span>‘이용자 3천만 명 돌파’</span></p>
+            <svg class="gate-line" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6H114" pathLength="1"/><path d="M108 1l7 5-7 5" pathLength="1"/></svg>
+            <p class="src miss">…본문에 이 수치가 없음…</p>
+            <i class="verdict no" aria-label="보류">✕</i>
+            <span class="hold-stamp" aria-hidden="true">보류</span>
+          </div>
+          <div class="gate-human">
+            <span class="gh-k">사람이 보고 결정</span>
+            <button class="act-btn ghost" type="button" tabindex="-1" aria-hidden="true">게시</button>
+            <button class="act-btn drop" type="button" tabindex="-1" aria-hidden="true">버리기<span class="act-rp r1"></span><span class="act-rp r2"></span></button>
+          </div>
+          <div class="act-toast" aria-hidden="true">결정은 기록으로 남아요</div>
+        </div>
+        <div class="sty-flowcap act-cap">
+          <p>서술에 나온 수치를 뽑아서</p>
+          <p>출처 본문에 있는지 문자열로 대조하고</p>
+          <p>있으면 통과, 없으면 자동 보류해요</p>
+          <p>보류된 것은 사람이 따로 보고</p>
+          <p>게시할지 버릴지 정해요</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 분야 -->
+  <section class="sty-scene sty-cats" id="s5" data-title="분야" aria-labelledby="h5">
+    <h2 class="sty-h light" id="h5">일곱 가지 분야를<br>색으로 나눠 봐요</h2>
+    <ul class="sty-catlist" id="styCats"></ul>
+  </section>
+
+  <!-- 6. 끝 -->
+  <section class="sty-scene sty-end" id="sty-end" data-prog data-title="시작하기" aria-labelledby="h6">
+    <img class="sty-mascot end-m" src="assets/char/cheer.webp" alt="" width="112" height="117">
+    <p class="sty-kicker">AZ와 MZ는 한 끗 차이</p>
+    <h2 id="h6" class="sty-big">지금 확인해 보세요</h2>
+    <div class="sty-cta">
+      <a href="list.html?type=ad">광고 분석 보기</a>
+      <a href="list.html?type=trend">요즘 트렌드 보기</a>
+      <a href="today.html">오늘의 한끗 보기</a>
+      <a href="about.html">작동 방식 보기</a>
+    </div>
+    <p class="sty-foot">모든 점수는 공개 정보 기반 추정치이며 확정 판정이 아닙니다.</p>
+  </section>
+
+</main>
+
+<script src="assets/metrics-config.js?v=sb1-20261207"></script>
+<script src="assets/metrics.js?v=sb1-20261207" defer></script>
+<script src="data/trends.js"></script>
+<script src="assets/app.js?v=fix17-20261208"></script>
+<script src="assets/story.js?v=tone1-20261207"></script>
+</body>
+</html>

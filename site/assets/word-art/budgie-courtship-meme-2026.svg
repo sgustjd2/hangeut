@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240">
+  <rect width="320" height="240" fill="#fdfcf8"/>
+  <style>
+    .ink { fill: none; stroke: #1c1c1c; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .fine { fill: none; stroke: #1c1c1c; stroke-width: .85; stroke-linecap: round; stroke-linejoin: round; }
+    .paper { fill: #fdfcf8; stroke: #1c1c1c; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .suitor { transform-box: fill-box; transform-origin: 50% 90%; animation: bow 5.5s ease-in-out infinite; }
+    .heart { transform-box: fill-box; transform-origin: center; animation: flutter 5.5s ease-in-out infinite; }
+    @keyframes bow {
+      0%, 12%, 46%, 100% { transform: rotate(0deg); }
+      24%, 32% { transform: rotate(12deg); }
+      39% { transform: rotate(-3deg); }
+      62%, 70% { transform: rotate(8deg); }
+      80% { transform: rotate(0deg); }
+    }
+    @keyframes flutter {
+      0%, 15%, 100% { opacity: .35; transform: translateY(3px) scale(.9); }
+      30%, 65% { opacity: 1; transform: translateY(-3px) scale(1); }
+      85% { opacity: .45; transform: translateY(-6px) scale(.92); }
+    }
+    @media (prefers-reduced-motion: reduce){ * { animation: none !important } }
+  </style>
+
+  <g class="ink">
+    <path d="M63 176 Q157 179 256 175"/>
+    <path d="M76 181 Q156 183 244 180" class="fine"/>
+    <path d="M96 178 Q91 190 88 198 M222 177 Q228 189 231 197"/>
+  </g>
+
+  <g class="suitor">
+    <path class="paper" d="M119 146 Q105 152 90 164 Q103 160 115 158 Q105 169 98 174 Q115 169 130 159"/>
+    <path fill="#a8b9a0" stroke="#1c1c1c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+      d="M114 140 Q111 125 119 116 Q125 110 133 111 Q132 99 141 94 Q151 89 158 97 Q165 104 163 114 Q160 120 154 122 Q162 132 159 146 Q157 160 145 165 Q132 170 121 161 Q115 155 114 140 Z"/>
+    <path class="paper" d="M160 104 Q169 104 172 111 Q169 117 161 117 Q165 112 160 110"/>
+    <path class="ink" d="M139 94 Q137 88 141 84 M143 93 Q145 86 149 85"/>
+    <path class="ink" d="M121 133 Q129 123 139 127 Q147 131 145 141 Q141 152 128 155"/>
+    <path class="fine" d="M125 137 Q130 131 136 132 M126 142 Q131 137 137 137 M129 147 Q134 143 139 143"/>
+    <path class="ink" d="M129 164 Q129 171 125 176 M143 165 Q144 171 141 176 M121 176 Q125 173 129 176 M137 176 Q141 173 146 176"/>
+  </g>
+
+  <g>
+    <path class="paper" d="M197 153 Q210 159 222 169 Q211 166 202 163 Q209 170 214 175 Q201 171 190 163"/>
+    <path class="paper" d="M182 116 Q175 109 177 100 Q178 90 188 88 Q198 87 202 97 Q205 105 201 112 Q211 122 211 138 Q211 154 200 163 Q189 170 177 163 Q168 156 168 142 Q168 126 182 116 Z"/>
+    <path fill="#d0a09a" stroke="#1c1c1c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+      d="M179 99 Q170 100 168 107 Q170 112 178 112 Q175 107 180 106"/>
+    <path class="ink" d="M188 89 Q189 82 185 79 M192 89 Q195 83 199 83"/>
+    <path class="ink" d="M202 128 Q195 122 188 128 Q181 135 185 145 Q189 153 199 155"/>
+    <path class="fine" d="M199 133 Q194 129 190 133 M200 139 Q195 135 190 139 M200 145 Q196 142 192 144"/>
+    <path class="ink" d="M181 164 Q181 172 178 176 M194 165 Q195 172 192 176 M174 176 Q178 173 183 176 M188 176 Q192 173 197 176"/>
+  </g>
+
+  <g class="heart">
+    <path fill="#d0a09a" stroke="#1c1c1c" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"
+      d="M166 82 Q154 74 158 68 Q162 63 167 70 Q172 63 177 68 Q181 75 166 82 Z"/>
+  </g>
+
+  <g>
+    <path class="ink" d="M71 148 Q70 160 67 176 M71 148 Q75 161 78 176"/>
+    <path class="paper" d="M56 126 Q56 123 60 123 L80 123 Q84 123 84 127 L84 144 Q84 148 80 148 L60 148 Q56 148 56 144 Z"/>
+    <circle cx="69.5" cy="135.5" r="7" class="ink"/>
+    <circle cx="69.5" cy="135.5" r="3.5" class="fine"/>
+    <path class="paper" d="M84 130 L92 126 Q94 125 94 128 L94 143 Q94 145 92 144 L84 140 Z"/>
+    <path class="fine" d="M60 127 L63 127"/>
+  </g>
+</svg>

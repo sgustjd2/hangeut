@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#151a23" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="noindex" />
+<title>분석 요청 — 한끗</title>
+<meta name="description" content="한끗이 아직 다루지 않은 트렌드나 맛집·가게를 분석해 달라고 요청하는 게시판입니다." />
+<link rel="icon" href="favicon.ico?v=char1" sizes="16x16 32x32 48x48" />
+<link rel="icon" type="image/png" href="icon-192.png?v=char1" sizes="192x192" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=char1" />
+<link rel="manifest" href="site.webmanifest" />
+<link rel="stylesheet" href="assets/styles.css?v=font1-20261208" />
+<link rel="stylesheet" href="assets/fun.css?v=mob1-20261207" />
+<link rel="stylesheet" href="assets/social.css?v=type1-20261208" />
+</head>
+<body class="app-redesign fit-page">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <div data-mast></div>
+  <main class="wrap" id="main" tabindex="-1">
+    <div class="account req">
+    <section class="surface req-hero" aria-labelledby="req-h">
+      <img class="req-mascot" src="assets/char/search.webp" alt="" width="96" height="96" decoding="async" />
+      <span class="acc-brand">한<b>끗</b> 커뮤니티</span>
+      <h1 id="req-h">분석 요청</h1>
+      <p>한끗에 아직 없는 트렌드나 맛집·가게를 알려 주세요. 운영자가 읽고 분석이 끝나면 여기서 바로 열어 볼 수 있어요.</p>
+      <ol class="req-steps" aria-label="처리 순서">
+        <li><span class="req-step-n">1</span>접수</li>
+        <li><span class="req-step-n">2</span>검토 중</li>
+        <li><span class="req-step-n">3</span>분석 완료</li>
+      </ol>
+    </section>
+    <section class="surface acc-card" id="reqForm" aria-labelledby="req-new-h">
+      <h2 id="req-new-h">새 요청</h2>
+      <div class="req-slot"></div>
+    </section>
+    <section class="surface acc-card" id="reqBoard" aria-labelledby="req-list-h">
+      <h2 id="req-list-h">요청 목록</h2>
+      <p class="muted req-rule">목록은 누구나 볼 수 있어요. 분석이 어려운 요청은 ‘분석 어려움’으로 바뀌고, 광고·도배 요청은 운영자가 가려요.</p>
+      <ul class="cmt-list req-list fit-scroll" aria-live="polite"></ul>
+      <button class="btn block req-more" type="button" hidden>더 보기</button>
+    </section>
+    </div>
+    <footer class="site"><a class="fwm footer-brand" href="index.html" aria-label="한끗 소개 첫 화면">한<b>끗</b></a><div class="footer-copy">AZ와 MZ는 한 끗 차이 · 트렌드 번역소<br><a href="privacy.html">개인정보 처리방침</a></div></footer>
+  </main>
+
+<script src="assets/metrics-config.js?v=sb1-20261207"></script>
+<script src="assets/metrics.js?v=sb1-20261207" defer></script>
+<script src="data/trends.js"></script>
+<script src="assets/app.js?v=fix17-20261208"></script>
+<script src="assets/supabase-config.js?v=cm2-20261208"></script>
+<script src="assets/social.js?v=cm19-20261208"></script>
+<script>
+  H.boot();
+  const S = H.social, $ = (s) => H.q(s);
+  const KIND = { trend: '트렌드', place: '맛집·가게' };
+  const STATUS = { open: ['접수', ''], picked: ['검토 중', 'is-picked'], done: ['분석 완료', 'is-done'], declined: ['분석 어려움', 'is-declined'] };
+  const list = $('.req-list'), more = $('.req-more');
+  let page = 0;
+
+  if (!S.enabled) {
+    document.querySelectorAll('#reqForm,#reqBoard').forEach((el) => el.remove());   // 머리 카드는 두고 준비 중 안내만
+    $('.req').insertAdjacentHTML('beforeend', `<div class="empty"><h3>요청 게시판을 준비하고 있어요</h3><p>회원 기능을 열면 함께 열려요.</p><a class="btn primary" href="today.html">오늘의 한끗 보기</a></div>`);
+  } else {
+    const row = (r) => {
+      const mine = S.user && r.user_id === S.user.id;
+      const [label, cls] = STATUS[r.status] || STATUS.open;
+      const nick = (r.profiles && r.profiles.nickname) || '알 수 없음';
+      // 링크는 http(s) 만 그린다(DB 도 같은 규칙). 사용자 글이므로 ugc nofollow
+      const link = /^https?:\/\//i.test(r.link || '') ? `<a class="req-link" href="${H.esc(r.link)}" target="_blank" rel="ugc nofollow noopener noreferrer">${H.esc(r.link)}</a>` : '';
+      const done = r.status === 'done' && r.trend_id ? `<a class="req-go" href="/trend/${encodeURIComponent(r.trend_id)}.html">분석 보러 가기</a>` : '';
+      const act = mine && r.status === 'open' ? '<button class="cmt-act req-del" type="button">삭제</button>' : '';
+      return `<li class="cmt req-item${r.is_hidden ? ' is-hidden' : ''}" data-id="${r.id}">
+        <div class="cmt-head"><span class="req-kind">${KIND[r.kind] || ''}</span><span class="req-status ${cls}">${label}</span>${act}</div>
+        <p class="req-title">${H.esc(r.title)}</p>
+        ${r.note ? `<p class="cmt-body">${H.esc(r.note)}</p>` : ''}${link}${done}
+          ${r.answer && r.status !== 'open' ? `<p class="req-answer"><b>한끗 답변</b> ${H.esc(r.answer)}</p>` : ''}
+        ${r.is_hidden ? '<p class="cmt-hidden-note">운영자가 가린 요청이에요. 다른 사람에게는 보이지 않아요.</p>' : ''}
+        <div class="req-meta"><b class="cmt-nick">${H.esc(nick)}</b> · <time datetime="${H.esc(r.created_at)}">${S.fmtTime(r.created_at)}</time></div></li>`;
+    };
+    const bindDelete = () => list.querySelectorAll('.req-del:not([data-bound])').forEach((b) => {
+      b.dataset.bound = '1';
+      b.addEventListener('click', async () => {
+        if (!await S.ask({ title: '요청을 삭제할까요?', body: '삭제한 요청은 되돌릴 수 없어요.', ok: '삭제', danger: true })) return;
+        b.disabled = true;
+        try { await S.removeRequest(Number(b.closest('.req-item').dataset.id)); await load(true); $('#req-list-h').tabIndex = -1; $('#req-list-h').focus(); H.toast('요청을 삭제했어요'); }
+        catch (e) { b.disabled = false; H.toast(S.msg(e)); }
+      });
+    });
+    const load = async (reset) => {
+      if (reset) page = 0;
+      let rows;
+      try { rows = await S.listRequests(page); }
+      catch (e) {
+        // '더 보기' 실패: 이미 보이는 목록은 두고 쪽 번호만 되돌린다(다시 누를 수 있게)
+        if (page > 0) { page -= 1; H.toast(S.msg(e)); return; }
+        list.innerHTML = `<li class="cmt-empty">${H.esc(S.msg(e))}</li>`; more.hidden = true; return;
+      }
+      const hasMore = rows.length > S.REQ_PAGE; rows = rows.slice(0, S.REQ_PAGE);
+      const html = rows.map(row).join('');
+      if (page === 0) list.innerHTML = html || '<li class="cmt-empty">아직 요청이 없어요. 첫 요청을 남겨 주세요.</li>';
+      else list.insertAdjacentHTML('beforeend', html);
+      more.hidden = !hasMore; bindDelete();
+    };
+    more.addEventListener('click', async () => {
+      more.disabled = true; page += 1;
+      const before = list.children.length; await load(false); more.disabled = false;
+      const first = list.children[before]; if (first) { first.tabIndex = -1; first.focus(); }   // 새로 붙은 첫 요청으로 초점
+    });
+
+    const drawForm = () => {
+      const slot = $('.req-slot');
+      if (!S.user) {
+        slot.innerHTML = `<a class="cmt-gate" href="${H.esc(S.loginHref('reqForm'))}"><span class="cmt-gate-ph">어떤 트렌드·가게를 분석해 드릴까요?</span><span class="cmt-gate-cta">로그인하고 요청하기</span></a>`;
+        return;
+      }
+      slot.innerHTML = `<form class="req-form" novalidate>
+          <fieldset class="req-kinds"><legend class="sr-only">종류</legend>
+            <label><input type="radio" name="kind" value="trend" checked> 트렌드</label>
+            <label><input type="radio" name="kind" value="place"> 맛집·가게</label></fieldset>
+          <div class="field"><label for="req-title">무엇을 분석할까요?</label>
+            <input id="req-title" name="title" maxlength="80" required placeholder="예: 두바이 쫀득쿠키, 성수 ○○베이커리" aria-describedby="req-err"></div>
+          <div class="field"><label for="req-link">참고 링크 <span class="opt">(선택)</span></label>
+            <input id="req-link" name="link" type="url" inputmode="url" maxlength="500" placeholder="https://…" aria-describedby="req-err"></div>
+          <div class="field"><label for="req-note">궁금한 점 <span class="opt">(선택)</span></label>
+            <textarea id="req-note" name="note" rows="3" maxlength="500" placeholder="광고인지 궁금해요, 요즘도 유행인가요? 같은 질문을 적어 주세요"></textarea></div>
+          <p class="err" id="req-err" role="alert"></p>
+          <button class="btn primary block" type="submit">요청 남기기</button>
+          <p class="cmt-as"></p>
+        </form>`;
+      S.myProfile().then((p) => { if (p) S.paintAs(slot.querySelector('.cmt-as'), p.nickname, '공개돼요', 'reqForm'); }, () => {});
+      const f = slot.querySelector('form'), err = $('#req-err'), btn = f.querySelector('[type=submit]');
+      f.addEventListener('input', () => { err.textContent = ''; });
+      f.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const el = f.elements;   // f.title 은 폼의 title 속성이라 elements 로 꺼낸다
+        const title = el.title.value.trim(), link = el.link.value.trim(), note = el.note.value.trim();
+        if (title.length < 2) { err.textContent = '분석할 대상을 두 글자 이상 적어 주세요.'; el.title.focus(); return; }
+        if (link && !/^https?:\/\/\S+$/i.test(link)) { err.textContent = '링크는 http:// 또는 https:// 로 시작해야 해요.'; el.link.focus(); return; }
+        btn.disabled = true;
+        try {
+          await S.addRequest({ kind: el.kind.value, title, link: link || null, note: note || null });
+          f.reset(); await load(true); H.toast('요청을 남겼어요');
+        } catch (x) { err.textContent = S.msg(x); }
+        btn.disabled = false;
+      });
+      // 요청하려다 로그인하고 돌아온 경우(#reqForm): 첫 입력란에 커서
+      // 문서 로드 때 주소 해시(#reqForm)로 스크롤하면서 초점이 풀리므로 로드가 끝난 뒤에 둔다
+      if (location.hash === '#reqForm') {
+        const focusTitle = () => { const t = $('#req-title'); if (t) t.focus(); };
+        if (document.readyState === 'complete') setTimeout(focusTitle); else addEventListener('load', () => setTimeout(focusTitle), { once: true });
+      }
+    };
+
+    S.ready().then(() => { drawForm(); load(true); }, (e) => { list.innerHTML = `<li class="cmt-empty">${H.esc(S.msg(e))}</li>`; });
+  }
+</script>
+</body>
+</html>

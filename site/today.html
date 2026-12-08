@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<script src="assets/vt.js?v=cards2-20261128"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#151a23" media="(prefers-color-scheme: dark)" />
+<title>오늘의 한끗 — 요즘 유행·맛집 광고 분석 | 한끗</title>
+<meta name="description" content="SNS에서 자주 보이는 맛집·디저트가 광고인지 실제 후기인지 분석하는 트렌드 번역소. 광고 의심도·후기 신뢰도·만족도를 따로 보여줍니다. 추정치이며 확정 판정이 아닙니다." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="한끗" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="한끗 — 요즘 유행 번역소 | MZ 신조어 뜻·맛집 광고일까 진짜일까" />
+<meta property="og:description" content="SNS 맛집·디저트의 광고 의심도, 후기 신뢰도, 만족도를 따로 보는 트렌드 번역소." />
+<link rel="canonical" href="https://az2mz.vercel.app/today.html" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CollectionPage","@id":"https://az2mz.vercel.app/today.html#page","url":"https://az2mz.vercel.app/today.html","name":"오늘의 한끗","description":"요즘 트렌드와 SNS 맛집·디저트의 광고 의심도·후기 신뢰도를 매일 모아 보는 한끗 서비스 홈. 점수는 추정치입니다.","inLanguage":"ko-KR","isPartOf":{"@type":"WebSite","@id":"https://az2mz.vercel.app/#website","url":"https://az2mz.vercel.app/","name":"한끗"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"한끗","item":"https://az2mz.vercel.app/"},{"@type":"ListItem","position":2,"name":"오늘의 한끗","item":"https://az2mz.vercel.app/today.html"}]}}
+</script>
+<meta property="og:url" content="https://az2mz.vercel.app/today.html" />
+<meta property="og:image" content="https://az2mz.vercel.app/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="한끗 — 요즘 유행, 광고야 진짜야?" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://az2mz.vercel.app/og.png" />
+<meta name="twitter:title" content="한끗 — 요즘 유행 번역소 | MZ 신조어 뜻·맛집 광고일까 진짜일까" />
+<meta name="twitter:description" content="SNS 맛집·디저트의 광고 의심도, 후기 신뢰도, 만족도를 따로 보는 트렌드 번역소." />
+<link rel="icon" href="favicon.ico?v=char1" sizes="16x16 32x32 48x48" />
+<link rel="icon" type="image/png" href="icon-192.png?v=char1" sizes="192x192" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=char1" />
+<link rel="manifest" href="site.webmanifest" />
+<link rel="stylesheet" href="assets/styles.css?v=font1-20261208" />
+
+<link rel="stylesheet" href="assets/fun.css?v=mob1-20261207" />
+<link rel="stylesheet" href="assets/char.css?v=fix17-20261208" />
+<link rel="stylesheet" href="assets/social.css?v=cm19-20261208" />
+<link rel="stylesheet" href="assets/reel.css?v=reel10-20261207" />
+</head>
+<body class="home-redesign app-redesign">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <div data-mast></div>
+  <main class="wrap home-content" id="main" tabindex="-1">
+    <div class="home-intro" id="homeIntro">
+
+    <section class="lead">
+      <h1>요즘의 발견, 한끗으로 읽다</h1>
+      <p>새로운 트렌드와 맛집 후기를 살펴보고, 광고 신호와 실제 반응을 나눠 정리합니다.</p>
+      <div class="freshline" id="freshline"></div>
+      <p class="how-line">수집은 에이전트, 검증은 코드, 승인은 사람. <a href="about.html">작동 방식 보기<span aria-hidden="true"> →</span></a></p>
+      <form class="home-search" id="homeSearch" role="search" autocomplete="off" novalidate>
+        <label class="hs-sr" for="q">트렌드·맛집 검색</label>
+        <input id="q" name="q" type="search" placeholder="두바이, 탕후루, 맛집… 궁금한 말 검색" enterkeyhint="search" />
+        <button type="button" class="hs-clear" id="qClear" aria-label="검색어 지우기" hidden><span aria-hidden="true">×</span></button>
+      </form>
+      <div class="hs-suggest" id="qSuggest" role="group" aria-label="추천 검색어"></div>
+    </section>
+
+    <section class="reel" id="reel" aria-label="한끗 소개 모션그래픽" hidden></section>
+
+    <article class="featured surface" id="featured"></article>
+    </div>
+
+    <section class="home-section surface hs-results" id="qResults" aria-live="polite" hidden></section>
+
+    <div class="home-grid">
+    <section class="home-section surface" id="rising">
+      <div class="sec-head"><h2>지금 뜨는 한끗</h2><span class="note">상승·피크 단계 · 최신 분석순</span></div>
+      <nav class="rank-list" id="rankList" aria-label="지금 뜨는 한끗"></nav>
+    </section>
+
+    <section class="home-section surface" id="trend">
+      <div class="sec-head"><h2>요즘 트렌드</h2></div>
+      <div class="cat-filter" id="catFilter" role="group" aria-label="카테고리 필터"></div>
+      <div class="feed" id="stripList"></div>
+      <div class="strip-empty" id="stripEmpty" hidden>이 카테고리엔 아직 트렌드가 없어요.</div>
+      <div class="more-row" id="stripMore" hidden></div>
+    </section>
+
+    <section class="home-section surface" id="ad">
+      <div class="sec-head"><h2>최근 광고 분석</h2><a class="sec-link" href="today.html?date=all">수집 기록 <span aria-hidden="true">→</span></a></div>
+      <nav class="feed" id="indexList" aria-label="최근 광고 분석"></nav>
+      <div class="more-row" id="adMore" hidden></div>
+    </section>
+    </div>
+
+    <div class="disc footer-disclaimer"><span>모든 점수는 공개 정보 기반 <b>추정치</b>이며 확정 판정이 아닙니다. 광고 의심도는 "광고일 수 있다"는 가능성일 뿐, 특정 업체의 광고를 단정하지 않습니다.</span></div>
+
+    <footer class="site"><a class="fwm footer-brand" href="index.html" aria-label="한끗 소개 첫 화면">한<b>끗</b></a><div class="footer-copy">AZ와 MZ는 한 끗 차이 · 트렌드 번역소<br>SNS 이미지 무단 사용 없이 링크·자체요약 중심으로 운영합니다.</div></footer>
+  </main>
+
+<script src="assets/metrics-config.js?v=sb1-20261207"></script>
+<script src="assets/metrics.js?v=sb1-20261207" defer></script>
+<script src="data/trends.js"></script>
+<script src="assets/app.js?v=fix17-20261208"></script>
+<script src="assets/supabase-config.js?v=cm2-20261208"></script>
+<script src="assets/social.js?v=cm19-20261208"></script>
+<script src="assets/fun.js?v=cat4-20261207"></script>
+<script src="assets/char.js?v=fix17-20261208" defer></script>
+<script src="assets/reel.js?v=reel8-20261207"></script>
+<script>
+  H.boot();
+  const href = H.detailHref;   // 상세 정적 페이지 주소
+
+  // 🔖 필터 모드: ?tag=X(해시태그) 또는 ?date=YYYY-MM-DD(수집일) → 해당 트렌드만, 나머지 홈 숨김
+  const _tag = H.param('tag');
+  const _date = H.param('date');
+  const collectionRow = (t)=>{
+    const image = H.coverImg(t);
+    const thumb = image
+      ? `<img src="${H.esc(image)}" alt="" width="54" height="54" loading="lazy" referrerpolicy="no-referrer" onload="if(this.naturalWidth<40)this.onerror()" onerror="this.parentNode.classList.add('is-empty');this.remove()"><span class="collection-fallback">${H.esc(String(t.cat||'한끗').slice(0,2))}</span>`
+      : `<span class="collection-fallback" style="display:flex">${H.esc(String(t.cat||'한끗').slice(0,2))}</span>`;
+    const kind = t.type==='신뢰분석' ? '광고 분석' : '트렌드';
+    return `<a class="collection-row" href="${href(t.id)}"><span class="collection-thumb" aria-hidden="true">${thumb}</span><span><span class="collection-meta"><span class="collection-type">${kind}</span><span aria-hidden="true">·</span><span>${H.esc(t.cat||'')}</span>${t.buzz?`<span aria-hidden="true">·</span><span>${H.esc(t.buzz)}</span>`:''}</span><span class="collection-title">${H.esc(t.title)}</span>${H.summary(t)?`<span class="collection-summary">${H.esc(H.summary(t, 120))}</span>`:''}</span></a>`;
+  };
+  if(_tag || _date){
+    const sec = document.createElement('section');
+    sec.className = 'home-section surface';
+    if(_date === 'all'){
+      // 📅 전체 수집 기록 — 날짜별로 묶어 타임라인(최신일 먼저)
+      const g = {};
+      H.TRENDS.forEach(t=>{ const d=t.collectedAt||t.analyzedAt||'미상'; (g[d]=g[d]||[]).push(t); });
+      const dates = Object.keys(g).sort().reverse();
+      sec.innerHTML = `<div class="sec-head"><span class="no">날짜</span><h2>수집 기록</h2><span class="note">${H.TRENDS.length}개 · <a href="today.html" style="color:var(--accent);font-weight:700">← 전체 트렌드</a></span></div>`
+        + dates.map(d=>`<div class="date-group"><div class="date-group-h">${H.esc(H.fmtISO(d))} <span>${g[d].length}개</span></div><div class="collection-list">${g[d].sort((a,b)=>(b.analyzedAt||'').localeCompare(a.analyzedAt||'')).map(collectionRow).join('')}</div></div>`).join('');
+      document.title = `수집 기록 — 한끗`;
+    } else {
+      const matched = _date
+        ? H.TRENDS.filter(t=>(t.collectedAt||t.analyzedAt)===_date)
+        : H.TRENDS.filter(t=>(t.tags||[]).includes(_tag));
+      const head = _date ? `${H.esc(H.fmtISO(_date))} 수집` : `#${H.esc(_tag)}`;
+      sec.innerHTML = `<div class="sec-head"><span class="no">${_date?'날짜':'#'}</span><h2>${head}</h2><span class="note">${matched.length}개 · <a href="today.html" style="color:var(--accent);font-weight:700">← 전체 트렌드</a></span></div>`
+        + (matched.length ? `<div class="collection-list">${matched.map(collectionRow).join('')}</div>` : `<div class="strip-empty" style="display:block">해당 ${_date?'날짜':'태그'}의 트렌드가 없어요. <a href="today.html" style="color:var(--accent)">전체 보기</a></div>`);
+      document.title = `${head} — 한끗`;
+    }
+    const wrap = document.querySelector('#featured').closest('.wrap');  // 본문 wrap (헤더 .wrap 아님)
+    [...wrap.children].forEach(c=>{ if(!c.matches('.footer-disclaimer, footer.site')) c.style.display = 'none'; });
+    wrap.insertBefore(sec, wrap.firstChild);
+  }
+
+  // 오늘 날짜 + 데이터 신선도 (브라우저 시계 기준, 라이브)
+  H.q('#freshline').innerHTML =
+    `분석 ${H.TRENDS.length}건`
+    + (H.generatedAt ? ` · 기준일 ${H.fmtISO(H.generatedAt)}` : '');
+
+  // 오늘의 한끗 = '가장 최근 재확인된' 광고/진짜 분석. 매일 1건씩 재확인되면(recheck-ad) 그게 뜬다.
+  // 같은 날짜가 여럿이면 오늘 날짜 기준으로 회전 → 고정되지 않고 매일 바뀜.
+  const _ana = H.TRENDS.filter(t=>t.type==='신뢰분석');
+  const _newest = _ana.reduce((m,t)=> (t.analyzedAt||'')>m ? (t.analyzedAt||'') : m, '');
+  const _fresh = _ana.filter(t=>(t.analyzedAt||'')===_newest);
+  const _dayIdx = Math.floor(Date.now()/86400000);
+  const f = (_fresh.length ? _fresh[_dayIdx % _fresh.length] : _ana[0]) || H.TRENDS[0];
+  if(!f){ H.q('#featured').innerHTML = '<div class="strip-empty" style="display:block">데이터를 불러오지 못했어요. 잠시 후 다시 열어 주세요.</div>'; }
+  else H.q('#featured').innerHTML = `
+    <a href="${href(f.id)}" aria-label="${H.esc(f.title)} 분석 읽기" style="text-decoration:none;color:inherit">${H.coverHTML(f,{tall:true})}</a>
+    <div class="fx-body">
+      <div style="display:flex;align-items:center;gap:8px;margin-top:2px">
+        <span class="kicker">오늘의 한끗</span><span class="it-date">분석 ${H.fmtISO(f.analyzedAt)}</span>
+      </div>
+      <h2 class="fx-title">${H.esc(f.title)}</h2>
+      <div class="fx-scores">
+        <span class="s ad">광고 의심 <b>${f.ad}</b></span>
+        <span class="s tr">후기 신뢰 <b>${f.trust}</b></span>
+        <span class="s">만족도 ${({pos:'긍정',neg:'부정',mix:'혼재',none:'판단 불가'})[f.sat]}</span>
+      </div>
+      <p class="excerpt">${H.esc(f.excerpt)}</p>
+      <a class="more" href="${href(f.id)}">전체 분석 읽기 →</a>
+    </div>`;
+
+  // 홈은 짧은 미리보기만 노출하고 나머지는 더보기 → 전체 목록(list.html)
+  const HOME_AD_MAX = 5;      // 광고 분석 목록
+  const HOME_TREND_MAX = 10;  // 트렌드 피드
+  const HOME_RANK_MAX = 10;   // 지금 뜨는 한끗(순번 목록)
+
+  // ranked index = 신뢰분석들 (최근 재확인 순 → 매일 재확인된 항목이 위로)
+  const analyses = H.TRENDS.filter(t=>t.type==='신뢰분석')
+    .sort((a,b)=> (b.analyzedAt||'').localeCompare(a.analyzedAt||''));
+  H.q('#indexList').innerHTML = analyses.slice(0, HOME_AD_MAX).map(H.feedRowHTML).join('');
+  const adMore = H.q('#adMore');
+  if(analyses.length > HOME_AD_MAX){
+    adMore.innerHTML = `<a class="btn more-btn" href="list.html?type=ad">광고 분석 전체보기 <b>+${analyses.length-HOME_AD_MAX}</b></a>`;
+    adMore.hidden = false;
+  }
+
+  // trend strip = 트렌드들 (카테고리별 필터, 상위 8개)
+  // 최신순(수집일 desc, 동일 날짜는 분석일 desc) — 새로 올린 게 앞에
+  const _d = (t)=> (t.collectedAt||t.analyzedAt||'')+'~'+(t.analyzedAt||'');
+  const trends = H.TRENDS.filter(t=>t.type==='트렌드').sort((a,b)=> _d(b).localeCompare(_d(a)));
+  const cats = ['전체', ...new Set(trends.map(t=>t.cat))];
+
+  // 지금 뜨는 한끗 = 유행 단계가 상승·피크인 트렌드를 최신 분석순으로(조회수 기반 인기 순위가 아님 — 섹션 제목 옆에 기준을 밝힌다)
+  const rising = trends.filter(t=>['상승','상승 → 피크','피크'].includes(t.stage))
+    .sort((a,b)=> (b.analyzedAt||'').localeCompare(a.analyzedAt||''));
+  H.q('#rankList').innerHTML = rising.slice(0, HOME_RANK_MAX).map((t,i)=>H.rankRowHTML(t, i+1)).join('');
+  H.q('#rising').hidden = rising.length===0;
+  let activeCat = '전체';
+
+  function renderStrip(){
+    const list = activeCat==='전체' ? trends : trends.filter(t=>t.cat===activeCat);
+    H.q('#stripList').innerHTML = list.slice(0, HOME_TREND_MAX).map(H.feedRowHTML).join('');
+    H.q('#stripEmpty').hidden = list.length>0;
+    const more = H.q('#stripMore');
+    if(list.length > HOME_TREND_MAX){
+      const rest = list.length - HOME_TREND_MAX;
+      const q = activeCat==='전체' ? '' : `&cat=${encodeURIComponent(activeCat)}`;
+      more.innerHTML = `<a class="btn more-btn" href="list.html?type=trend${q}">트렌드 전체보기 <b>+${rest}</b></a>`;
+      more.hidden = false;
+    } else {
+      more.innerHTML = ''; more.hidden = true;
+    }
+  }
+  function renderFilter(){
+    H.q('#catFilter').innerHTML = cats.map(c=>{
+      const n = c==='전체' ? trends.length : trends.filter(t=>t.cat===c).length;
+      return `<button class="cat-chip${c===activeCat?' on':''}" aria-pressed="${c===activeCat}" data-cat="${H.esc(c)}"${H.ccAttr(c)}>${H.esc(c)} <span class="cc-n">${n}</span></button>`;
+    }).join('');
+    H.chipRail(H.q('#catFilter'));
+    H.qa('#catFilter .cat-chip').forEach(b=> b.onclick=()=>{
+      if(activeCat===b.dataset.cat) return;
+      activeCat = b.dataset.cat; renderFilter(); renderStrip();
+    });
+  }
+  renderFilter(); renderStrip();
+
+  // 🔎 통합 검색 — 제목·분류·태그·요약·판단을 한꺼번에 본다. 띄어 쓴 단어가 모두 들어간 항목만, 제목 > 분류·태그 > 본문 순으로 앞에 둔다.
+  (function(){
+    const form=H.q('#homeSearch'), input=H.q('#q'), clr=H.q('#qClear'), box=H.q('#qResults'), sug=H.q('#qSuggest');
+    if(!form || _tag || _date) return;
+    const main=H.q('#main'), PAGE=20;
+    const norm=s=>String(s||'').toLowerCase().replace(/\s+/g,' ').trim();
+    const idx=H.TRENDS.map(t=>({t, title:norm(t.title), cat:norm(t.cat+' '+(t.tags||[]).join(' ')), body:norm([t.excerpt,t.verdict,t.buzz,t.label,t.stage].join(' '))}));
+    let shown=PAGE;
+    function find(q){
+      const words=norm(q).split(' ').filter(Boolean);
+      if(!words.length) return [];
+      return idx.map(r=>{
+        let s=0;
+        for(const w of words){
+          const a=r.title.includes(w), b=r.cat.includes(w), c=r.body.includes(w);
+          if(!(a||b||c)) return null;
+          s += a?3:b?2:1;
+        }
+        return {t:r.t, s};
+      }).filter(Boolean)
+        .sort((x,y)=> y.s-x.s || (y.t.analyzedAt||'').localeCompare(x.t.analyzedAt||''))
+        .map(x=>x.t);
+    }
+    function render(){
+      const q=input.value.trim();
+      clr.hidden=!q;
+      const on=!!q;
+      main.classList.toggle('is-searching', on);
+      box.hidden=!on;
+      sug.hidden=on;
+      if(!on){ history.replaceState(null,'',location.pathname); box.innerHTML=''; return; }
+      history.replaceState(null,'','?q='+encodeURIComponent(q));
+      const list=find(q);
+      if(!list.length){
+        box.innerHTML=`<div class="sec-head"><h2>검색 결과</h2></div><div class="strip-empty" style="display:block">“${H.esc(q)}”에 맞는 분석이 아직 없어요. 다른 단어로 찾아보세요.</div>`;
+        return;
+      }
+      const rest=list.length-shown;
+      box.innerHTML=`<div class="sec-head"><h2>검색 결과</h2><span class="note">“${H.esc(q)}” ${list.length}건</span></div>`
+        +`<div class="feed">${list.slice(0,shown).map(H.feedRowHTML).join('')}</div>`
+        +(rest>0?`<div class="more-row"><button type="button" class="btn more-btn" id="qMore">더 보기 <b>+${rest}</b></button></div>`:'');
+      const more=H.q('#qMore'); if(more) more.onclick=()=>{ shown+=PAGE; render(); };
+    }
+    // 추천 검색어: 자주 쓰인 태그(분류 이름과 겹치는 건 제외)
+    const catSet=new Set(H.TRENDS.map(t=>t.cat)), cnt={};
+    H.TRENDS.forEach(t=>(t.tags||[]).forEach(g=>{ if(g.length>=2 && !catSet.has(g)) cnt[g]=(cnt[g]||0)+1; }));
+    const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,6).map(e=>e[0]);
+    sug.innerHTML=top.length?`<span class="hs-label">추천</span>`+top.map(g=>`<button type="button" class="hs-chip" data-q="${H.esc(g)}">${H.esc(g)}</button>`).join(''):'';
+    sug.querySelectorAll('.hs-chip').forEach(b=>b.onclick=()=>{ input.value=b.dataset.q; shown=PAGE; render(); input.focus(); });
+    input.addEventListener('input',()=>{ shown=PAGE; render(); });
+    input.addEventListener('keydown',e=>{ if(e.key==='Escape' && input.value){ input.value=''; render(); } });
+    form.addEventListener('submit',e=>{ e.preventDefault(); render(); });
+    clr.addEventListener('click',()=>{ input.value=''; render(); input.focus(); });
+    const q0=H.param('q'); if(q0){ input.value=q0; render(); }
+  })();
+</script>
+</body>
+</html>

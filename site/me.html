@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#151a23" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="noindex" />
+<title>내 정보 — 한끗</title>
+<link rel="icon" href="favicon.ico?v=char1" sizes="16x16 32x32 48x48" />
+<link rel="icon" type="image/png" href="icon-192.png?v=char1" sizes="192x192" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=char1" />
+<link rel="manifest" href="site.webmanifest" />
+<link rel="stylesheet" href="assets/styles.css?v=font1-20261208" />
+<link rel="stylesheet" href="assets/fun.css?v=mob1-20261207" />
+<link rel="stylesheet" href="assets/social.css?v=type1-20261208" />
+</head>
+<body class="app-redesign account-page fit-page">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <div data-mast></div>
+  <main class="wrap" id="main" tabindex="-1">
+    <div class="account acc-me" id="account">
+    <section class="surface me-hero" aria-labelledby="me-h">
+      <img class="me-deco" src="assets/char/e-wink.webp" alt="" width="80" height="80" decoding="async" />
+      <span class="acc-brand">한<b>끗</b> 회원</span>
+      <h1 id="me-h" class="sr-only">내 정보</h1>
+      <div class="me-profile">
+        <span class="me-avatar" id="meAvatar" aria-hidden="true"></span>
+        <div class="me-id">
+          <p class="me-nick" id="meNick">불러오는 중이에요…</p>
+          <p class="me-email" id="meEmail"></p>
+          <p class="me-since" id="meSince"></p>
+        </div>
+      </div>
+    </section>
+    <div class="me-notices">
+      <div class="notice ok me-nickbar" id="nickBar" hidden>
+        <p id="nickBarText">닉네임은 자동으로 지어졌어요. 마음에 들면 그대로 써도 되고, 언제든 바꿀 수 있어요.</p>
+        <button class="btn" type="button" id="nickGo">닉네임 바꾸기</button>
+      </div>
+      <div class="notice" id="meNotice" role="status" hidden></div>
+    </div>
+    <section class="surface acc-card me-alerts" id="alerts" aria-labelledby="alerts-h" tabindex="-1">
+      <h2 id="alerts-h">알림 <span class="me-alerts-n" id="alertsN"></span></h2>
+      <div id="alertsList" class="fit-scroll"><p class="me-loading">불러오는 중이에요…</p></div>
+    </section>
+    <section class="surface acc-card me-activity" aria-labelledby="act-h">
+      <h2 id="act-h">내 활동</h2>
+      <div class="u-tabs" role="tablist" aria-labelledby="act-h">
+        <button class="u-tab" type="button" role="tab" id="tab-likes" data-tab="likes" aria-controls="me-panel" aria-selected="true">좋아요<span class="cc-n">–</span></button>
+        <button class="u-tab" type="button" role="tab" id="tab-comments" data-tab="comments" aria-controls="me-panel" aria-selected="false" tabindex="-1">댓글<span class="cc-n">–</span></button>
+        <button class="u-tab" type="button" role="tab" id="tab-requests" data-tab="requests" aria-controls="me-panel" aria-selected="false" tabindex="-1">분석 요청<span class="cc-n">–</span></button>
+      </div>
+      <div class="me-panel fit-scroll" id="me-panel" role="tabpanel" aria-labelledby="tab-likes" tabindex="0">
+        <p class="me-loading">불러오는 중이에요…</p>
+      </div>
+    </section>
+    <button class="surface me-acct-toggle" type="button" id="acctToggle" aria-expanded="false" aria-controls="meAcct">
+      <span class="me-acct-t">계정 설정<span class="me-acct-sub">닉네임 · 로그아웃 · 탈퇴</span></span>
+      <span class="me-acct-chev" aria-hidden="true"></span>
+    </button>
+    <div class="me-acct" id="meAcct">
+    <section class="surface acc-card me-settings" aria-labelledby="set-h">
+      <h2 id="set-h">계정</h2>
+      <form class="set-row set-nick" id="f-nick" novalidate>
+        <div class="field"><label for="nick">닉네임</label>
+          <div class="nick-line">
+            <input id="nick" type="text" minlength="2" maxlength="20" autocomplete="nickname" required aria-describedby="nick-hint nick-err">
+            <button class="btn primary" type="submit">저장</button>
+          </div>
+          <div class="hint" id="nick-hint">2~20자 · 댓글과 요청에 보여요</div><p class="err" id="nick-err" role="alert"></p>
+          <a class="btn block me-back" id="meBack" hidden>원래 글로 돌아가기</a></div>
+      </form>
+      <div class="set-row">
+        <span class="set-k">로그인 방식</span>
+        <span class="set-v" id="meMethod"></span>
+      </div>
+      <div class="set-row">
+        <span class="set-k">이 기기에서 로그아웃</span>
+        <button class="btn" type="button" id="logout">로그아웃</button>
+      </div>
+    </section>
+    <div class="me-leave">
+      <p class="muted">탈퇴하면 좋아요·댓글·분석 요청이 모두 바로 지워져요.</p>
+      <p class="withdraw"><button class="link-btn danger" type="button" id="withdraw">회원 탈퇴</button></p>
+    </div>
+    </div>
+    </div>
+    <footer class="site"><a class="fwm footer-brand" href="index.html" aria-label="한끗 소개 첫 화면">한<b>끗</b></a><div class="footer-copy">AZ와 MZ는 한 끗 차이 · 트렌드 번역소<br><a href="privacy.html">개인정보 처리방침</a></div></footer>
+  </main>
+
+<script src="assets/metrics-config.js?v=sb1-20261207"></script>
+<script src="assets/metrics.js?v=sb1-20261207" defer></script>
+<script src="data/trends.js"></script>
+<script src="assets/app.js?v=fix17-20261208"></script>
+<script src="assets/supabase-config.js?v=cm2-20261208"></script>
+<script src="assets/social.js?v=cm19-20261208"></script>
+<script>
+  H.boot();
+  const S = H.social, $ = (s) => H.q(s);
+  const notice = (txt, kind) => { const n = $('#meNotice'); n.textContent = txt; n.className = 'notice ' + (kind || 'ok'); n.hidden = !txt; };
+  const back = S.safeNext(new URLSearchParams(location.search).get('next'));
+  const KIND = { trend: '트렌드', place: '맛집·가게' };
+  const STATUS = { open: ['접수', ''], picked: ['검토 중', 'is-picked'], done: ['분석 완료', 'is-done'], declined: ['분석 어려움', 'is-declined'] };
+  const TABS = ['likes', 'comments', 'requests'];
+
+  if (!S.enabled) {
+    $('#account').classList.remove('acc-me');   // 준비 중 화면은 예전처럼 가운데 한 줄(480px)
+    $('#account').innerHTML = `<div class="empty"><h3>회원 기능을 준비하고 있어요</h3><p>곧 댓글과 좋아요를 남길 수 있게 열 예정이에요.</p><a class="btn primary" href="today.html">오늘의 한끗 보기</a></div>`;
+  } else {
+    /* ---------- 프로필 ---------- */
+    const paintProfile = (p) => {
+      const nick = (p && p.nickname) || '', def = S.isDefaultNick(nick), old = S.isOldDefaultNick(nick);
+      // 이니셜: 첫 글자가 글자·숫자면 그 글자, 옛 user_ 닉네임은 U, 기호 등은 '한'
+      const first = Array.from(nick)[0] || '';
+      $('#meAvatar').textContent = old ? 'U' : /[\p{L}\p{N}]/u.test(first) ? first.toUpperCase() : '한';
+      $('#meNick').textContent = nick || '닉네임 없음';
+      $('#meNick').classList.toggle('is-old', old);
+      // 옛 user_ 닉네임은 아직 안 정한 것, 새 자동 닉네임은 그대로 써도 되는 것
+      $('#nickBarText').textContent = old ? '닉네임을 아직 안 정했어요. 댓글과 요청에 이 이름이 보여요.' : '닉네임은 자동으로 지어졌어요. 마음에 들면 그대로 써도 되고, 언제든 바꿀 수 있어요.';
+      $('#nickGo').textContent = old ? '닉네임 정하기' : '닉네임 바꾸기';
+      $('#nickBar').hidden = !def;
+      if (p && p.created_at) $('#meSince').textContent = `가입 ${H.fmtDate(p.created_at)} · ${S.loginIdOf(S.user) ? '아이디' : 'Google'} 로그인`;
+    };
+
+    /* ---------- 내 활동 탭 ---------- */
+    const panel = $('#me-panel'), tabs = TABS.map((k) => $('#tab-' + k));
+    const state = {};   // 탭별 { rows, page, more, err }
+    let counts = null, cur = 'likes';
+
+    const empty = (h, p, cta) => `<div class="me-empty"><p class="me-empty-h">${h}</p><p>${p}</p>${cta || ''}</div>`;
+    // 빈 상태 아래 추천 — 홈 '지금 뜨는 한끗'과 같은 기준(상승·피크 단계, 최신 분석순)
+    const suggest = () => {
+      const rising = H.TRENDS.filter((t) => t.type === '트렌드' && ['상승', '상승 → 피크', '피크'].includes(t.stage))
+        .sort((a, b) => (b.analyzedAt || '').localeCompare(a.analyzedAt || '')).slice(0, 3);
+      return rising.length ? `<div class="me-suggest"><p class="me-suggest-h">이런 분석부터 둘러보세요 · 상승·피크 단계 최신 분석순</p>
+        <div class="rank-list">${rising.map((t, i) => H.rankRowHTML(t, i + 1)).join('')}</div></div>` : '';
+    };
+    const goneRow = (when) => `<div class="me-row is-gone"><span class="me-row-t">내려간 분석이에요</span><span class="me-row-m">${H.esc(S.fmtTime(when))}</span></div>`;
+    const ROW = {
+      likes: (r) => { const t = H.trend(r.trend_id); return t ? H.feedRowHTML(t) : goneRow(r.created_at); },
+      comments: (r) => {
+        const t = H.trend(r.trend_id);
+        const inner = `<span class="me-row-t">${t ? H.esc(t.title) : '내려간 분석이에요'}</span>
+          ${r.is_hidden ? '<span class="cmt-hidden-note">신고가 모여 다른 사람에게는 가려진 댓글이에요.</span>' : ''}
+          <span class="me-row-b">${H.esc(r.body)}</span>
+          <span class="me-row-m"><time datetime="${H.esc(r.created_at)}">${H.esc(S.fmtTime(r.created_at))}</time></span>`;
+        return t ? `<a class="me-row" href="/trend/${encodeURIComponent(r.trend_id)}.html#c-${Number(r.id)}">${inner}</a>`
+          : `<div class="me-row is-gone">${inner}</div>`;
+      },
+      requests: (r) => {
+        const [label, cls] = STATUS[r.status] || STATUS.open;
+        // 링크는 http(s) 만 그린다(DB 도 같은 규칙). 사용자 글이므로 ugc nofollow — request.html 과 같은 마크업
+        const link = /^https?:\/\//i.test(r.link || '') ? `<a class="req-link" href="${H.esc(r.link)}" target="_blank" rel="ugc nofollow noopener noreferrer">${H.esc(r.link)}</a>` : '';
+        const done = r.status === 'done' && r.trend_id ? `<a class="req-go" href="/trend/${encodeURIComponent(r.trend_id)}.html">분석 보러 가기</a>` : '';
+        const act = r.status === 'open' ? '<button class="cmt-act req-del" type="button">삭제</button>' : '';
+        return `<li class="cmt req-item${r.is_hidden ? ' is-hidden' : ''}" data-id="${Number(r.id)}">
+          <div class="cmt-head"><span class="req-kind">${KIND[r.kind] || ''}</span><span class="req-status ${cls}">${label}</span>${act}</div>
+          <p class="req-title">${H.esc(r.title)}</p>
+          ${r.note ? `<p class="cmt-body">${H.esc(r.note)}</p>` : ''}${link}${done}
+          ${r.answer && r.status !== 'open' ? `<p class="req-answer"><b>한끗 답변</b> ${H.esc(r.answer)}</p>` : ''}
+          ${r.is_hidden ? '<p class="cmt-hidden-note">운영자가 가린 요청이에요. 다른 사람에게는 보이지 않아요.</p>' : ''}
+          <div class="req-meta"><time datetime="${H.esc(r.created_at)}">${H.esc(S.fmtTime(r.created_at))}</time></div></li>`;
+      }
+    };
+    const EMPTY = {
+      likes: () => empty('아직 좋아요한 트렌드가 없어요.', '분석 글에서 좋아요를 누르면 여기 모여요.'),
+      comments: () => empty('아직 남긴 댓글이 없어요.', '직접 가 봤거나 써 본 경험을 나눠 주세요.'),
+      requests: () => empty('아직 남긴 요청이 없어요.', '한끗에 없는 트렌드나 가게를 알려 주세요.', '<a class="btn" href="request.html">분석 요청하기</a>')
+    };
+    const FETCH = { likes: (p) => S.myLikes(p), comments: (p) => S.myComments(p), requests: (p) => S.myRequests(p) };
+
+    const NAMES = { likes: '좋아요', comments: '댓글', requests: '분석 요청' };
+    // counts: null = 불러오는 중('–'), false = 실패(숫자 없이 탭 이름만). 읽을 때는 '좋아요 3건'
+    const paintCounts = () => tabs.forEach((b, i) => {
+      const k = TABS[i], n = counts ? counts[k] : null;
+      b.querySelector('.cc-n').textContent = counts ? n : counts === false ? '' : '–';
+      b.setAttribute('aria-label', n == null ? NAMES[k] : `${NAMES[k]} ${n}건`);
+    });
+    // 피드 행·추천 행은 등장 애니메이션·점수 올라가기 없이 바로(H.motion 이 이미 처리한 것으로 표시)
+    const still = (html) => html.replace(/class="(feed-row|rank-row)"/g, 'class="$1 rv-in rv-now" data-rv');
+    const draw = () => {
+      const st = state[cur];
+      if (!st || (!st.rows && !st.err)) { panel.innerHTML = '<p class="me-loading">불러오는 중이에요…</p>'; return; }
+      if (st.err) { panel.innerHTML = `<div class="notice bad me-err" role="alert"><p>${H.esc(st.err)}</p><button class="btn me-retry" type="button">다시 시도</button></div>`; return; }
+      if (!st.rows.length) { panel.innerHTML = still(EMPTY[cur]() + suggest()); return; }
+      let head = '', list;
+      if (cur === 'requests') {
+        const s = counts && counts.status;
+        if (s) head = `<p class="me-sum">접수 ${s.open} · 검토 중 ${s.picked} · 분석 완료 ${s.done} · 분석 어려움 ${s.declined}</p>`;
+        list = `<ul class="cmt-list req-list">${st.rows.map(ROW.requests).join('')}</ul>`;
+      } else list = `<div class="${cur === 'likes' ? 'feed' : 'me-list'}">${st.rows.map(ROW[cur]).join('')}</div>`;
+      panel.innerHTML = still(head + list) + (st.more ? '<button class="btn block me-more" type="button">더 보기</button>' : '');
+    };
+    const load = async (k, more) => {
+      const st = state[k] || (state[k] = { rows: null, page: 0, more: false, err: '' });
+      if (more) st.page += 1; else { st.page = 0; st.rows = null; st.err = ''; if (k === cur) draw(); }
+      try {
+        let rows = await FETCH[k](st.page);
+        st.more = rows.length > S.MY_PAGE; rows = rows.slice(0, S.MY_PAGE);
+        st.rows = more ? st.rows.concat(rows) : rows;
+      } catch (e) { if (more) { st.page -= 1; H.toast(S.msg(e)); } else st.err = S.msg(e); }
+      if (k === cur) draw();
+    };
+    const select = (k, focus) => {
+      cur = k;
+      tabs.forEach((b) => { const on = b.dataset.tab === k; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
+      panel.setAttribute('aria-labelledby', 'tab-' + k);
+      if (focus) $('#tab-' + k).focus();
+      history.replaceState(null, '', location.pathname + location.search + '#' + k);
+      if (!state[k] || state[k].err) load(k); else draw();   // 오류가 났던 탭은 다시 고르면 다시 불러온다
+    };
+    tabs.forEach((b, i) => {
+      b.addEventListener('click', () => select(TABS[i]));
+      b.addEventListener('keydown', (e) => {
+        const j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: TABS.length - 1 }[e.key];
+        if (j === undefined) return;
+        e.preventDefault(); select(TABS[(j + TABS.length) % TABS.length], true);
+      });
+    });
+    panel.addEventListener('click', async (e) => {
+      if (e.target.closest('.me-retry')) { await load(cur); const t = $('#tab-' + cur); if (t) t.focus(); return; }
+      const m = e.target.closest('.me-more');
+      if (m) {
+        m.disabled = true; const before = panel.querySelectorAll('.feed-row,.me-row,.req-item').length;
+        await load(cur, true);
+        const first = panel.querySelectorAll('.feed-row,.me-row,.req-item')[before];   // 새로 붙은 첫 행으로 초점
+        if (first) { if (!first.matches('a')) first.tabIndex = -1; first.focus(); }
+        return;
+      }
+      const d = e.target.closest('.req-del');
+      if (d) {
+        if (!await S.ask({ title: '요청을 삭제할까요?', body: '삭제한 요청은 되돌릴 수 없어요.', ok: '삭제', danger: true })) return;
+        d.disabled = true;
+        try {
+          await S.removeRequest(Number(d.closest('.req-item').dataset.id));
+          counts = await S.myCounts().catch(() => false); paintCounts();
+          await load('requests'); $('#tab-requests').focus(); H.toast('요청을 삭제했어요');
+        } catch (x) { d.disabled = false; H.toast(S.msg(x)); }
+      }
+    });
+
+    /* ---------- 알림(답글·분석 요청 상태) — 열어 보면 모두 읽음으로 바꾼다 ---------- */
+    const alerts = { rows: [], page: 0, more: false };
+    const alertRow = (n) => {
+      const t = n.trend_id && H.trend(n.trend_id), title = n.req && n.req.title;
+      let head, body = '', href;
+      if (n.kind === 'reply') {
+        head = `<b>${H.esc((n.actor && n.actor.nickname) || '누군가')}</b>님이 내 댓글에 답글을 남겼어요`;
+        body = (n.reply && n.reply.body) || '';
+        href = t ? `/trend/${encodeURIComponent(n.trend_id)}.html#c-${Number(n.comment_id)}` : '';
+      } else {
+        head = { picked: '분석 요청을 검토하기 시작했어요', done: '요청한 분석이 올라왔어요', declined: '요청한 분석이 어려워요' }[n.status] || '분석 요청 소식';
+        body = [title ? `「${title}」` : '', n.status === 'declined' && n.req && n.req.answer ? n.req.answer : ''].filter(Boolean).join(' — ');
+        href = n.status === 'done' && t ? `/trend/${encodeURIComponent(n.trend_id)}.html` : '#requests';
+      }
+      const inner = `<span class="me-row-t me-alert-t">${n.read_at ? '' : '<span class="me-alert-dot" aria-label="새 알림"></span>'}${head}</span>
+        ${body ? `<span class="me-row-b">${H.esc(body)}</span>` : ''}
+        <span class="me-row-m">${n.kind === 'reply' && t ? H.esc(t.title) + ' · ' : ''}<time datetime="${H.esc(n.created_at)}">${H.esc(S.fmtTime(n.created_at))}</time></span>`;
+      return href ? `<a class="me-row${n.read_at ? '' : ' is-new'}" href="${H.esc(href)}"${href === '#requests' ? ' data-go="requests"' : ''}>${inner}</a>` : `<div class="me-row is-gone">${inner}</div>`;
+    };
+    const drawAlerts = () => {
+      const box = $('#alertsList'), unread = alerts.rows.filter((n) => !n.read_at).length;
+      $('#alertsN').textContent = unread ? `새 알림 ${unread}개` : '';
+      box.innerHTML = alerts.rows.length
+        ? `<div class="me-list">${alerts.rows.map(alertRow).join('')}</div>` + (alerts.more ? '<button class="btn block me-more" type="button" id="alertsMore">더 보기</button>' : '')
+        : empty('아직 알림이 없어요.', '내 댓글에 답글이 달리거나, 분석 요청이 검토·완료되면 여기서 알려 드려요.');
+    };
+    const loadAlerts = async (more) => {
+      try {
+        if (more) alerts.page += 1;
+        let rows = await S.myNotifications(alerts.page);
+        alerts.more = rows.length > S.MY_PAGE; rows = rows.slice(0, S.MY_PAGE);
+        alerts.rows = more ? alerts.rows.concat(rows) : rows;
+      } catch (e) { if (more) { alerts.page -= 1; H.toast(S.msg(e)); return; } $('#alertsList').innerHTML = `<p class="me-loading">${H.esc(S.msg(e))}</p>`; return; }
+      drawAlerts();
+      if (!more && location.hash === '#alerts') $('#alerts').focus();
+      if (alerts.rows.some((n) => !n.read_at)) S.markAllRead().catch(() => {});   // 이번 화면에는 새 알림 표시를 남겨 둔다
+    };
+    $('#alertsList').addEventListener('click', (e) => {
+      if (e.target.closest('#alertsMore')) { e.target.disabled = true; loadAlerts(true); return; }
+      const g = e.target.closest('[data-go]');
+      if (g) { e.preventDefault(); select(g.dataset.go, true); $('#tab-' + g.dataset.go).scrollIntoView({ block: 'center' }); }
+    });
+
+    /* ---------- 시작 ---------- */
+    paintCounts();
+    const fromHash = location.hash.slice(1);
+    if (TABS.includes(fromHash)) cur = fromHash;
+    S.ready().then(async () => {
+      if (!S.user) { location.replace('/login.html?next=me.html'); return; }
+      // 아이디 계정은 메일 주소 대신 아이디를 보여 준다(@hangeut.local 은 메일이 가지 않는 내부 주소)
+      const loginId = S.loginIdOf(S.user);
+      $('#meEmail').textContent = loginId ? '아이디 ' + loginId : (S.user.email || '');
+      $('#meMethod').textContent = loginId ? '아이디 · ' + loginId : 'Google' + (S.user.email ? ' · ' + S.user.email : '');
+      S.myProfile().then((p) => {
+        paintProfile(p); if (p) $('#nick').value = p.nickname;
+        if (location.hash === '#nick') { openAcct(); $('#nick').focus(); }
+      }, (e) => { $('#meNick').textContent = '닉네임을 불러오지 못했어요'; notice(S.msg(e), 'bad'); });
+      // 탭: #nick 등 다른 해시면 주소는 그대로 두고 첫 탭만 그린다
+      if (TABS.includes(fromHash)) select(cur); else { state[cur] = null; load(cur); }
+      S.myCounts().then((c) => { counts = c; paintCounts(); if (cur === 'requests') draw(); }, () => { counts = false; paintCounts(); });
+      loadAlerts();
+    }, (e) => { $('#meNick').textContent = S.msg(e); panel.innerHTML = `<p class="me-loading">${H.esc(S.msg(e))}</p>`; });
+
+    // 휴대폰에서는 계정 설정이 접혀 있다(넓은 화면에서는 버튼이 숨고 늘 펼쳐져 보인다)
+    const acctBtn = $('#acctToggle');
+    function openAcct(open = true) { acctBtn.setAttribute('aria-expanded', String(open)); $('#meAcct').classList.toggle('is-open', open); }
+    acctBtn.onclick = () => openAcct(acctBtn.getAttribute('aria-expanded') !== 'true');
+    $('#nickGo').onclick = () => { openAcct(); $('#nick').focus(); $('#nick').select(); };
+    $('#f-nick').addEventListener('submit', async (e) => {
+      e.preventDefault(); const f = e.currentTarget, err = $('#nick-err'), btn = f.querySelector('button[type=submit]');
+      const v = $('#nick').value.trim();
+      if (v.length < 2 || v.length > 20) { err.textContent = '닉네임은 2~20자로 정해 주세요.'; $('#nick').focus(); return; }
+      err.textContent = ''; btn.disabled = true;
+      try {
+        await S.updateNickname(v); H.toast('닉네임을 저장했어요');
+        paintProfile({ nickname: v, created_at: null });
+        if (back) { const b = $('#meBack'); b.href = '/' + back; b.hidden = false; }
+      } catch (x) { err.textContent = S.msg(x); }
+      btn.disabled = false;
+    });
+    $('#logout').onclick = async () => { try { await S.signOut(); } catch (e) {} S.flash('로그아웃했어요'); location.replace('/today.html'); };
+    $('#withdraw').onclick = async () => {
+      if (!await S.ask({ title: '정말 탈퇴할까요?', body: '계정과 내가 남긴 좋아요·댓글·분석 요청·신고 기록이 바로 지워지고 되돌릴 수 없어요.', ok: '탈퇴', danger: true })) return;
+      try { await S.deleteAccount(); S.flash('탈퇴했어요. 그동안 고마웠어요.'); location.replace('/today.html'); }
+      catch (e) { notice(S.msg(e), 'bad'); }
+    };
+  }
+</script>
+</body>
+</html>

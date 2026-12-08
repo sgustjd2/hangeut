@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240">
+  <rect width="320" height="240" fill="#fdfcf8"/>
+  <style>
+    .ink { stroke: #1c1c1c; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .detail { stroke: #1c1c1c; stroke-width: .85; stroke-linecap: round; stroke-linejoin: round; }
+    .person { transform-box: fill-box; transform-origin: 50% 90%; animation: sway 6s ease-in-out infinite; }
+    .voice { transform-box: fill-box; transform-origin: 0% 50%; animation: voice 5s ease-in-out infinite; }
+    .page { transform-box: fill-box; transform-origin: 50% 0%; animation: page 7s ease-in-out infinite; }
+    @keyframes sway {
+      0%, 45%, 100% { transform: rotate(0deg); }
+      55%, 70% { transform: rotate(-2deg); }
+      80% { transform: rotate(1deg); }
+    }
+    @keyframes voice {
+      0%, 38%, 75%, 100% { opacity: .45; transform: scale(.88); }
+      48%, 58% { opacity: 1; transform: scale(1); }
+      53%, 64% { opacity: .55; transform: scale(.93); }
+    }
+    @keyframes page {
+      0%, 65%, 100% { transform: rotate(0deg); }
+      75% { transform: rotate(-3deg); }
+      85% { transform: rotate(1deg); }
+    }
+    @media (prefers-reduced-motion: reduce){ * { animation: none !important } }
+  </style>
+
+  <g class="ink" fill="none">
+    <path d="M54 192 Q159 194 267 192"/>
+    <path d="M81 188 Q88 189 94 188 M247 188 Q254 189 260 188" class="detail"/>
+
+    <!-- Calendar, with twelve small marks instead of lettering. -->
+    <g class="page">
+      <path d="M70 64 Q69 61 73 61 L111 61 Q114 61 114 65 L113 103 Q92 105 71 102 Z" fill="#fdfcf8"/>
+      <path d="M71 72 Q92 73 113 72"/>
+      <path d="M80 57 L80 66 M104 57 L104 66"/>
+      <g class="detail">
+        <circle cx="80" cy="80" r="1"/>
+        <circle cx="89" cy="80" r="1"/>
+        <circle cx="98" cy="80" r="1"/>
+        <circle cx="107" cy="80" r="1"/>
+        <circle cx="80" cy="87" r="1"/>
+        <circle cx="89" cy="87" r="1"/>
+        <circle cx="98" cy="87" r="1"/>
+        <circle cx="107" cy="87" r="1"/>
+        <circle cx="80" cy="94" r="1"/>
+        <circle cx="89" cy="94" r="1"/>
+        <circle cx="98" cy="94" r="1"/>
+        <circle cx="107" cy="94" r="1"/>
+      </g>
+      <path d="M102 91 Q107 89 110 93 Q111 98 106 99 Q102 99 102 95 Z" stroke="#a75b4c"/>
+    </g>
+
+    <!-- Seated broadcaster. -->
+    <g class="person">
+      <path d="M142 146 Q137 158 136 176 L132 188 M151 149 Q151 164 149 177 L152 188"/>
+      <path d="M132 188 Q128 190 126 192 L139 192 M152 188 Q157 190 160 192 L148 192"/>
+      <path d="M129 108 Q133 96 144 95 Q156 95 161 108 L165 143 Q154 150 136 146 Q129 144 127 139 Z" fill="#d7d4c5"/>
+      <path d="M138 96 L138 91 M148 95 L148 90"/>
+      <path d="M132 74 Q132 63 141 61 Q151 60 155 69 Q158 78 153 87 Q149 93 142 91 Q134 89 132 80 Z" fill="#fdfcf8"/>
+      <path d="M132 75 Q129 66 136 62 Q144 57 152 63 Q155 66 155 70 Q149 68 145 64 Q141 71 132 75 Z" fill="#1c1c1c"/>
+      <path d="M130 105 Q122 113 122 124 Q122 132 132 136"/>
+      <path d="M136 107 Q130 116 130 123 Q130 128 137 130"/>
+      <path d="M132 136 Q136 138 139 135 M137 130 Q141 129 143 132"/>
+      <path d="M157 105 Q166 112 170 122 Q172 128 169 134"/>
+      <path d="M151 109 Q159 116 163 124 Q165 128 163 132"/>
+      <path d="M163 132 Q164 136 168 137 Q171 137 171 134"/>
+      <path d="M139 98 Q144 103 150 98" class="detail"/>
+      <path d="M139 109 Q143 112 146 109 M140 113 Q143 115 146 113" class="detail"/>
+    </g>
+
+    <!-- Microphone on a desk stand. -->
+    <g>
+      <path d="M187 104 Q186 96 191 93 Q196 91 200 95 Q203 98 202 105 L201 114 Q200 120 194 120 Q188 119 187 113 Z" fill="#fdfcf8"/>
+      <path d="M190 101 Q194 99 199 101 M190 105 Q194 103 199 105 M190 109 Q194 107 199 109 M191 113 Q195 111 199 113" class="detail"/>
+      <path d="M182 109 Q181 125 194 127 Q207 127 207 110 M194 127 L194 148 M184 149 Q194 146 204 149"/>
+    </g>
+
+    <!-- Uneven breath around the voice. -->
+    <g class="voice">
+      <path d="M161 77 Q166 75 169 77 M163 83 L169 82 M162 89 Q166 90 169 88"/>
+      <path d="M172 72 Q176 75 175 79 M175 86 Q178 88 176 91" class="detail"/>
+    </g>
+
+    <!-- Desk and a small cup. -->
+    <path d="M105 151 Q163 149 226 151 L226 156 Q165 155 105 157 Z" fill="#fdfcf8"/>
+    <path d="M114 157 L112 191 M219 156 L221 191"/>
+    <path d="M211 134 L225 134 L223 147 Q218 149 213 147 Z" fill="#fdfcf8"/>
+    <path d="M225 137 Q232 136 231 141 Q230 145 224 144"/>
+  </g>
+</svg>

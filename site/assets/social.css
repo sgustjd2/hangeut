@@ -1,0 +1,593 @@
+/* 한끗 — 회원(아이디·비밀번호 또는 Google 로그인)·좋아요·댓글·신고·조회수 화면. 토큰은 styles.css 것을 그대로 쓴다. */
+.app-redesign .icon-user::before{mask-image:url("icons/lucide/user.svg")}
+.app-redesign .icon-heart::before{mask-image:url("icons/lucide/heart.svg")}
+.app-redesign .icon-log-out::before{mask-image:url("icons/lucide/log-out.svg")}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* 헤더의 로그인/내 정보 — 모바일은 메뉴 서랍 아래 한 줄, 넓은 화면은 테마 버튼 옆 알약 */
+.app-redesign .mast-account{display:flex;align-items:center;gap:12px;min-height:44px;padding:9px 10px;border-top:1px solid var(--line);
+  color:var(--body);font:500 14px var(--sans);text-decoration:none}
+.app-redesign .mast-account[aria-current]{color:var(--accent-text);font-weight:700}
+@media (min-width:1025px){
+  .app-redesign .mast-account{min-height:40px;padding:8px 14px;gap:6px;border:0;border-radius:999px;color:var(--ink);font-size:15px;white-space:nowrap}
+  .app-redesign .mast-account .nav-icon,.app-redesign .mast-account .nav-icon::before{width:18px;height:18px}
+  .app-redesign .mast-account:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+  /* 넓은 화면: 로그인/내 정보·로그아웃은 아이콘만(동그란 40px 버튼) */
+  .app-redesign .mast-account{justify-content:center;flex:none;width:40px;padding:0}
+  .app-redesign .mast-account .mast-account-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .app-redesign .mast-account:focus-visible,.app-redesign .mast-logout:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+  .app-redesign .mast-logout{display:flex;flex:none;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
+  .app-redesign .mast-logout .nav-icon,.app-redesign .mast-logout .nav-icon::before{width:18px;height:18px}
+  .app-redesign .mast-logout:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+}
+/* 서랍 메뉴(≤1024) 안의 로그아웃은 상단 바 아이콘으로 대신하므로 숨김 */
+@media (max-width:1024px){ .app-redesign .mast-logout{display:none} }
+
+/* 좁은 화면(≤1024): 상단 바의 로그인/내 정보·로그아웃 아이콘 버튼(다크모드·햄버거 왼쪽) */
+.app-redesign .mast-me{display:none}
+@media (max-width:1024px){
+  .app-redesign .mast-me{position:absolute;right:112px;top:12px;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:6px;color:var(--ink)}
+  .app-redesign .mast-me[aria-current]{color:var(--accent-text)}
+  .app-redesign .mast-me:active{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+  .app-redesign .mast-me:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+  .app-redesign .mast-me:has(+ .mast-out){right:156px}
+  .app-redesign .mast-out{position:absolute;right:112px;top:12px;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--ink);cursor:pointer}
+  .app-redesign .mast-out:active{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+  .app-redesign .mast-out:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+}
+.app-redesign .mast-out{display:none}
+@media (max-width:1024px){ .app-redesign .mast-out{display:flex} }
+
+/* 좋아요 버튼·조회수 */
+.detail-action.like-btn .like-n{font-variant-numeric:tabular-nums;min-width:0}
+.detail-action.like-btn.is-on{color:var(--accent-text);border-color:var(--accent-text);background:var(--accent-soft)}
+.detail-action.like-btn.is-on .detail-icon{fill:currentColor}
+
+/* 댓글 */
+.comments{margin:34px 0 10px}
+.comments .detail-section-title{margin-bottom:6px}
+.cmt-rule{margin:0 0 14px;font-size:13px;color:var(--muted);word-break:keep-all}
+/* 비로그인 댓글 입력란(누르면 로그인 페이지로) */
+.cmt-gate{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:92px;box-sizing:border-box;margin:0 0 16px;
+  padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);text-decoration:none;cursor:pointer}
+.cmt-gate:hover{border-color:var(--ink)}
+.cmt-gate:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.cmt-gate-ph{font-size:16px;color:var(--faint)}
+.cmt-gate-cta{align-self:flex-end;font-size:14px;font-weight:800;color:var(--accent-text)}
+.cmt-form{margin:0 0 16px}
+.cmt-form textarea,.cmt-reform textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.6;color:var(--ink);background:var(--card);
+  border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;resize:vertical;min-height:92px}
+.cmt-form textarea:focus,.cmt-reform textarea:focus{outline:2px solid var(--ink);outline-offset:1px;border-color:var(--ink)}
+.cmt-form-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
+.cmt-as{margin:6px 0 0;font-size:13px;color:var(--muted);word-break:keep-all}
+.cmt-as b{color:var(--body);font-weight:700}
+.cmt-as a{display:inline-flex;align-items:center;min-height:44px;margin:-14px 0;color:var(--accent-text);font-weight:700}
+.cmt-count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cmt-err{color:var(--accent-text);font-size:13.5px;font-weight:700;margin:6px 0 0;min-height:1px}
+.cmt-list{list-style:none;margin:0;padding:0}
+.cmt{padding:14px 2px;border-bottom:1px solid var(--line)}
+.cmt:last-child{border-bottom:0}
+.cmt[id^="c-"]{scroll-margin-top:140px}
+/* 내 정보에서 눌러 온 그 댓글 — 움직임 없이 배경만(--trend-soft 는 다크 값이 따로 있다) */
+.cmt.is-target{margin:0 -10px;padding-inline:12px;border-radius:var(--r);background:var(--trend-soft)}   /* 내 정보에서 눌러 온 댓글(#c-<id>)이 고정 헤더·바로가기 줄에 가리지 않게 */
+.cmt-head{display:flex;align-items:baseline;gap:9px;font-size:13.5px}
+.cmt-nick{color:var(--ink);font-weight:800}
+.cmt-head time{color:var(--muted)}
+.cmt-act{position:relative;margin-left:auto;background:none;border:0;padding:4px 2px;font:inherit;font-size:13px;color:var(--muted);cursor:pointer;text-decoration:underline}
+button.cmt-act::after{content:"";position:absolute;inset:-12px -8px}   /* 누르는 영역 44px */
+.cmt-act.is-done{cursor:default;text-decoration:none}
+.cmt-act:not(.is-done):hover{color:var(--accent-text)}
+.cmt.is-hidden .cmt-body{color:var(--muted)}
+.cmt-hidden-note{margin:6px 0 0;font-size:12.5px;font-weight:700;color:var(--danger)}
+.cmt-body{margin:6px 0 0;font-size:15.5px;line-height:1.7;color:var(--body);white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.cmt-acts{display:flex;align-items:baseline;gap:16px;margin-left:auto}
+.cmt-acts .cmt-act{margin-left:0}
+/* 답글: 원댓글 아래 한 단계, 왼쪽 줄로 묶는다 */
+.cmt-replies{list-style:none;margin:10px 0 0;padding:0 0 0 14px;border-left:2px solid var(--line)}
+.cmt-re{padding:10px 2px}
+.cmt-re .cmt-body{font-size:15px}
+.cmt-reform{margin:10px 0 0}
+.cmt-reform .cmt-form-row{justify-content:flex-end}
+/* 헤더 내 정보 아이콘의 새 알림 점 */
+.mast-account.has-new{position:relative}   /* .mast-me 는 이미 absolute 라 그대로 기준이 된다 */
+.mast-account.has-new::after,.mast-me.has-new::after{content:"";position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--paper)}
+.cmt-empty{padding:18px 2px;color:var(--muted);font-size:14.5px}
+
+/* 계정 페이지(로그인·내 정보) */
+.account{max-width:480px;margin:0 auto 60px}
+.account .lead .acc-free{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.account .acc-card{padding:18px 20px 20px;margin:0 0 14px}
+.account .acc-card h2{font-size:17px;font-weight:800;margin:0 0 4px}
+.account .acc-card .muted{font-size:14px;color:var(--muted);margin:0}
+.account .field{margin:0 0 14px}
+.account .field input{box-sizing:border-box;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.account .hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+.account .terms{margin:12px 0 0;font-size:13px;line-height:1.55;color:var(--muted);word-break:keep-all}
+.account .terms a{color:var(--accent-text);font-weight:700}
+.account .notice{padding:12px 14px;border-radius:12px;font-size:14px;margin:0 0 14px;line-height:1.55;word-break:keep-all}
+.account .notice.ok{background:var(--trust-soft);color:var(--trust)}
+.account .notice.bad{background:var(--ad-soft);color:var(--accent-text)}
+.account .err{color:var(--accent-text);font-size:14px;font-weight:700;margin:6px 0 0;min-height:1px}
+.account .err:empty{display:none}
+.account .g-btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;background:#fff;color:#1f1f1f;border:1px solid #747775;font-weight:700}
+.account .g-btn:hover{background:#f6f8fa}
+.account .g-btn:disabled{opacity:.6}
+.account .g-logo{width:20px;height:20px;flex:none}
+.account .sent-help{font-size:14px;color:var(--body);line-height:1.6;margin:0 0 12px;word-break:keep-all}
+.account .withdraw{text-align:center;margin:22px 0 0}
+.account .link-btn{min-height:44px;background:none;border:0;padding:0;font:inherit;font-size:14px;color:var(--muted);text-decoration:underline;cursor:pointer}
+.account .danger{color:var(--danger)}
+/* 세 페이지 버튼: 보조 버튼 14/800·모서리 12(사이트 기본 .btn 은 15.5·알약형). 폭 가득 주요 버튼은 아래에서 16 */
+.account .btn{font-size:14px;border-radius:12px}
+
+/* 개인정보 처리방침 */
+.policy{max-width:760px;margin:0 auto 60px}
+.policy .policy-body{padding:6px 22px 18px}
+.policy h2{font-size:18px;font-weight:800;margin:24px 0 8px}
+.policy p,.policy li{font-size:15px;line-height:1.75;color:var(--body);word-break:keep-all}
+.policy table{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0}
+.policy th,.policy td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;color:var(--body)}
+.policy th{background:var(--paper-2);color:var(--ink);font-weight:800}
+@media(max-width:520px){.policy table{font-size:13.5px}.policy th,.policy td{padding:7px}}
+
+/* 확인창(삭제·신고·탈퇴) — 넓은 화면은 가운데, 좁은 화면은 아래에서 올라오는 시트 */
+.ask{width:min(400px,calc(100vw - 32px));padding:22px 22px 18px;border:0;border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.ask::backdrop{background:rgba(15,23,42,.5)}
+.ask h2{margin:0 0 8px;font-size:18px;font-weight:800;letter-spacing:-.02em}
+.ask p{margin:0;font-size:15px;line-height:1.65;color:var(--body);word-break:keep-all}
+.ask-row{display:flex;gap:10px;margin-top:20px}
+.ask-row .btn{flex:1;min-height:48px}
+.ask .btn.danger{background:#c73b25;color:#fff;border-color:#c73b25}   /* 다크 모드의 밝은 --danger 대신 고정색(흰 글자 대비 4.5:1 이상) */
+.ask .btn:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 72%,transparent);outline-offset:2px}
+@media (max-width:640px){.ask{width:100%;max-width:100%;margin:auto 0 0;border-radius:18px 18px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom))}}
+
+/* 분석 요청 게시판(request.html) — 댓글 목록 스타일을 그대로 쓰고 종류·상태만 더한다 */
+.req .acc-card .req-rule{margin:-4px 0 6px;font-size:12.5px}
+.req-kinds{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;border:0}
+.req-kinds label{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:700;color:var(--body);cursor:pointer}
+.req-kinds input{accent-color:var(--ink);margin:0}
+.req .field label{display:block;font-size:14px;font-weight:700;color:var(--ink);margin:0 0 6px}
+.req .field .opt{font-weight:500;color:var(--muted)}
+.req .field input,.req .field textarea{width:100%;font:inherit;font-size:16px;color:var(--ink)}
+.req .field textarea{box-sizing:border-box;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);line-height:1.6;resize:vertical}
+.req .cmt-as{margin-top:10px;font-size:12.5px}
+/* 공용 댓글 클래스(.cmt-*)는 상세 댓글도 쓰므로 .req 범위에서만 줄인다 */
+.req .cmt-head{font-size:12.5px}
+.req .cmt-nick{font-weight:700}
+.req .cmt-act,.acc-me .cmt-act{font-size:12.5px}
+.req .cmt-gate-cta{font-weight:700}
+.req .cmt-empty{font-size:14px}
+.req-item .cmt-body{font-size:14px;line-height:1.6}
+.req-item .cmt-head{align-items:center}
+.req-kind{font-size:12.5px;font-weight:700;color:var(--muted)}
+.req-status{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--body);background:color-mix(in srgb,var(--ink) 7%,var(--card))}
+.req-status.is-picked{color:var(--ink);background:var(--trend-soft)}
+.req-status.is-done{color:var(--trust);background:var(--trust-soft)}
+.req-status.is-declined{color:var(--muted)}
+.req-title{margin:8px 0 0;font-size:16px;font-weight:700;line-height:1.45;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.req-link{display:block;margin:6px 0 0;font-size:12.5px;color:var(--accent-text);overflow-wrap:anywhere}
+.req-go{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;color:var(--trust)}
+.req-meta{margin:6px 0 0;font-size:12.5px;color:var(--muted)}
+.req-more{margin-top:12px}
+/* 요청 게시판 꾸밈: 로그인·내 정보와 같은 노란 머리 카드·둥근 카드 */
+.account.req{max-width:600px}
+.account .req-hero.surface{position:relative;overflow:hidden;margin:0 0 14px;padding:22px 20px 20px;border-radius:18px;
+  background:linear-gradient(180deg,var(--trend-soft) 0%,var(--trend-soft) 45%,var(--card) 100%)}
+.req-mascot{position:absolute;right:12px;top:10px;width:96px;height:96px;object-fit:contain;transform:rotate(6deg);pointer-events:none}
+.req-hero h1{margin:12px 0 8px;padding-right:96px;font-size:22px;font-weight:800;line-height:1.3;letter-spacing:-.03em;color:var(--ink)}
+.req-hero p{margin:0;padding-right:72px;font-size:14px;line-height:1.6;color:var(--body);word-break:keep-all}
+.req-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;list-style:none;margin:16px 0 0;padding:0;counter-reset:none}
+.req-steps li{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 6px;border-radius:12px;background:var(--card);
+  box-shadow:inset 0 0 0 1px var(--line);font-size:12.5px;font-weight:700;color:var(--ink);white-space:nowrap}
+.req-steps li+li::before{content:"";position:absolute;left:-6px;top:50%;width:6px;height:1px;background:var(--line)}
+.req-step-n{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--trend-soft);font-size:12.5px;font-weight:700;color:var(--ink)}
+.req-steps li:last-child .req-step-n{background:var(--trust-soft);color:var(--trust)}
+.req .acc-card{border-radius:18px}
+.req .acc-card h2{margin-bottom:10px;font-size:18px;line-height:1.35}
+.req .cmt-gate{border-radius:12px;background:var(--paper-soft)}
+.req-kinds label:has(input:checked){border-color:color-mix(in srgb,var(--trend) 70%,var(--line));color:var(--ink);background:var(--trend-soft)}
+.req .req-form .btn.primary{min-height:50px;border-radius:12px;font-size:16px}
+.req .req-form input,.req .field textarea{border-radius:12px}
+.req-item{padding:16px 2px}
+@media (max-width:360px){.req-mascot{width:76px;height:76px}.req-hero h1{padding-right:72px}.req-hero p{padding-right:0}.req-steps li{gap:4px;padding:0 4px}.req-step-n{display:none}}
+
+/* ---------- 계정 페이지 리디자인(login·me) — .account 기본값(request.html 도 씀)은 그대로 두고 이 범위에서만 ---------- */
+.account-page footer.site{margin-top:28px}
+.account.acc-login,.account.acc-me{margin-bottom:0;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
+.account.acc-login .acc-card,.account.acc-me .acc-card{margin:0}
+.account.acc-login .lead,.account.acc-me .lead{padding-bottom:4px}
+.acc-login .acc-card h2,.acc-me .acc-card h2{margin:0 0 6px;font-size:18px;font-weight:800;line-height:1.35;letter-spacing:-.02em;color:var(--ink)}
+.acc-login .acc-card,.acc-me .acc-card{padding:18px 18px 16px}
+.acc-link{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;color:var(--accent-text)}
+
+/* 로그인: 가운데 카드 하나(캐릭터·인사 → Google 버튼 → 할 수 있는 것), 카드 밖에 짧은 안내 */
+.account.acc-login{max-width:440px;gap:16px;padding-top:8px}
+.account .acc-auth.surface{overflow:hidden;border-radius:18px;padding:0}
+.acc-hero{position:relative;padding:28px 24px 22px;text-align:center;background:linear-gradient(180deg,var(--trend-soft) 0%,var(--trend-soft) 45%,var(--card) 100%)}
+.acc-mascot{display:block;width:120px;height:120px;margin:0 auto 10px;object-fit:contain}
+.acc-brand{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--card);font-size:12.5px;font-weight:700;letter-spacing:-.01em;color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.acc-brand b{color:var(--accent-text)}
+.acc-hero h1{margin:12px 0 8px;font-size:22px;font-weight:800;line-height:1.3;letter-spacing:-.03em;color:var(--ink);word-break:keep-all}
+.acc-hero p{margin:0;text-wrap:balance;font-size:14px;line-height:1.55;color:var(--body);word-break:keep-all}
+.acc-action{padding:4px 24px 8px}
+.acc-action>.notice{margin:0 0 12px}
+.account .acc-action .g-btn{min-height:52px;border-radius:12px;font-size:16px;box-shadow:0 1px 2px rgba(16,24,40,.06)}
+.account .acc-action .g-btn:hover{box-shadow:0 2px 8px rgba(16,24,40,.10)}
+.account .acc-action .terms{margin-top:10px;font-size:12.5px;text-align:center}
+/* 아이디·비밀번호 폼 */
+.acc-mode{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 0 16px;padding:4px;border-radius:12px;background:var(--paper-soft);box-shadow:inset 0 0 0 1px var(--line)}
+.acc-mode::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 6px);border-radius:9px;background:var(--card);box-shadow:0 1px 3px rgba(16,24,40,.12)}
+.acc-mode:has([data-mode="up"][aria-pressed="true"])::before{transform:translateX(calc(100% + 4px))}
+.acc-mode-b{position:relative;min-height:44px;border:0;border-radius:9px;background:transparent;color:var(--muted);font:700 14px var(--sans);cursor:pointer}
+.acc-mode-b[aria-pressed="true"]{color:var(--ink)}
+.acc-mode-b:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.account .acc-form .field{margin:0 0 12px}
+.account .acc-form .field>label{display:block;margin:0 0 6px;font-size:14px;font-weight:700;color:var(--ink)}
+.account .acc-form input{width:100%;min-height:48px;border-radius:12px;font:inherit;font-size:16px;color:var(--ink)}
+.account .acc-form input:focus{outline:2px solid var(--ink);outline-offset:1px;border-color:var(--ink)}
+.account .acc-form .hint[hidden]{display:none}
+.account .acc-form .err{margin:0 0 10px}
+.acc-remember{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:-4px 0 4px;font-size:14px;font-weight:600;color:var(--body);cursor:pointer;user-select:none}
+.account .acc-form .acc-remember input{width:18px;height:18px;min-height:0;flex:none;margin:0;border-radius:4px;accent-color:var(--ink)}
+.account .acc-submit{min-height:52px;border-radius:12px;font-size:16px}
+.acc-warn{margin:8px 0 0;font-size:12.5px;line-height:1.5;color:var(--accent-text);text-align:center;word-break:keep-all}
+.acc-or{display:flex;align-items:center;gap:12px;margin:18px 0 14px;font-size:12.5px;color:var(--muted)}
+.acc-or::before,.acc-or::after{content:"";flex:1;height:1px;background:var(--line)}
+.acc-or[hidden]{display:none}
+.acc-skip{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin-top:4px;font-size:14px;font-weight:700;color:var(--muted);text-decoration:none}
+.acc-skip:hover{color:var(--ink)}
+.acc-action .empty{margin:8px 0 16px}
+.acc-copy{display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper-soft);font:14px var(--sans);color:var(--ink)}
+/* 할 수 있는 것: 아이콘 세 개 한 줄 */
+.acc-perks{margin:8px 24px 0;padding:16px 0 20px;border-top:1px solid var(--line)}
+.acc-perks ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0}
+.acc-perks li{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:12.5px;line-height:1.45;color:var(--muted);word-break:keep-all}
+.acc-perks b{display:block;margin-bottom:2px;font-size:14px;font-weight:700;color:var(--ink)}
+.acc-ico{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:var(--paper-soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.acc-ico .nav-icon,.acc-ico .nav-icon::before{width:20px;height:20px}
+/* 카드 밖 안내 */
+.acc-facts{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;list-style:none;margin:0;padding:0 8px;font-size:12.5px;line-height:1.5;color:var(--muted);word-break:keep-all}
+.acc-facts[hidden]{display:none}
+.acc-facts li{display:flex;align-items:center;gap:6px}
+.acc-facts li::before{content:"";width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.6}
+@media (max-width:360px){.acc-hero{padding:24px 18px 18px}.acc-action{padding-inline:18px}.acc-perks{margin-inline:18px}}
+
+/* 내 정보: 안내·프로필 */
+.acc-me .me-notices:not(:has(>:not([hidden]))){display:none}
+.acc-me .me-notices>.notice{margin:0}
+.acc-me .me-notices>.notice+.notice{margin-top:8px}
+.acc-me .me-nickbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
+.acc-me .me-nickbar[hidden]{display:none}
+.acc-me .me-nickbar p{margin:0;flex:1 1 220px}
+.acc-me .me-nickbar .btn{min-height:44px;padding:9px 16px;font-size:14px;border-color:currentColor;color:inherit;background:transparent}
+.me-profile{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.me-avatar{display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:var(--accent-soft);color:var(--accent-text);font:800 22px/1 var(--sans)}
+.me-id p{margin:0}
+.me-nick{font-size:22px;font-weight:800;line-height:1.3;letter-spacing:-.02em;color:var(--ink);overflow-wrap:anywhere}
+.me-id .me-email,.me-id .me-since{margin-top:2px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.me-email{word-break:break-all}
+.me-since{font-variant-numeric:tabular-nums}
+
+/* 내 활동: 밑줄 탭(목록 카테고리 탭과 같은 값) + 패널 */
+.u-tabs{display:flex;gap:2px;margin:6px -18px 0;padding:0 12px;border-bottom:1px solid var(--line)}
+.u-tab{display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin-bottom:-1px;padding:10px;border:0;border-bottom:2px solid transparent;border-radius:0;
+  background:transparent;color:var(--muted);font:600 15px var(--sans);letter-spacing:-.01em;white-space:nowrap;cursor:pointer;transition:color .15s,border-color .15s}
+.u-tab:hover{color:var(--ink)}
+.u-tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink);font-weight:800}
+.u-tab:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+.u-tab .cc-n{margin-left:4px;font:600 12px var(--sans);font-variant-numeric:tabular-nums}   /* 흐림(opacity) 없이 --muted 그대로 — 대비 4.5:1 이상 */
+.me-panel{padding-top:4px}
+.me-panel:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:4px}
+.me-loading{margin:0;padding:20px 0 8px;font-size:14px;color:var(--muted)}
+.u-tab .cc-n:empty{display:none}
+.account .notice.me-err{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin:14px 0 6px}
+.me-err p{margin:0;flex:1 1 200px}
+.me-err .btn{min-height:44px;padding:9px 16px;font-size:14px;border-color:currentColor;color:inherit;background:transparent}
+.me-row{display:block;min-height:44px;padding:14px 2px;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.me-list>.me-row:first-child,.feed>.me-row:first-child{border-top:0}
+.me-row>span{display:block}
+.me-row>.me-row-b{display:-webkit-box}
+.me-row-t{font-size:16px;font-weight:700;line-height:1.45;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:color .15s}
+.me-row-b{margin-top:4px;font-size:14px;line-height:1.55;color:var(--body);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
+.me-row-m{margin-top:4px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.me-row .cmt-hidden-note{margin:4px 0 0}
+.me-row.is-gone .me-row-t{color:var(--muted)}
+@media (hover:hover){a.me-row:hover .me-row-t{color:var(--accent-text)}}
+a.me-row:active .me-row-t{color:var(--accent-text)}
+a.me-row:focus-visible,.acc-me .feed-row:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:6px}
+.me-sum{margin:10px 0 2px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;word-break:keep-all}
+.me-empty{padding:20px 0 8px}
+.me-empty p{margin:0;font-size:14px;line-height:1.6;color:var(--muted);word-break:keep-all}
+.me-empty .me-empty-h{margin-bottom:2px;font-size:16px;font-weight:700;color:var(--ink)}
+.me-empty .btn{margin-top:12px;min-height:44px;padding:9px 16px;font-size:14px}
+.me-suggest-h{margin:16px 0 4px;font-size:12.5px;font-weight:700;color:var(--muted);word-break:keep-all}
+.me-more{margin:8px 0 6px}
+
+/* 내 정보 꾸밈: 로그인 화면과 같은 노란 머리 카드·둥근 카드·숫자 타일 탭 */
+.account .me-hero.surface{position:relative;overflow:hidden;margin:0;padding:20px 20px 22px;border-radius:18px;
+  background:linear-gradient(180deg,var(--trend-soft) 0%,var(--trend-soft) 45%,var(--card) 100%)}
+.me-deco{position:absolute;right:14px;top:12px;width:80px;height:80px;object-fit:contain;transform:rotate(8deg);pointer-events:none}
+.me-hero .me-profile{margin-top:16px}
+.me-hero .me-avatar{width:64px;height:64px;font-size:26px;background:var(--card);box-shadow:0 0 0 3px var(--card),0 4px 12px rgba(16,24,40,.10)}
+.me-hero .me-nick{padding-right:64px}
+.acc-me .acc-card{border-radius:18px}
+.me-alerts h2{display:flex;align-items:baseline;gap:8px}
+.me-alerts-n{font-size:12.5px;font-weight:700;color:var(--accent-text)}
+.me-alerts:focus{outline:none}
+.me-alert-t{white-space:normal}
+.me-alert-t b{font-weight:800}
+.me-alert-dot{display:inline-block;width:7px;height:7px;margin:0 7px 2px 0;border-radius:50%;background:var(--accent);vertical-align:middle}
+.req-answer{margin:8px 0 0;padding:9px 12px;border-radius:12px;background:var(--paper-2);font-size:14px;line-height:1.6;color:var(--body)}
+.req-answer b{margin-right:6px;color:var(--ink)}
+.acc-me .u-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 4px;padding:0;border:0}
+.acc-me .u-tab{flex-direction:column-reverse;gap:2px;min-height:76px;margin:0;padding:10px 6px;border:1px solid var(--line);border-radius:12px;
+  background:var(--paper-soft);color:var(--muted);font:700 14px var(--sans);white-space:normal;transition:background-color .15s,border-color .15s,color .15s}
+.acc-me .u-tab:hover{color:var(--ink);border-color:color-mix(in srgb,var(--ink) 25%,var(--line))}
+.acc-me .u-tab[aria-selected="true"]{background:var(--trend-soft);border-color:color-mix(in srgb,var(--trend) 70%,var(--line));color:var(--ink);font-weight:800}
+.acc-me .u-tab:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.acc-me .u-tab .cc-n{margin:0;font:800 22px/1.15 var(--sans);color:var(--ink);letter-spacing:-.02em}
+@media (max-width:360px){.me-deco{width:64px;height:64px}.me-hero .me-nick{padding-right:48px}}
+/* 세 페이지 제목(T1)은 같은 크기: 기본 22, 폭 900 이상 24, 주소창이 보이는 휴대폰 높이는 아래 한 화면 맞춤에서 18 */
+@media (min-width:900px){.acc-hero h1,.req-hero h1,.me-hero .me-nick{font-size:24px}}
+
+/* 계정 설정 */
+.me-settings .set-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:14px 0;border-top:1px solid var(--line)}
+.me-settings h2+.set-row{border-top:0;padding-top:8px}
+.me-settings .set-nick{display:block}
+.me-settings .field{margin:0}
+.me-settings .field>label{display:block;margin:0 0 6px;font-size:14px;font-weight:700;color:var(--ink)}
+.me-settings .nick-line{display:flex;gap:8px}
+.me-settings .nick-line input{flex:1;min-width:0;min-height:46px;font:inherit;font-size:16px;color:var(--ink)}
+.me-settings .nick-line input:focus{outline:2px solid var(--ink);outline-offset:1px;border-color:var(--ink)}
+.me-settings .nick-line .btn{flex:none;min-height:46px;padding:10px 18px;font-size:14px}
+.me-settings .me-back{margin-top:12px}
+.me-settings .set-k{font-size:14px;font-weight:700;color:var(--ink)}
+.me-settings .set-v{flex:1 1 200px;min-width:0;font-size:14px;color:var(--muted);word-break:break-all;text-align:right}
+.me-settings #logout{min-height:44px;padding:9px 16px;font-size:14px}
+.me-leave{padding:0 4px}
+.me-leave p{margin:0;font-size:12.5px;line-height:1.6;color:var(--muted);text-align:center;word-break:keep-all}
+.acc-me .me-leave .withdraw{margin:4px 0 0}
+
+@media (max-width:640px){
+  .account-page footer.site{margin-top:24px}
+  .u-tabs{margin-inline:-16px;padding-inline:8px}
+  .u-tab{flex:1;padding-inline:4px}
+  .me-avatar{width:48px;height:48px;font-size:20px}
+  .me-settings .set-v{text-align:left}
+  .acc-me .acc-card{padding:16px 16px 14px}
+}
+@media (min-width:641px){
+  .account.acc-me{max-width:720px}
+}
+@media (min-width:1025px){
+  /* 데스크톱도 태블릿처럼 한 열로 이어서 보여 준다. 푸터는 본문 열과 같은 폭(준비 중 화면은 클래스가 빠지므로 예전 그대로) */
+  body.account-page:has(.account.acc-login) footer.site{max-width:440px;margin-inline:auto}
+  body.account-page:has(.account.acc-me) footer.site{max-width:720px;margin-inline:auto}
+}
+
+/* ---------- 계정 화면 움직임(로그인·내 정보·요청 게시판) — 줄이기 설정이면 전부 없음. 기본 모양이 완성 상태 ---------- */
+@media (prefers-reduced-motion:no-preference){
+  /* 들어올 때: 카드가 차례로 떠오른다 */
+  .acc-login>*,.acc-me>*,.me-acct>*,.account.req>*{animation:acc-rise .5s var(--ease-out,cubic-bezier(.2,0,0,1)) backwards}
+  .acc-login>:nth-child(2),.acc-me>:nth-child(2),.account.req>:nth-child(2){animation-delay:.08s}
+  .acc-login>:nth-child(3),.acc-me>:nth-child(3),.account.req>:nth-child(3){animation-delay:.16s}
+  .acc-me>:nth-child(4){animation-delay:.24s} .acc-me>:nth-child(n+5){animation-delay:.3s}
+  /* 캐릭터: 톡 튀어나온 뒤 둥실 */
+  .acc-mascot{animation:acc-pop .6s cubic-bezier(.3,1.4,.5,1) .1s backwards,fx-bob 3.4s ease-in-out .7s infinite}
+  .me-deco{animation:acc-pop .6s cubic-bezier(.3,1.4,.5,1) .15s backwards,fx-wiggle 5s ease-in-out 1s infinite}
+  .req-mascot{animation:acc-pop .6s cubic-bezier(.3,1.4,.5,1) .15s backwards,fx-bob 3.8s ease-in-out .75s infinite}
+  .acc-hero h1,.acc-hero p,.acc-brand{animation:acc-rise .5s var(--ease-out,cubic-bezier(.2,0,0,1)) .18s backwards}
+  .acc-hero p{animation-delay:.24s}
+  /* 로그인/회원가입 전환: 흰 판이 미끄러지고, 새로 보이는 칸은 살짝 내려오며 나타난다 */
+  .acc-mode::before{transition:transform .28s var(--ease-pop,cubic-bezier(.3,1.3,.5,1))}
+  .acc-mode-b{transition:color .2s}
+  .account .acc-form .field:not([hidden]),.acc-warn:not([hidden]){animation:acc-drop .28s var(--ease-out,cubic-bezier(.2,0,0,1))}
+  /* 입력 오류: 짧게 흔들림 */
+  .account .acc-form .err:not(:empty),.account #g-err:not(:empty){animation:acc-shake .36s cubic-bezier(.36,.07,.19,.97)}
+  /* 누르는 느낌 */
+  .account .acc-submit,.account .g-btn,.acc-mode-b,.acc-me .u-tab,.req .req-form .btn.primary,.mast-logout,.mast-out{transition:transform .12s ease,background-color .15s,border-color .15s,box-shadow .15s,color .15s}
+  .account .acc-submit:active,.account .g-btn:active,.acc-me .u-tab:active,.req .req-form .btn.primary:active,.mast-logout:active,.mast-out:active{transform:scale(.97)}
+  /* 할 수 있는 것: 아이콘이 차례로 톡, 올리면 살짝 들림 */
+  .acc-perks li{animation:acc-rise .45s var(--ease-out,cubic-bezier(.2,0,0,1)) .35s backwards}
+  .acc-perks li:nth-child(2){animation-delay:.42s} .acc-perks li:nth-child(3){animation-delay:.49s}
+  .acc-ico{transition:transform .2s var(--ease-pop,cubic-bezier(.3,1.3,.5,1)),background-color .2s}
+  @media (hover:hover){ .acc-perks li:hover .acc-ico{transform:translateY(-3px) rotate(-6deg);background:var(--trend-soft)} }
+  .acc-perks li:first-child .acc-ico .nav-icon{animation:fx-heart 2.6s ease-in-out 1.2s infinite}
+  /* 내 정보: 숫자 타일이 차례로 톡, 고른 타일은 살짝 떠 있다 */
+  .acc-me .u-tab{animation:acc-pop .45s cubic-bezier(.3,1.4,.5,1) .3s backwards}
+  .acc-me .u-tab:nth-child(2){animation-delay:.36s} .acc-me .u-tab:nth-child(3){animation-delay:.42s}
+  .acc-me .u-tab[aria-selected="true"]{box-shadow:0 4px 12px color-mix(in srgb,var(--trend) 28%,transparent)}
+  .me-hero .me-avatar{animation:acc-pop .55s cubic-bezier(.3,1.4,.5,1) .1s backwards}
+  /* 요청 게시판: 처리 순서가 1→2→3 차례로 켜진다 */
+  .req-steps li{animation:acc-pop .45s cubic-bezier(.3,1.4,.5,1) .3s backwards}
+  .req-steps li:nth-child(2){animation-delay:.42s} .req-steps li:nth-child(3){animation-delay:.54s}
+  .req-kinds label{transition:background-color .2s,border-color .2s,color .2s,transform .12s ease}
+  .req-kinds label:active{transform:scale(.97)}
+  /* 헤더 로그아웃 아이콘: 올리면 문밖으로 살짝 */
+  @media (hover:hover){ .mast-logout:hover .nav-icon{transform:translateX(2px)} }
+  .mast-logout .nav-icon{transition:transform .2s var(--ease-out,cubic-bezier(.2,0,0,1))}
+}
+@keyframes acc-rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes acc-pop{from{opacity:0;transform:scale(.6)}}
+@keyframes acc-drop{from{opacity:0;transform:translateY(-6px)}}
+@keyframes acc-shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+
+/* ---------- 한 화면 맞춤(login·request·me, body.fit-page) — 세로 640px 이상에서만. 넘치는 목록은 카드 안에서 스크롤하고,
+   그래도 모자라면(작은 화면·확대·키보드) 잘라 내지 않고 평소처럼 페이지가 스크롤된다 ---------- */
+@media (min-height:640px){
+  body.fit-page{--fit-top:64px;--fit-bot:calc(64px + env(safe-area-inset-bottom))}
+  body.fit-page.app-redesign>main.wrap{box-sizing:border-box;display:flex;flex-direction:column;min-height:calc(100dvh - var(--fit-top) - var(--fit-bot));padding-top:12px;padding-bottom:6px}
+  .fit-page .account{flex:1 1 auto;width:100%;margin:0 auto}
+  /* 목록 카드는 contain:size 로 내용 높이를 부모에 올리지 않고, 남는 높이만 채운다(최소 200px) */
+  .fit-page footer.site{flex:none;justify-content:center;margin:6px 0 0;padding:4px 0 0;border-top:0;line-height:1.5}
+  .fit-page footer.site .footer-brand,.fit-page footer.site br{display:none}
+  .fit-page footer.site .footer-copy a{margin-left:8px}
+  .fit-scroll{min-height:0;overflow:auto;scrollbar-width:thin}
+
+  /* 로그인 — 마스코트를 제목 옆으로, 입력 간격을 줄인다 */
+  .fit-page .account.acc-login{display:flex;flex-direction:column;justify-content:safe center;gap:8px;padding-top:0}
+  .fit-page .acc-login>*{flex:none}
+  .fit-page .acc-hero{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center;padding:14px 20px 10px;text-align:left}
+  .fit-page .acc-hero>*{grid-column:2}
+  .fit-page .acc-mascot{grid-column:1;grid-row:1/4;width:68px;height:68px;margin:0}
+  .fit-page .acc-brand{justify-self:start}
+  .fit-page .acc-hero h1{margin:6px 0 2px}
+  .fit-page .acc-hero p{text-wrap:pretty}
+  .fit-page .acc-perks{display:none}
+  .fit-page .acc-action{padding:2px 20px 4px}
+  .fit-page .acc-mode{margin-bottom:10px}
+  .fit-page .acc-mode-b{min-height:40px}
+  .fit-page .account .acc-form .field{margin-bottom:8px}
+  .fit-page .account .acc-form .field>label{margin-bottom:4px}
+  .fit-page .account .acc-form input:not([type=checkbox]){min-height:44px}
+  .fit-page .account .acc-form .hint{margin-top:3px}
+  .fit-page .acc-remember{min-height:36px;margin:0}
+  .fit-page .account #remember-hint{margin:-4px 0 8px}
+  .fit-page .account .acc-submit,.fit-page .account .acc-action .g-btn{min-height:46px}
+  .fit-page .acc-or{margin:10px 0 8px}
+  .fit-page .account .acc-action .terms{margin-top:6px;letter-spacing:-.01em}
+  .fit-page .acc-skip{min-height:40px;margin-top:0}
+
+  /* 분석 요청 — 소개는 줄이고 목록이 남는 높이를 채운다 */
+  .fit-page .account.req{display:flex;flex-direction:column;gap:10px}
+  .fit-page .req .req-hero.surface,.fit-page .req .acc-card{flex:none;margin:0}
+  .fit-page .req .req-hero.surface{padding:14px 18px}
+  .fit-page .req-mascot{width:64px;height:64px;top:8px}
+  .fit-page .req-hero h1{margin:8px 0 4px;padding-right:64px}
+  .fit-page .req-hero p{padding-right:48px;line-height:1.5}
+  .fit-page .req-steps{margin-top:10px}
+  .fit-page .req-steps li{min-height:32px}
+  .fit-page .req .acc-card{padding:14px 18px}
+  .fit-page .req .acc-card h2{margin-bottom:8px}
+  .fit-page .req-kinds{margin-bottom:10px}
+  .fit-page .req-kinds label{min-height:40px}
+  .fit-page .req .field{margin-bottom:10px}
+  .fit-page .req .field textarea{height:68px}
+  .fit-page .req .req-form .btn.primary{min-height:46px}
+  .fit-page .account .req-form .err{margin:0 0 8px}
+  .fit-page .req .cmt-as{margin-top:6px}
+  .fit-page #reqBoard{flex:1 1 auto;contain:size;min-height:200px;display:flex;flex-direction:column}
+  .fit-page .req-rule{flex:none}
+  .fit-page .req-list{flex:1 1 auto;margin:0}
+  .fit-page .req-more{flex:none;min-height:40px;margin-top:8px}
+
+  /* 내 정보 — 알림·활동 목록은 카드 안에서 스크롤, 계정 설정은 한 줄씩 */
+  .fit-page .account.acc-me{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+  .fit-page .acc-me>*{flex:none}
+  .fit-page .account .me-hero.surface{padding:14px 18px}
+  .fit-page .me-deco{width:60px;height:60px;top:8px}
+  .fit-page .me-hero .me-profile{margin-top:10px}
+  .fit-page .me-hero .me-avatar{width:48px;height:48px;font-size:20px}
+  .fit-page .acc-me .acc-card{padding:14px 18px}
+  .fit-page .acc-me .acc-card h2{margin-bottom:4px}
+  .fit-page .me-alerts{display:flex;flex-direction:column;max-height:30vh;min-height:0;flex:0 1 auto}
+  .fit-page .me-activity{flex:1 1 auto;contain:size;min-height:190px;display:flex;flex-direction:column}
+  .fit-page .acc-me .u-tabs{flex:none;margin:8px 0 2px}
+  .fit-page .acc-me .u-tab{flex-direction:row-reverse;justify-content:center;gap:6px;min-height:46px;padding:6px}
+  .fit-page .acc-me .u-tab .cc-n{font-size:18px}
+  .fit-page .me-settings .set-row{padding:8px 0}
+  .fit-page .me-settings .nick-line input,.fit-page .me-settings .nick-line .btn{min-height:44px}
+  .fit-page .me-settings .hint{margin-top:4px}
+  .fit-page .me-leave{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px}
+  .fit-page .me-leave .muted{font-size:12.5px}
+  .fit-page .account .me-leave .withdraw{margin:0}
+}
+@media (min-height:640px) and (min-width:1025px){ body.fit-page{--fit-top:72px;--fit-bot:0px} }
+/* 휴대폰 높이: 로그인 소개 문장과 안내 점 목록은 접는다(개인정보 처리방침 링크는 약관 문장에 남는다) */
+@media (min-height:640px) and (max-height:900px) and (max-width:899px){
+  .fit-page .req-mascot{width:52px;height:52px}
+  .fit-page .req-hero .req-steps{margin-right:52px}
+  .fit-page .acc-hero{padding:12px 16px 8px}
+  .fit-page .acc-action{padding-inline:16px}
+  .fit-page .acc-mascot{width:56px;height:56px}
+  .fit-page .acc-hero .acc-brand,.fit-page .req-hero .acc-brand{display:none}
+  .fit-page .acc-hero h1,.fit-page .req-hero h1{margin-top:0}
+  .fit-page .req .req-hero.surface,.fit-page .req .acc-card,.fit-page .acc-me .acc-card{padding-inline:16px}
+  .fit-page .acc-hero p,.fit-page .acc-facts,.fit-page .req-hero p,.fit-page .req-rule{display:none}
+  .fit-page .req-hero h1{margin-bottom:0}
+  .fit-page .me-deco,.fit-page .me-hero .acc-brand{display:none}
+  .fit-page .account .me-hero.surface{padding:10px 16px}
+  .fit-page .me-hero .me-profile{margin-top:0}
+  .fit-page .me-hero .me-nick{padding-right:0}
+  .fit-page .acc-me .notice{padding:10px 12px}
+  .fit-page .acc-me .me-nickbar .btn{min-height:40px;padding:6px 14px}
+  .fit-page .me-alerts{max-height:21vh}
+  .fit-page .acc-me .me-nickbar{flex-wrap:nowrap;padding:8px 10px 8px 12px;font-size:12.5px;line-height:1.45}
+  .fit-page .acc-me .me-nickbar p{flex:1 1 0}
+  .fit-page .me-settings .hint:not(.err){display:none}
+}
+/* 주소창이 보이는 휴대폰(보이는 높이 ~720px 이하): 소개 머리를 한 줄 제목으로 */
+@media (min-height:640px) and (max-height:720px) and (max-width:899px){
+  .fit-page .acc-hero{display:block;padding:10px 16px 6px}
+  .fit-page .acc-mascot,.fit-page .acc-hero h1 br{display:none}
+  .fit-page .acc-hero h1{margin:0}
+  .fit-page .acc-hero h1,.fit-page .req-hero h1,.fit-page .me-hero .me-nick{font-size:18px}
+  .fit-page .acc-mode{margin-bottom:8px}
+  .fit-page .account #remember-hint{margin-bottom:6px}
+  .fit-page .me-acct-sub{display:none}
+  .fit-page .acc-or{margin:6px 0}
+  .fit-page .account .acc-action .terms{margin-top:4px}
+  .fit-page .acc-skip{min-height:36px}
+  body.fit-page:has(.acc-login) footer.site{display:none}
+  .fit-page .req-mascot{width:48px;height:48px}
+  .fit-page .acc-mode-b{min-height:36px}
+  .fit-page .acc-remember{min-height:32px}
+  .fit-page .account.req,.fit-page .account.acc-me{gap:8px}
+  .fit-page .account .acc-form .field{margin-bottom:6px}
+  .fit-page .acc-or{margin:4px 0}
+  .fit-page .me-alerts{max-height:15vh}
+  .fit-page .me-activity{min-height:150px}
+  /* 요청: 로그인 폼이 있을 때 처리 순서 줄은 접고 목록 하한을 낮춘다 */
+  .fit-page .req-steps{display:none}
+  .fit-page .req-kinds{margin-bottom:8px}
+  body.fit-page:has(.req-form) #reqBoard{min-height:150px}
+}
+/* 요청 폼: 선택 항목(링크·궁금한 점)은 제목 칸을 누르거나 뭔가 적었을 때 펼친다 — 좁은 화면과 키 낮은 넓은 화면 */
+@media (min-height:640px) and (max-width:899px),(min-height:640px) and (max-height:820px){
+  .fit-page .req-form:not(:focus-within):not(:has(:is(input,textarea):not([type=radio]):not(:placeholder-shown))) .field:has(.opt){display:none}
+}
+
+/* 넓은 화면: 두 칸으로 나눠 한 화면에 */
+@media (min-height:640px) and (min-width:900px){
+  .fit-page .account.acc-login{max-width:880px}
+  .fit-page .acc-auth.surface{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+  .fit-page .acc-hero{grid-column:1;grid-row:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 28px 16px;text-align:center}
+  .fit-page .acc-mascot{width:112px;height:112px;margin:0 auto 10px}
+  .fit-page .acc-brand{align-self:center}
+  .fit-page .acc-hero h1{margin:12px 0 6px}
+  .fit-page .acc-perks{display:block;grid-column:1;grid-row:2;margin:0 28px;padding:16px 0 24px}
+  .fit-page .acc-action{grid-column:2;grid-row:1/3;align-self:center;padding:24px 28px;border-left:1px solid var(--line)}
+
+  .fit-page .account.req{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto minmax(0,1fr);max-width:1080px}
+  .fit-page #reqForm{grid-column:1;grid-row:2;align-self:start;max-height:100%}
+  .fit-page #reqBoard{grid-column:2;grid-row:1/3;min-height:0}
+}
+@media (min-height:640px) and (min-width:700px){
+  .fit-page .account.acc-me{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-rows:auto auto minmax(0,1fr) auto;
+    grid-template-areas:"hero alerts" "notes alerts" "set act" "leave act";align-items:start;max-width:1080px}
+  .fit-page .me-hero{grid-area:hero}
+  .fit-page .me-notices{grid-area:notes}
+  .fit-page .me-settings{grid-area:set}
+  .fit-page .me-leave{grid-area:leave}
+  .fit-page .me-alerts{grid-area:alerts;align-self:stretch;max-height:none;contain:size}
+  .fit-page .me-activity{grid-area:act;align-self:stretch;min-height:0}
+}
+
+/* 내 정보 '계정 설정' 접기 — 휴대폰 한 화면 맞춤에서만 버튼이 보이고, 그 밖에서는 늘 펼친 그대로 */
+.me-acct{display:contents}
+.me-acct-toggle{display:none}
+@media (min-height:640px) and (max-width:699px){
+  .fit-page .me-acct-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:52px;padding:8px 18px;
+    border-radius:18px;font:inherit;text-align:left;color:var(--ink);cursor:pointer}
+  .fit-page .me-acct-toggle:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .me-acct-t{display:flex;flex-direction:column;font-size:16px;font-weight:800}
+  .me-acct-sub{font-size:12.5px;font-weight:500;color:var(--muted)}
+  .me-acct-chev{flex:none;width:9px;height:9px;margin-right:4px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s}
+  .me-acct-toggle[aria-expanded="true"] .me-acct-chev{transform:rotate(-135deg)}
+  .fit-page .me-acct:not(.is-open){display:none}
+}
+/* 내 정보 2단(폭 700~899): 머리 칸이 좁아 장식을 빼고 닉네임에 폭을 준다 */
+@media (min-height:640px) and (min-width:700px) and (max-width:899px){
+  .fit-page .me-deco{display:none}
+  .fit-page .me-hero .me-nick{padding-right:0}
+}

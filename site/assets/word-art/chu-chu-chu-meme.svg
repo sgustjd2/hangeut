@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240">
+  <rect width="320" height="240" fill="#fdfcf8"/>
+  <defs>
+    <filter id="ink" x="-3%" y="-3%" width="106%" height="106%">
+      <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2" seed="7" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale=".38" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <style>
+    .drawing{fill:none;stroke:#1c1c1c;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+    .detail{stroke-width:.85}
+    .dancer{transform-box:fill-box;transform-origin:50% 100%;animation:dance 6s ease-in-out infinite}
+    .melody{transform-box:fill-box;transform-origin:50% 80%;animation:melody 6s ease-in-out infinite}
+    .beat{transform-box:fill-box;transform-origin:center;animation:beat 4s ease-in-out infinite}
+    @keyframes dance{
+      0%,100%{transform:rotate(-3deg)}
+      18%,52%,84%{transform:rotate(3deg)}
+      34%,68%{transform:rotate(-2deg)}
+    }
+    @keyframes melody{
+      0%,100%{transform:translateY(2px) rotate(-4deg);opacity:.65}
+      30%,72%{transform:translateY(-4px) rotate(4deg);opacity:1}
+      50%{transform:translateY(0) rotate(-1deg);opacity:.85}
+    }
+    @keyframes beat{
+      0%,100%{transform:scale(1)}
+      12%,37%,62%,87%{transform:scale(1.055)}
+      24%,49%,74%{transform:scale(1)}
+    }
+    @media (prefers-reduced-motion: reduce){ * { animation: none !important } }
+  </style>
+
+  <g class="drawing" filter="url(#ink)">
+    <!-- A curled film ribbon holds three little cuts of the same dance. -->
+    <path d="M58 168 Q137 174 222 167 Q246 165 257 175 L256 203 Q239 194 220 198 Q136 205 58 198Z" fill="#fdfcf8"/>
+    <path class="detail" d="M59 175 Q140 181 222 174 Q244 172 256 181 M59 191 Q139 198 221 191 Q242 188 256 196"/>
+    <path class="detail" d="M114 178 114 195 M170 177 170 195 M224 174 224 190"/>
+    <g class="detail">
+      <path d="m66 170 6 .3-.1 3-6-.3z m17 1 6 .3-.1 3-6-.3z m17 1 6 .3-.1 3-6-.3z
+               m22 1 6 .1v3l-6-.1z m17 0 6-.1v3l-6 .1z m17-.4 6-.2v3l-6 .2z
+               m22-.5 6-.3v3l-6 .3z m17-.8 6-.4v3l-6 .4z m17-1 6-.4v3l-6 .4z
+               m18-1 6 .1v3l-6-.1z m16 2 5 2-1 3-5-2z"/>
+      <path d="m66 194 6 .4-.1 3-6-.4z m17 1 6 .4-.1 3-6-.4z m17 1 6 .3-.1 3-6-.3z
+               m22 1 6 .1v3l-6-.1z m17 0 6-.1v3l-6 .1z m17-.3 6-.2v3l-6 .2z
+               m22-.7 6-.3v3l-6 .3z m17-.8 6-.4v3l-6 .4z m17-1 6-.5v3l-6 .5z
+               m18-1.3 6-.1v3l-6 .1z"/>
+      <ellipse cx="86" cy="181" rx="2.1" ry="2.5"/>
+      <path d="m86 184-.3 5 m0-3-5-2 m5 2 5-3 m-5 6-4 3 m4-3 4 3"/>
+      <ellipse cx="142" cy="182" rx="2.1" ry="2.5"/>
+      <path d="m142 185 .3 5 m0-3-5-4 m5 4 5-1 m-5 4-4 2 m4-2 4 2"/>
+      <ellipse cx="198" cy="180" rx="2.1" ry="2.5"/>
+      <path d="m198 183-.4 5 m0-3-5 1 m5-1 5-4 m-5 7-4 3 m4-3 4 2"/>
+    </g>
+
+    <!-- A small, unbranded speaker. -->
+    <path d="M65 123 Q65 120 69 120 L91 121 Q94 121 94 125 L93 162 Q93 165 89 165 L67 164 Q64 164 64 161Z" fill="#fdfcf8"/>
+    <circle cx="79" cy="131" r="3.3"/>
+    <g class="beat">
+      <circle cx="79" cy="150" r="9"/>
+      <circle class="detail" cx="79" cy="150" r="4.7"/>
+    </g>
+    <path class="detail" d="M60 143 Q55 149 59 155 M99 142 Q104 149 100 156"/>
+    <path class="detail" d="M69 167 Q78 168 88 167"/>
+
+    <!-- Faceless figure, with paired open strokes for each limb. -->
+    <g class="dancer">
+      <path d="M146 124 Q143 137 135 148 L130 160 M152 126 Q151 140 141 151 L136 161" fill="#fdfcf8"/>
+      <path d="M159 125 Q167 135 172 145 L182 152 M165 122 Q173 132 178 141 L185 147" fill="#fdfcf8"/>
+      <path d="M129 159 Q125 160 124 165 Q132 167 139 165 L137 161" fill="#fdfcf8"/>
+      <path d="M181 152 Q182 157 189 158 L194 155 Q192 151 186 148" fill="#fdfcf8"/>
+
+      <path d="M140 89 Q129 89 123 80 L115 69 M143 96 Q128 98 119 85 L110 73" fill="#fdfcf8"/>
+      <path d="M164 90 Q175 98 184 90 L192 80 M166 97 Q178 106 189 96 L197 85" fill="#fdfcf8"/>
+      <path d="M115 69 Q113 64 109 64 Q105 64 107 68 L110 73"/>
+      <path d="M192 80 Q191 75 195 73 Q199 71 200 75 Q200 80 197 85"/>
+
+      <path d="M141 87 Q150 84 162 88 L168 111 Q167 119 171 126 Q158 132 140 126 Q143 113 139 101Z" fill="#c47e70"/>
+      <path class="detail" d="M147 91 Q147 106 145 116 M161 110 Q160 118 164 126 M144 123 Q155 126 166 123"/>
+
+      <path d="m149 79-.4 7 m5-7 1 7"/>
+      <path d="M144 66 Q143 59 150 58 Q158 58 159 66 L160 71 Q158 80 152 81 Q145 79 144 72Z" fill="#fdfcf8"/>
+      <path d="M144 68 Q140 61 145 56 Q150 52 157 57 Q162 60 160 67 Q157 62 151 63 Q148 68 144 68" fill="#1c1c1c" stroke-width=".9"/>
+      <path class="detail" d="M145 74 Q141 73 142 70"/>
+    </g>
+
+    <!-- Three musical kisses drift together as one quiet accent. -->
+    <g class="melody">
+      <path d="M198 61 C187 54 190 47 195 49 Q199 50 199 54 Q201 48 205 50 C212 54 204 59 198 61Z" fill="#c47e70" stroke-width="1.4"/>
+      <path d="M221 79 C211 72 214 66 218 68 Q222 69 222 72 Q225 67 228 70 C233 75 226 78 221 79Z" fill="#c47e70" stroke-width="1.4"/>
+      <path d="M237 101 C229 95 232 90 235 92 Q238 93 238 95 Q240 91 243 94 C247 98 241 100 237 101Z" fill="#c47e70" stroke-width="1.4"/>
+      <path d="M177 60 Q178 50 177 43 L185 41 186 51"/>
+      <ellipse cx="174" cy="61" rx="3.2" ry="2" transform="rotate(-18 174 61)" fill="#1c1c1c" stroke-width=".8"/>
+      <ellipse cx="183" cy="52" rx="3.2" ry="2" transform="rotate(-18 183 52)" fill="#1c1c1c" stroke-width=".8"/>
+      <path class="detail" d="m178 47 7-2"/>
+    </g>
+
+    <!-- Editing scissors, set down beside the ribbon. -->
+    <g transform="translate(237 139) rotate(-16)">
+      <ellipse cx="0" cy="12" rx="4" ry="5"/>
+      <ellipse cx="11" cy="12" rx="4" ry="5"/>
+      <path d="M2 8 13-8 Q15-11 14-5 L8 7 M9 8-2-8 Q-4-11-3-5 L3 7"/>
+      <circle cx="5.5" cy="4.5" r="1" fill="#1c1c1c" stroke="none"/>
+    </g>
+    <path class="detail" d="M108 168 Q113 169 118 168 M198 165 Q208 166 216 164"/>
+  </g>
+</svg>

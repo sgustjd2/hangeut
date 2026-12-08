@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<script src="assets/vt.js?v=cards2-20261128"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#151a23" media="(prefers-color-scheme: dark)" />
+<title>한끗 작동 방식 — AI가 모으고 코드가 검증하고 사람이 승인합니다</title>
+<meta name="description" content="한끗은 에이전트가 유행·맛집 후기를 모으고, 코드가 출처와 근거를 검증하며, 애매한 건 사람이 승인하는 자동 운영 서비스입니다. 수집·검증·재판정 흐름과 점수 기준을 공개합니다." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="한끗" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="한끗 작동 방식 — AI가 모으고 코드가 검증하고 사람이 승인합니다" />
+<meta property="og:description" content="수집·검증·사람 승인·재판정까지, 한끗이 매일 돌아가는 방식과 점수 기준을 공개합니다." />
+<link rel="canonical" href="https://az2mz.vercel.app/about.html" />
+<meta property="og:url" content="https://az2mz.vercel.app/about.html" />
+<meta property="og:image" content="https://az2mz.vercel.app/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="한끗 — 요즘 유행, 광고야 진짜야?" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://az2mz.vercel.app/og.png" />
+<meta name="twitter:title" content="한끗 작동 방식" />
+<meta name="twitter:description" content="수집·검증·사람 승인·재판정까지, 한끗이 매일 돌아가는 방식과 점수 기준을 공개합니다." />
+<link rel="icon" href="favicon.ico?v=char1" sizes="16x16 32x32 48x48" />
+<link rel="icon" type="image/png" href="icon-192.png?v=char1" sizes="192x192" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=char1" />
+<link rel="manifest" href="site.webmanifest" />
+<link rel="stylesheet" href="assets/styles.css?v=font1-20261208" />
+<link rel="stylesheet" href="assets/fun.css?v=mob1-20261207" />
+<link rel="stylesheet" href="assets/char.css?v=fix17-20261208" />
+<link rel="stylesheet" href="assets/social.css?v=cm19-20261208" />
+<link rel="stylesheet" href="assets/about.css?v=about23-20261208" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"AboutPage","@id":"https://az2mz.vercel.app/about.html","url":"https://az2mz.vercel.app/about.html","name":"한끗 작동 방식","inLanguage":"ko-KR","isPartOf":{"@id":"https://az2mz.vercel.app/#website"},"description":"에이전트 수집, 결정적 코드 검증, 사람 승인, 매일 재판정으로 운영되는 트렌드 번역소 한끗의 작동 방식과 점수 기준."}
+</script>
+</head>
+<body class="app-redesign">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <div data-mast></div>
+  <main class="wrap about" id="main" tabindex="-1">
+
+    <section class="lead ab-hero">
+      <img class="ab-char" src="assets/char/hero.webp" alt="" width="150" height="164" decoding="async">
+      <span class="kicker">한끗 작동 방식</span>
+      <h1>AI가 모으고,<br>코드가 검증하고,<br>사람이 승인합니다</h1>
+      <p class="ab-lede">한끗은 요즘 유행과 SNS 맛집 후기를 <b>뜻 · 지금 단계 · 광고 여부 · 근거 출처</b>로 번역합니다. AI에게 글 한 편을 맡기고 끝내지 않고, 역할이 다른 에이전트 여러 개가 만들고 코드와 사람이 확인하는 흐름으로 매일 돌아갑니다.</p>
+      <ul class="ab-roles" aria-label="세 가지 역할">
+        <li class="r-ai"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg><b>에이전트</b><span>찾고 쓰고 의심합니다</span></li>
+        <li class="r-code"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg><b>코드</b><span>정해진 규칙대로 확인</span></li>
+        <li class="r-human"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><b>사람</b><span>애매한 것만 최종 결정</span></li>
+      </ul>
+    </section>
+
+    <section class="ab-sec surface" aria-labelledby="ab-flow">
+      <div class="sec-head"><h2 id="ab-flow">에이전트 흐름</h2><span class="note">한 건이 게시되기까지</span></div>
+      <figure class="fl">
+        <div class="fl-canvas">
+<svg class="fl-svg" viewBox="0 0 1080 480" role="img" aria-labelledby="flsvg-t flsvg-d">
+<title id="flsvg-t">에이전트 흐름도</title>
+<desc id="flsvg-d">수집 슬롯이 수집·분석 에이전트를 깨우면, 의심 검증 에이전트가 최신성과 출처를 확인하고, 코드 게이트가 근거를 대조한 뒤, 보류된 것만 사람이 결정해 게시·배포합니다(12시간 동안 반응이 없으면 자동 게시). 게시 후에는 매일 재판정 고리가 다시 처음으로 돌아갑니다. 수집·분석 에이전트는 분석 모델, 교훈 노트(기억), 웹·SNS 검색 도구를 쓰고, 의심 검증 에이전트는 독립 재검색과 링크 열기 도구를 씁니다.</desc>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5L8 5 1 8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4"/><circle cx="12" cy="3.5" r="1"/><circle cx="9" cy="13.5" r="1.2"/><circle cx="15" cy="13.5" r="1.2"/><path d="M9.5 17h5"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 20h16"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+<symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7" ry="2.8"/><path d="M5 5.5v13c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-13"/><path d="M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol>
+<symbol id="i-msg" viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+</defs>
+<g class="loop">
+<path class="ln dash flow" d="M990 107 V330 Q990 410 910 410 H705" marker-end="url(#ar)"/>
+<path class="ln dash flow" d="M375 410 H190 Q90 410 90 330 V112" marker-end="url(#ar)"/>
+<g class="nd k-ag2"><rect class="bx" x="375" y="380" width="330" height="60" rx="16"/><rect class="ib" x="385" y="393" width="34" height="34" rx="9"/><use class="gl" href="#i-clock" x="392" y="400" width="20" height="20"/><text class="t1" x="429" y="408">매일 재판정</text><text class="t2" x="429" y="426">재판정 에이전트 · 광고 재확인 · 교훈 기록</text><text class="tg" x="377" y="372">매일 되돌아오는 고리</text></g>
+</g>
+<g class="main">
+<line class="ln" x1="170" y1="71" x2="190" y2="71"/>
+<circle class="rg" cx="165" cy="71" r="5"/><circle class="rg" cx="195" cy="71" r="5"/>
+<line class="ln" x1="350" y1="71" x2="370" y2="71"/>
+<circle class="rg" cx="345" cy="71" r="5"/><circle class="rg" cx="375" cy="71" r="5"/>
+<line class="ln" x1="530" y1="71" x2="550" y2="71"/>
+<circle class="rg" cx="525" cy="71" r="5"/><circle class="rg" cx="555" cy="71" r="5"/>
+<line class="ln" x1="710" y1="71" x2="730" y2="71"/>
+<circle class="rg" cx="705" cy="71" r="5"/><circle class="rg" cx="735" cy="71" r="5"/>
+<line class="ln" x1="890" y1="71" x2="910" y2="71"/>
+<circle class="rg" cx="885" cy="71" r="5"/><circle class="rg" cx="915" cy="71" r="5"/>
+</g>
+<g class="nd k-tr"><text class="tg" x="17" y="29">트리거</text><rect class="bx" x="15" y="40" width="150" height="62" rx="16"/><rect class="ib" x="25" y="54" width="34" height="34" rx="9"/><use class="gl" href="#i-bolt" x="32" y="61" width="20" height="20"/><text class="t1" x="67" y="69">수집 슬롯</text><text class="t2" x="67" y="87">하루 3번</text></g>
+<g class="nd k-ai"><text class="tg" x="197" y="29">에이전트</text><rect class="nb" x="321" y="14" width="24" height="20" rx="6"/><text class="nn" x="333" y="28.5" text-anchor="middle">1</text><rect class="bx" x="195" y="40" width="150" height="62" rx="16"/><rect class="ib" x="205" y="54" width="34" height="34" rx="9"/><use class="gl" href="#i-bot" x="212" y="61" width="20" height="20"/><text class="t1" x="247" y="69">수집 · 분석</text><text class="t2" x="247" y="87">에이전트 팀</text></g>
+<g class="nd k-ai"><text class="tg" x="377" y="29">에이전트</text><rect class="nb" x="501" y="14" width="24" height="20" rx="6"/><text class="nn" x="513" y="28.5" text-anchor="middle">2</text><rect class="bx" x="375" y="40" width="150" height="62" rx="16"/><rect class="ib" x="385" y="54" width="34" height="34" rx="9"/><use class="gl" href="#i-search" x="392" y="61" width="20" height="20"/><text class="t1" x="427" y="69">의심 검증</text><text class="t2" x="427" y="87">최신성 · 출처</text></g>
+<g class="nd k-co"><text class="tg" x="557" y="29">코드</text><rect class="nb" x="681" y="14" width="24" height="20" rx="6"/><text class="nn" x="693" y="28.5" text-anchor="middle">3</text><rect class="bx" x="555" y="40" width="150" height="62" rx="16"/><rect class="ib" x="565" y="54" width="34" height="34" rx="9"/><use class="gl" href="#i-code" x="572" y="61" width="20" height="20"/><text class="t1" x="607" y="69">코드 게이트</text><text class="t2" x="607" y="87">LLM 아님</text></g>
+<g class="nd k-hu"><text class="tg" x="737" y="29">사람</text><rect class="nb" x="861" y="14" width="24" height="20" rx="6"/><text class="nn" x="873" y="28.5" text-anchor="middle">4</text><rect class="bx" x="735" y="40" width="150" height="62" rx="16"/><rect class="ib" x="745" y="54" width="34" height="34" rx="9"/><use class="gl" href="#i-user" x="752" y="61" width="20" height="20"/><text class="t1" x="787" y="69">사람 승인</text><text class="t2" x="787" y="87">보류만 결정</text></g>
+<g class="nd k-co"><text class="tg" x="917" y="29">자동</text><rect class="nb" x="1041" y="14" width="24" height="20" rx="6"/><text class="nn" x="1053" y="28.5" text-anchor="middle">5</text><rect class="bx" x="915" y="40" width="150" height="62" rx="16"/><rect class="ib" x="925" y="54" width="34" height="34" rx="9"/><use class="gl" href="#i-up" x="932" y="61" width="20" height="20"/><text class="t1" x="967" y="69">게시 · 배포</text><text class="t2" x="967" y="87">Vercel</text></g>
+<g class="subs">
+<path class="ln dash flow" d="M225 107 C225 165 190 150 190 201" marker-end="url(#ar)"/>
+<circle class="rg" cx="225" cy="102" r="5"/><rect class="pl" x="205.0" y="112" width="40" height="20" rx="10"/><text class="pt" x="225" y="126" text-anchor="middle">모델</text>
+<g class="sb k-ai"><circle class="cc" cx="190" cy="232" r="27"/><use class="gl" href="#i-spark" x="178" y="220" width="24" height="24"/><text class="s1" x="190" y="279" text-anchor="middle">분석 모델</text><text class="s2" x="190" y="295" text-anchor="middle">모델</text></g>
+<path class="ln dash flow" d="M270 107 V201" marker-end="url(#ar)"/>
+<circle class="rg" cx="270" cy="102" r="5"/><rect class="pl" x="250.0" y="112" width="40" height="20" rx="10"/><text class="pt" x="270" y="126" text-anchor="middle">기억</text>
+<g class="sb k-ai"><circle class="cc" cx="270" cy="232" r="27"/><use class="gl" href="#i-db" x="258" y="220" width="24" height="24"/><text class="s1" x="270" y="279" text-anchor="middle">교훈 노트</text><text class="s2" x="270" y="295" text-anchor="middle">기억</text></g>
+<path class="ln dash flow" d="M315 107 C315 165 350 150 350 201" marker-end="url(#ar)"/>
+<circle class="rg" cx="315" cy="102" r="5"/><rect class="pl" x="295.0" y="112" width="40" height="20" rx="10"/><text class="pt" x="315" y="126" text-anchor="middle">도구</text>
+<g class="sb k-ai"><circle class="cc" cx="350" cy="232" r="27"/><use class="gl" href="#i-search" x="338" y="220" width="24" height="24"/><text class="s1" x="350" y="279" text-anchor="middle">웹·SNS 검색</text><text class="s2" x="350" y="295" text-anchor="middle">도구</text></g>
+<path class="ln dash flow" d="M450 107 C450 165 440 150 440 201" marker-end="url(#ar)"/>
+<path class="ln dash flow" d="M450 107 C450 165 530 150 530 201" marker-end="url(#ar)"/>
+<circle class="rg" cx="450" cy="102" r="5"/><rect class="pl" x="430.0" y="112" width="40" height="20" rx="10"/><text class="pt" x="450" y="126" text-anchor="middle">도구</text>
+<g class="sb k-ai"><circle class="cc" cx="440" cy="232" r="27"/><use class="gl" href="#i-search" x="428" y="220" width="24" height="24"/><text class="s1" x="440" y="279" text-anchor="middle">독립 재검색</text><text class="s2" x="440" y="295" text-anchor="middle">도구</text></g>
+<g class="sb k-ai"><circle class="cc" cx="530" cy="232" r="27"/><use class="gl" href="#i-link" x="518" y="220" width="24" height="24"/><text class="s1" x="530" y="279" text-anchor="middle">링크 열기</text><text class="s2" x="530" y="295" text-anchor="middle">도구</text></g>
+<path class="ln dash flow" d="M810 107 V201" marker-end="url(#ar)"/>
+<circle class="rg" cx="810" cy="102" r="5"/><rect class="pl" x="790.0" y="112" width="40" height="20" rx="10"/><text class="pt" x="810" y="126" text-anchor="middle">도구</text>
+<g class="sb k-hu"><circle class="cc" cx="810" cy="232" r="27"/><use class="gl" href="#i-msg" x="798" y="220" width="24" height="24"/><text class="s1" x="810" y="279" text-anchor="middle">디스코드 버튼</text><text class="s2" x="810" y="295" text-anchor="middle">도구</text></g>
+</g>
+</svg>
+        </div>
+        <div class="fl-cards">
+        <ol class="fl-stages">
+          <li class="fl-stage k-ai">
+            <span class="fl-n">1</span>
+            <h3>수집 · 분석</h3>
+            <span class="fl-who">에이전트 팀</span>
+            <ul class="fl-chips">
+              <li>수집 에이전트</li>
+              <li>분석 에이전트<small>광고·신뢰·만족</small></li>
+              <li>정리 에이전트</li>
+              <li>본문 작성 에이전트</li>
+            </ul>
+          </li>
+          <li class="fl-stage k-ai">
+            <span class="fl-n">2</span>
+            <h3>의심하며 검증</h3>
+            <span class="fl-who">에이전트 팀</span>
+            <ul class="fl-chips">
+              <li>최신성 검증 에이전트<small>“진짜 지금 뜨나?”</small></li>
+              <li>출처 검증 에이전트<small>“링크가 그 주제를 다루나?”</small></li>
+            </ul>
+          </li>
+          <li class="fl-stage k-code">
+            <span class="fl-n">3</span>
+            <h3>코드 게이트</h3>
+            <span class="fl-who">결정적 스크립트</span>
+            <ul class="fl-chips">
+              <li>출처 링크 생존<small>404·410 제거</small></li>
+              <li>근거 대조<small>수치·매체·확산 표현</small></li>
+              <li>통과 출처 1개 이상</li>
+            </ul>
+          </li>
+          <li class="fl-stage k-human">
+            <span class="fl-n">4</span>
+            <h3>사람 승인</h3>
+            <span class="fl-who">보류된 것만</span>
+            <ul class="fl-chips">
+              <li class="ok">통과<small>자동 게시</small></li>
+              <li class="hold">보류<small>게시 · 버리기 · 나중에 · 12시간 무응답이면 게시</small></li>
+            </ul>
+          </li>
+          <li class="fl-stage k-code">
+            <span class="fl-n">5</span>
+            <h3>게시 · 배포</h3>
+            <span class="fl-who">자동</span>
+            <ul class="fl-chips">
+              <li>정적 페이지 생성</li>
+              <li>Vercel 배포</li>
+            </ul>
+          </li>
+        </ol>
+        <div class="fl-loop">
+          <i class="fl-up" aria-hidden="true"></i><i class="fl-down" aria-hidden="true"></i>
+          <span class="fl-loop-label"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg>매일 되돌아오는 고리</span>
+          <ul>
+            <li class="k-ai"><b>재판정 에이전트</b><span>게시된 트렌드의 유행 단계를 다시 판단</span></li>
+            <li class="k-code"><b>광고 재확인</b><span>광고 분석을 하루 한 건씩 다시 확인(스크립트)</span></li>
+            <li class="k-ai"><b>교훈 기록 에이전트</b><span>사람의 정정과 이유를 기록해 다음 수집에 반영</span></li>
+          </ul>
+        </div>
+        </div>
+        <figcaption>에이전트 스킬 16개 가운데 주요 역할만 그렸습니다. 색: <span class="lg k-ai">에이전트</span><span class="lg k-code">코드</span><span class="lg k-human">사람</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="ab-sec surface ag" aria-labelledby="ab-agents">
+      <div class="sec-head"><h2 id="ab-agents">에이전트 두 칸, 펼쳐 보기</h2><span class="note">구성 · 쓰는 도구</span></div>
+      <p class="ag-key" aria-label="도식 읽는 법"><span class="ag-k k-skill">에이전트 스킬</span><span class="ag-k k-tool">도구</span><span class="ag-k k-out">결과 · 다음 단계</span></p>
+      <div class="ag-pair">
+        <figure class="ag-fig">
+          <div class="ag-frame" tabindex="0" role="region" aria-label="에이전트 1 구성도">
+<svg class="fl-svg ag-svg" viewBox="0 0 960 600" role="img" aria-labelledby="ag1-t ag1-d">
+<title id="ag1-t">에이전트 1: 수집 · 분석 에이전트 팀 구성도</title>
+<desc id="ag1-d">지휘 스킬 hangeut-run이 한 세션 안에서 단계를 차례로 진행합니다. 시작할 때 교훈 노트(learnings.md)를 읽습니다. 1 수집은 웹·뉴스 검색(ddgs), SNS 신호(인스타·X 검색 요약문만), 유튜브 조회수·업로드일, 이미 다룬 항목 조회를 씁니다. 2 분석은 수집한 출처를 근거로 분석 모델(GPT-6 Luna)이 판단합니다. 이어서 에이전트 2의 최신성 검증이 끼어듭니다. 3 정리는 이미 다룬 항목 조회와 유튜브 영상 임베드 확인을 씁니다. 4 본문 작성은 분석 모델이 분석 결과 안에서만 쓰고 필요할 때만 보강 검색을 합니다. 5 가게 조사는 웹 검색으로 파는 곳을 찾습니다. 그다음 에이전트 2의 출처 검증을 거쳐 후보 파일로 저장하고 코드 게이트로 넘긴 뒤, 끝으로 새 교훈을 교훈 노트에 기록합니다.</desc>
+<defs>
+<marker id="ag-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5L8 5 1 8.5" fill="none" stroke="context-stroke" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<symbol id="ag-i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4"/><circle cx="12" cy="3.5" r="1"/><circle cx="9" cy="13.5" r="1.2"/><circle cx="15" cy="13.5" r="1.2"/><path d="M9.5 17h5"/></symbol>
+<symbol id="ag-i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></symbol>
+<symbol id="ag-i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol>
+<symbol id="ag-i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7" ry="2.8"/><path d="M5 5.5v13c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-13"/><path d="M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></symbol>
+<symbol id="ag-i-hash" viewBox="0 0 24 24"><path d="M9 4L7 20"/><path d="M17 4l-2 16"/><path d="M4 9h16"/><path d="M3 15h16"/></symbol>
+<symbol id="ag-i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z"/></symbol>
+<symbol id="ag-i-list" viewBox="0 0 24 24"><path d="M9 6h11"/><path d="M9 12h11"/><path d="M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
+<symbol id="ag-i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 14h8"/><path d="M8 17.5h5"/></symbol>
+<symbol id="ag-i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></symbol>
+<symbol id="ag-i-check" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M8.8 12.2l2.3 2.3 4.3-4.6"/></symbol>
+<symbol id="ag-i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="ag-i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+<symbol id="ag-i-shop" viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9h16v2a3 3 0 0 1-5.3 2 3 3 0 0 1-5.4 0A3 3 0 0 1 4 11z"/><path d="M5.5 14v6h13v-6"/></symbol>
+<symbol id="ag-i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></symbol>
+<symbol id="ag-i-chart" viewBox="0 0 24 24"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M3 20h18"/></symbol>
+</defs>
+<g class="nd k-ai"><text class="tg" x="22" y="26">에이전트 1</text><rect class="bx" x="20" y="38" width="920" height="72" rx="18"/><rect class="ib" x="36" y="55" width="38" height="38" rx="10"/><use class="gl" href="#ag-i-bot" x="45" y="64" width="20" height="20"/><text class="t1" x="88" y="69">수집 · 분석 에이전트 팀</text><text class="t2" x="88" y="91">지휘 스킬 hangeut-run · 하루 3번(13:30 · 17:30 · 21:30) · 한 세션에서 1번부터 차례로, 단계마다 필요한 도구만</text></g>
+<g class="subs">
+<path class="ln dash q" style="--d:0s" d="M480 110V130H95V190" marker-end="url(#ag-ar)"/>
+<rect class="pl pl-tl q" style="--d:0s" x="130" y="119" width="132" height="22" rx="11"/><use class="gl gl-s" href="#ag-i-db" x="141" y="123" width="14" height="14"/><text class="pt" x="204" y="134" text-anchor="middle">교훈 노트 읽기</text>
+<rect class="pl pl-sk" x="290" y="119" width="170" height="22" rx="11"/><text class="pt pt-sk" x="375" y="134" text-anchor="middle">에이전트 스킬 5 · 차례로</text>
+<path class="ln dash q" style="--d:.9s" d="M175 239H208.5" marker-end="url(#ag-ar)"/>
+<path class="ln dash q" style="--d:1.8s" d="M367.5 239H401" marker-end="url(#ag-ar)"/>
+<path class="ln dash q" style="--d:2.7s" d="M560 239H593.5" marker-end="url(#ag-ar)"/>
+<path class="ln dash q" style="--d:3.6s" d="M752.5 239H786" marker-end="url(#ag-ar)"/>
+<line class="ln dash thin" x1="383.75" y1="182" x2="383.75" y2="232"/>
+<rect class="pl pl-v q" style="--d:1.8s" x="327.75" y="160" width="112" height="22" rx="11"/><text class="pt" x="383.75" y="175" text-anchor="middle">+ 최신성 검증</text>
+</g>
+<g class="nd k-ai">
+<rect class="sk q" style="--d:.3s" x="20" y="196" width="150" height="86" rx="14"/><rect class="ib" x="32" y="208" width="30" height="30" rx="8"/><use class="gl" href="#ag-i-search" x="38" y="214" width="18" height="18"/><text class="sl" x="70" y="228">collect</text><rect class="nb" x="136" y="207" width="22" height="20" rx="6"/><text class="nn" x="147" y="221.5" text-anchor="middle">1</text><text class="s1" x="32" y="260">수집</text><text class="s2b" x="32" y="276">슬롯당 3~5건</text>
+<rect class="sk q" style="--d:1.2s" x="212.5" y="196" width="150" height="86" rx="14"/><rect class="ib" x="224.5" y="208" width="30" height="30" rx="8"/><use class="gl" href="#ag-i-chart" x="230.5" y="214" width="18" height="18"/><text class="sl" x="262.5" y="228">review</text><rect class="nb" x="328.5" y="207" width="22" height="20" rx="6"/><text class="nn" x="339.5" y="221.5" text-anchor="middle">2</text><text class="s1" x="224.5" y="260">분석</text><text class="s2b" x="224.5" y="276">광고 · 신뢰 · 만족</text>
+<rect class="sk q" style="--d:2.1s" x="405" y="196" width="150" height="86" rx="14"/><rect class="ib" x="417" y="208" width="30" height="30" rx="8"/><use class="gl" href="#ag-i-box" x="423" y="214" width="18" height="18"/><text class="sl" x="455" y="228">curate</text><rect class="nb" x="521" y="207" width="22" height="20" rx="6"/><text class="nn" x="532" y="221.5" text-anchor="middle">3</text><text class="s1" x="417" y="260">정리</text><text class="s2b" x="417" y="276">형식 · 중복 제거</text>
+<rect class="sk q" style="--d:3s" x="597.5" y="196" width="150" height="86" rx="14"/><rect class="ib" x="609.5" y="208" width="30" height="30" rx="8"/><use class="gl" href="#ag-i-pen" x="615.5" y="214" width="18" height="18"/><text class="sl" x="647.5" y="228">write</text><rect class="nb" x="713.5" y="207" width="22" height="20" rx="6"/><text class="nn" x="724.5" y="221.5" text-anchor="middle">4</text><text class="s1" x="609.5" y="260">본문 작성</text><text class="s2b" x="609.5" y="276">상세 페이지 본문</text>
+<rect class="sk q" style="--d:3.9s" x="790" y="196" width="150" height="86" rx="14"/><rect class="ib" x="802" y="208" width="30" height="30" rx="8"/><use class="gl" href="#ag-i-shop" x="808" y="214" width="18" height="18"/><text class="sl" x="840" y="228">shops</text><rect class="nb" x="906" y="207" width="22" height="20" rx="6"/><text class="nn" x="917" y="221.5" text-anchor="middle">5</text><text class="s1" x="802" y="260">가게 조사</text><text class="s2b" x="802" y="276">사 먹을 수 있는 곳</text>
+</g>
+<g class="subs q" style="--d:.5s"><path class="ln dash" d="M95 282V300"/><line class="ln dash thin" x1="26" y1="300" x2="26" y2="468"/></g>
+<g class="sb k-tl">
+<line class="ln dash thin" x1="26" y1="324" x2="34" y2="324"/><rect class="tc q" style="--d:.5s" x="34" y="304" width="136" height="40" rx="12"/><use class="gl" href="#ag-i-search" x="44" y="316" width="16" height="16"/><text class="tc1" x="66" y="321">웹 · 뉴스 검색</text><text class="tc2" x="66" y="336">ddgs</text>
+<line class="ln dash thin" x1="26" y1="372" x2="34" y2="372"/><rect class="tc q" style="--d:.5s" x="34" y="352" width="136" height="40" rx="12"/><use class="gl" href="#ag-i-hash" x="44" y="364" width="16" height="16"/><text class="tc1" x="66" y="369">SNS 신호</text><text class="tc2" x="66" y="384">검색 요약만</text>
+<line class="ln dash thin" x1="26" y1="420" x2="34" y2="420"/><rect class="tc q" style="--d:.5s" x="34" y="400" width="136" height="40" rx="12"/><use class="gl" href="#ag-i-play" x="44" y="412" width="16" height="16"/><text class="tc1" x="66" y="417">유튜브</text><text class="tc2" x="66" y="432">조회수 · 업로드일</text>
+<line class="ln dash thin" x1="26" y1="468" x2="34" y2="468"/><rect class="tc q" style="--d:.5s" x="34" y="448" width="136" height="40" rx="12"/><use class="gl" href="#ag-i-list" x="44" y="460" width="16" height="16"/><text class="tc1" x="66" y="465">중복 조회</text><text class="tc2" x="66" y="480">이미 다룬 항목</text>
+</g>
+<g class="subs q" style="--d:1.4s"><path class="ln dash" d="M287.5 282V300"/><line class="ln dash thin" x1="218.5" y1="300" x2="218.5" y2="324"/></g>
+<g class="sb k-tl">
+<line class="ln dash thin" x1="218.5" y1="324" x2="226.5" y2="324"/><rect class="tc q" style="--d:1.4s" x="226.5" y="304" width="136" height="40" rx="12"/><use class="gl" href="#ag-i-spark" x="236.5" y="316" width="16" height="16"/><text class="tc1" x="258.5" y="321">분석 모델</text><text class="tc2" x="258.5" y="336">모은 출처로 판단</text>
+</g>
+<g class="subs q" style="--d:2.3s"><path class="ln dash" d="M480 282V300"/><line class="ln dash thin" x1="411" y1="300" x2="411" y2="372"/></g>
+<g class="sb k-tl">
+<line class="ln dash thin" x1="411" y1="324" x2="419" y2="324"/><rect class="tc q" style="--d:2.3s" x="419" y="304" width="136" height="40" rx="12"/><use class="gl" href="#ag-i-list" x="429" y="316" width="16" height="16"/><text class="tc1" x="451" y="321">중복 조회</text><text class="tc2" x="451" y="336">이미 다룬 항목</text>
+<line class="ln dash thin" x1="411" y1="372" x2="419" y2="372"/><rect class="tc q" style="--d:2.3s" x="419" y="352" width="136" height="40" rx="12"/><use class="gl" href="#ag-i-play" x="429" y="364" width="16" height="16"/><text class="tc1" x="451" y="369">영상 확인</text><text class="tc2" x="451" y="384">임베드 되는 것만</text>
+</g>
+<g class="subs q" style="--d:3.2s"><path class="ln dash" d="M672.5 282V300"/><line class="ln dash thin" x1="603.5" y1="300" x2="603.5" y2="372"/></g>
+<g class="sb k-tl">
+<line class="ln dash thin" x1="603.5" y1="324" x2="611.5" y2="324"/><rect class="tc q" style="--d:3.2s" x="611.5" y="304" width="136" height="40" rx="12"/><use class="gl" href="#ag-i-spark" x="621.5" y="316" width="16" height="16"/><text class="tc1" x="643.5" y="321">분석 모델</text><text class="tc2" x="643.5" y="336">분석 결과 안에서만</text>
+<line class="ln dash thin" x1="603.5" y1="372" x2="611.5" y2="372"/><rect class="tc q" style="--d:3.2s" x="611.5" y="352" width="136" height="40" rx="12"/><use class="gl" href="#ag-i-search" x="621.5" y="364" width="16" height="16"/><text class="tc1" x="643.5" y="369">보강 검색</text><text class="tc2" x="643.5" y="384">필요할 때만</text>
+</g>
+<g class="subs q" style="--d:4.1s"><path class="ln dash" d="M865 282V300"/><line class="ln dash thin" x1="796" y1="300" x2="796" y2="324"/></g>
+<g class="sb k-tl">
+<line class="ln dash thin" x1="796" y1="324" x2="804" y2="324"/><rect class="tc q" style="--d:4.1s" x="804" y="304" width="136" height="40" rx="12"/><use class="gl" href="#ag-i-search" x="814" y="316" width="16" height="16"/><text class="tc1" x="836" y="321">웹 검색</text><text class="tc2" x="836" y="336">가게 3~8곳</text>
+</g>
+<g class="subs">
+<path class="ln dash q" style="--d:4.5s" d="M865 350V552H674" marker-end="url(#ag-ar)"/>
+<rect class="pl pl-v q" style="--d:4.6s" x="809" y="430" width="112" height="22" rx="11"/><text class="pt" x="865" y="445" text-anchor="middle">+ 출처 검증</text>
+<path class="ln dash q" style="--d:5.2s" d="M290 552H230" marker-end="url(#ag-ar)"/>
+</g>
+<g class="nd k-co"><rect class="bx ot q" style="--d:4.9s" x="290" y="522" width="380" height="60" rx="16"/><rect class="ib" x="306" y="533" width="38" height="38" rx="10"/><use class="gl" href="#ag-i-file" x="315" y="542" width="20" height="20"/><text class="t1" x="358" y="549">후보 파일 저장</text><text class="t2" x="358" y="569">다음: 코드 게이트(auto-build) 검증</text></g>
+<g class="sb k-tl"><rect class="tc q" style="--d:5.4s" x="80" y="532" width="146" height="40" rx="12"/><use class="gl" href="#ag-i-db" x="90" y="544" width="16" height="16"/><text class="tc1" x="112" y="549">교훈 노트 기록</text><text class="tc2" x="112" y="564">끝나기 전 필수</text></g>
+</svg>
+          </div>
+          <div class="ag-mob">
+            <p class="ag-mh"><span>에이전트 1</span><b>수집 · 분석 에이전트 팀</b><small>지휘 스킬 hangeut-run · 하루 3번(13:30 · 17:30 · 21:30)</small></p>
+            <p class="ag-ml">에이전트 스킬 5 · 차례로 <span>(점선 = 그 단계가 쓰는 도구)</span></p>
+            <ol class="ag-steps">
+              <li class="tl-only"><i>교훈 노트 읽기</i></li>
+              <li><b>1 수집</b><span>슬롯당 3~5건 · collect</span><i>웹·뉴스 검색(ddgs)</i><i>SNS 신호(검색 요약만)</i><i>유튜브 조회수·업로드일</i><i>중복 조회</i></li>
+              <li><b>2 분석</b><span>광고·신뢰·만족 · review</span><i>분석 모델(모은 출처로 판단)</i></li>
+              <li class="ins"><b>+ 최신성 검증</b><span>에이전트 2가 끼어듦</span></li>
+              <li><b>3 정리</b><span>형식·중복 제거 · curate</span><i>중복 조회</i><i>영상 임베드 확인</i></li>
+              <li><b>4 본문 작성</b><span>상세 페이지 본문 · write</span><i>분석 모델(분석 결과 안에서만)</i><i>보강 검색(필요할 때만)</i></li>
+              <li><b>5 가게 조사</b><span>사 먹을 수 있는 곳 · shops</span><i>웹 검색(가게 3~8곳)</i></li>
+              <li class="ins"><b>+ 출처 검증</b><span>에이전트 2가 끼어듦</span></li>
+              <li class="out"><b>후보 파일 저장</b><span>다음: 코드 게이트(auto-build) 검증</span></li>
+              <li class="tl-only"><i>교훈 노트 기록</i></li>
+            </ol>
+          </div>
+        </figure>
+        <figure class="ag-fig">
+          <div class="ag-frame" tabindex="0" role="region" aria-label="에이전트 2 구성도">
+<svg class="fl-svg ag-svg" viewBox="0 0 960 690" role="img" aria-labelledby="ag2-t ag2-d">
+<title id="ag2-t">에이전트 2: 의심 검증 에이전트 구성도</title>
+<desc id="ag2-d">에이전트 1의 같은 세션 안에 차례로 끼어드는 두 검증 스킬입니다. 1 최신성 검증(hangeut-verify)은 분석 직후에 돕니다. 먼저 웹·뉴스를 ‘유행 끝’ ‘한물’ 같은 말까지 넣어 다시 검색하고(ddgs), 다음으로 유튜브에서 최근 영상과 조회수 급상승이 있는지 보고, 분석 모델이 상승·하락 신호를 견줘 진짜 최신·한물감·애매로 판정합니다. 한물감이면 교훈 노트에 기록합니다. 2 출처 검증(hangeut-source)은 가게 조사 직후에 돕니다. check-links로 링크 상태를 보고, check-source로 본문에 그 주제가 실제로 나오는지 대조하고, 약하게 나오면 ddgs extract로 본문을 직접 읽고, 죽거나 무관한 출처는 ddgs 검색에 실제로 나온 URL로 바꾸거나 뺍니다. 결과는 코드 게이트(auto-build)로 넘어갑니다. 브라우저는 쓰지 않습니다.</desc>
+<g class="nd k-ai"><text class="tg" x="22" y="26">에이전트 2</text><rect class="bx" x="20" y="38" width="920" height="72" rx="18"/><rect class="ib" x="36" y="55" width="38" height="38" rx="10"/><use class="gl" href="#ag-i-search" x="45" y="64" width="20" height="20"/><text class="t1" x="88" y="69">의심 검증 에이전트</text><text class="t2" x="88" y="91">에이전트 1의 같은 세션 안에 끼어드는 두 검증 · 1번 다음 2번, 스킬 안에서도 단계마다 도구 하나씩</text></g>
+<g class="subs">
+<path class="ln dash q" style="--d:0s" d="M480 110V150H235V190" marker-end="url(#ag-ar)"/>
+<rect class="pl pl-sk" x="282" y="139" width="170" height="22" rx="11"/><text class="pt pt-sk" x="367" y="154" text-anchor="middle">에이전트 스킬 2 · 차례로</text>
+<path class="ln dash q" style="--d:1.95s" d="M455 236H505" marker-end="url(#ag-ar)"/>
+</g>
+<g class="nd k-ai">
+<rect class="sk q" style="--d:0.45s" x="20" y="196" width="430" height="80" rx="14"/><rect class="ib" x="36" y="217" width="38" height="38" rx="10"/><use class="gl" href="#ag-i-clock" x="45" y="226" width="20" height="20"/><text class="sl" x="88" y="224">hangeut-verify</text><text class="t1" x="88" y="246">최신성 검증</text><text class="t2" x="88" y="265">분석 직후 · “진짜 지금 뜨나?”</text><rect class="nb" x="416" y="207" width="22" height="20" rx="6"/><text class="nn" x="427" y="221.5" text-anchor="middle">1</text>
+<rect class="sk q" style="--d:2.25s" x="510" y="196" width="430" height="80" rx="14"/><rect class="ib" x="526" y="217" width="38" height="38" rx="10"/><use class="gl" href="#ag-i-link" x="535" y="226" width="20" height="20"/><text class="sl" x="578" y="224">hangeut-source</text><text class="t1" x="578" y="246">출처 검증</text><text class="t2" x="578" y="265">가게 조사 직후 · “링크가 그 주제를 다루나?”</text><rect class="nb" x="906" y="207" width="22" height="20" rx="6"/><text class="nn" x="917" y="221.5" text-anchor="middle">2</text>
+</g>
+<g class="subs">
+<path class="ln dash q" style="--d:0.6s" d="M39 276V312" marker-end="url(#ag-ar)"/>
+<path class="ln dash q" style="--d:0.9s" d="M39 336V382" marker-end="url(#ag-ar)"/>
+<path class="ln dash q" style="--d:1.2s" d="M39 406V452" marker-end="url(#ag-ar)"/>
+<path class="ln dash q" style="--d:1.5s" d="M39 476V522" marker-end="url(#ag-ar)"/>
+</g>
+<g class="nd k-ai"><rect class="nb" x="28" y="316" width="22" height="20" rx="6"/><text class="nn" x="39" y="330.5" text-anchor="middle">1</text><text class="s1" x="60" y="324">최근 글 찾기</text><text class="s2b" x="60" y="342">최근 1~2개월 · ‘끝물’ 언급</text></g>
+<g class="subs"><path class="ln dash q" style="--d:0.75s" d="M216 326H234" marker-end="url(#ag-ar)"/></g>
+<g class="sb k-tl"><rect class="tc q" style="--d:0.75s" x="238" y="300" width="212" height="52" rx="12"/><use class="gl" href="#ag-i-search" x="250" y="318" width="16" height="16"/><text class="tc1" x="274" y="323">웹 · 뉴스 재검색</text><text class="tc2" x="274" y="341">ddgs · ‘한물’ 키워드까지</text></g>
+<g class="nd k-ai"><rect class="nb" x="28" y="386" width="22" height="20" rx="6"/><text class="nn" x="39" y="400.5" text-anchor="middle">2</text><text class="s1" x="60" y="394">유튜브 화제성</text><text class="s2b" x="60" y="412">최근 영상 · 급상승인가</text></g>
+<g class="subs"><path class="ln dash q" style="--d:1.05s" d="M216 396H234" marker-end="url(#ag-ar)"/></g>
+<g class="sb k-tl"><rect class="tc q" style="--d:1.05s" x="238" y="370" width="212" height="52" rx="12"/><use class="gl" href="#ag-i-play" x="250" y="388" width="16" height="16"/><text class="tc1" x="274" y="393">유튜브 검색</text><text class="tc2" x="274" y="411">업로드일 · 조회수</text></g>
+<g class="nd k-ai"><rect class="nb" x="28" y="456" width="22" height="20" rx="6"/><text class="nn" x="39" y="470.5" text-anchor="middle">3</text><text class="s1" x="60" y="464">교차 판단</text><text class="s2b" x="60" y="482">진짜 최신 · 한물감 · 애매</text></g>
+<g class="subs"><path class="ln dash q" style="--d:1.35s" d="M216 466H234" marker-end="url(#ag-ar)"/></g>
+<g class="sb k-tl"><rect class="tc q" style="--d:1.35s" x="238" y="440" width="212" height="52" rx="12"/><use class="gl" href="#ag-i-spark" x="250" y="458" width="16" height="16"/><text class="tc1" x="274" y="463">분석 모델</text><text class="tc2" x="274" y="481">상승 vs 하락 신호</text></g>
+<g class="nd k-ai"><rect class="nb" x="28" y="526" width="22" height="20" rx="6"/><text class="nn" x="39" y="540.5" text-anchor="middle">4</text><text class="s1" x="60" y="534">한물감이면 기록</text><text class="s2b" x="60" y="552">다음 분석부터 차단</text></g>
+<g class="subs"><path class="ln dash q" style="--d:1.65s" d="M216 536H234" marker-end="url(#ag-ar)"/></g>
+<g class="sb k-tl"><rect class="tc q" style="--d:1.65s" x="238" y="510" width="212" height="52" rx="12"/><use class="gl" href="#ag-i-db" x="250" y="528" width="16" height="16"/><text class="tc1" x="274" y="533">교훈 노트 기록</text><text class="tc2" x="274" y="551">한물감 판정만</text></g>
+<g class="subs">
+<path class="ln dash q" style="--d:2.4s" d="M529 276V312" marker-end="url(#ag-ar)"/>
+<path class="ln dash q" style="--d:2.7s" d="M529 336V382" marker-end="url(#ag-ar)"/>
+<path class="ln dash q" style="--d:3s" d="M529 406V452" marker-end="url(#ag-ar)"/>
+<path class="ln dash q" style="--d:3.3s" d="M529 476V522" marker-end="url(#ag-ar)"/>
+</g>
+<g class="nd k-ai"><rect class="nb" x="518" y="316" width="22" height="20" rx="6"/><text class="nn" x="529" y="330.5" text-anchor="middle">1</text><text class="s1" x="550" y="324">링크 상태</text><text class="s2b" x="550" y="342">404 · 410이면 죽은 링크</text></g>
+<g class="subs"><path class="ln dash q" style="--d:2.55s" d="M706 326H724" marker-end="url(#ag-ar)"/></g>
+<g class="sb k-tl"><rect class="tc q" style="--d:2.55s" x="728" y="300" width="212" height="52" rx="12"/><use class="gl" href="#ag-i-link" x="740" y="318" width="16" height="16"/><text class="tc1" x="764" y="323">check-links</text><text class="tc2" x="764" y="341">상태 코드 점검</text></g>
+<g class="nd k-ai"><rect class="nb" x="518" y="386" width="22" height="20" rx="6"/><text class="nn" x="529" y="400.5" text-anchor="middle">2</text><text class="s1" x="550" y="394">본문 관련성</text><text class="s2b" x="550" y="412">정확 · 약함 · 무관 · 차단</text></g>
+<g class="subs"><path class="ln dash q" style="--d:2.85s" d="M706 396H724" marker-end="url(#ag-ar)"/></g>
+<g class="sb k-tl"><rect class="tc q" style="--d:2.85s" x="728" y="370" width="212" height="52" rx="12"/><use class="gl" href="#ag-i-file" x="740" y="388" width="16" height="16"/><text class="tc1" x="764" y="393">check-source</text><text class="tc2" x="764" y="411">본문 키워드 대조</text></g>
+<g class="nd k-ai"><rect class="nb" x="518" y="456" width="22" height="20" rx="6"/><text class="nn" x="529" y="470.5" text-anchor="middle">3</text><text class="s1" x="550" y="464">약하면 직접 읽기</text><text class="s2b" x="550" y="482">본문을 눈으로 확인</text></g>
+<g class="subs"><path class="ln dash q" style="--d:3.15s" d="M706 466H724" marker-end="url(#ag-ar)"/></g>
+<g class="sb k-tl"><rect class="tc q" style="--d:3.15s" x="728" y="440" width="212" height="52" rx="12"/><use class="gl" href="#ag-i-search" x="740" y="458" width="16" height="16"/><text class="tc1" x="764" y="463">ddgs extract</text><text class="tc2" x="764" y="481">본문 텍스트 추출</text></g>
+<g class="nd k-ai"><rect class="nb" x="518" y="526" width="22" height="20" rx="6"/><text class="nn" x="529" y="540.5" text-anchor="middle">4</text><text class="s1" x="550" y="534">교체 · 제거</text><text class="s2b" x="550" y="552">검색에 나온 실제 URL만</text></g>
+<g class="subs"><path class="ln dash q" style="--d:3.45s" d="M706 536H724" marker-end="url(#ag-ar)"/></g>
+<g class="sb k-tl"><rect class="tc q" style="--d:3.45s" x="728" y="510" width="212" height="52" rx="12"/><use class="gl" href="#ag-i-search" x="740" y="528" width="16" height="16"/><text class="tc1" x="764" y="533">새 출처 검색</text><text class="tc2" x="764" y="551">ddgs · 못 찾으면 뺌</text></g>
+<g class="subs"><path class="ln dash q" style="--d:3.75s" d="M235 562V600" marker-end="url(#ag-ar)"/><path class="ln dash q" style="--d:3.75s" d="M725 562V600" marker-end="url(#ag-ar)"/></g>
+<g class="nd k-co"><rect class="bx ot q" style="--d:4.05s" x="20" y="604" width="920" height="66" rx="16"/><rect class="ib" x="36" y="618" width="38" height="38" rx="10"/><use class="gl" href="#ag-i-check" x="45" y="627" width="20" height="20"/><text class="t1" x="88" y="633">판정: 최신성(진짜 최신 · 한물감 · 애매) · 출처(정확 · 약함 · 무관 · 죽음 · 차단)</text><text class="t2" x="88" y="654">다음: 코드 게이트(auto-build) 검증 · 브라우저는 쓰지 않고 링크는 스크립트와 ddgs extract로 엽니다</text></g>
+</svg>
+          </div>
+          <div class="ag-mob">
+            <p class="ag-mh"><span>에이전트 2</span><b>의심 검증 에이전트</b><small>같은 세션의 게시 전 단계 · 두 스킬을 모두 거쳐야 다음으로</small></p>
+            <p class="ag-ml">에이전트 스킬 2 · 차례로 <span>(점선 = 그 단계가 쓰는 도구)</span></p>
+            <ol class="ag-steps">
+              <li><b>1 최신성 검증</b><span>분석 직후 · verify · 아래 순서대로</span><i>① 웹·뉴스 재검색(ddgs)</i><i>② 유튜브 업로드일·조회수</i><i>③ 분석 모델(상승·하락 판단)</i><i>④ 교훈 노트 기록(한물감만)</i></li>
+              <li><b>2 출처 검증</b><span>가게 조사 직후 · source · 아래 순서대로</span><i>① check-links(링크 상태)</i><i>② check-source(본문 대조)</i><i>③ ddgs extract(약하면 직접 읽기)</i><i>④ 새 출처 검색(ddgs)</i></li>
+              <li class="out"><b>판정 → 코드 게이트(auto-build)</b><span>최신성: 진짜 최신·한물감·애매 · 출처: 정확·약함·무관·죽음·차단</span></li>
+            </ol>
+          </div>
+        </figure>
+      </div>
+
+      <h3 class="ag-h3">스킬 16개 <span>역할마다 지침 파일(SKILL.md) 하나</span></h3>
+      <p class="ag-legend"><span class="ag-lg"><span class="ag-tag t-auto">자동</span>예약 실행이 직접 부름</span> <span class="ag-lg"><span class="ag-tag t-step">실행 중 단계</span>지휘 스킬 안에서 차례로</span> <span class="ag-lg"><span class="ag-tag t-cmd">디스코드 명령</span>사람이 말로 부름</span> <span class="ag-lg"><span class="ag-tag t-off">쉬는 중</span></span></p>
+      <div class="ag-skills">
+        <section class="ag-grp ag-wide k-ai" aria-labelledby="ag-g1">
+          <h4 id="ag-g1">에이전트 1 · 수집 · 분석 <small>6</small></h4>
+          <ul>
+            <li><code>hangeut-run</code><b>지휘</b><span>수집부터 분석·검증·게시 요청까지 한 세션에서 차례로 돌립니다. 시작할 때 교훈 노트를 읽고, 끝날 때 새 교훈을 적어요.</span><i class="ag-tag t-auto">자동 · 하루 3번</i></li>
+            <li><code>hangeut-collect</code><b>수집</b><span>이번 슬롯에 정해진 한 분야에서만 화제 후보 3~5건을 찾습니다. 전 분야를 몰아서 보지 않아요.</span><i class="ag-tag t-step">실행 중 단계</i></li>
+            <li><code>hangeut-review</code><b>분석</b><span>광고 의심도·후기 신뢰도·만족도를 근거와 함께 매깁니다. 협찬 고지와 후기 품앗이를 가장 강한 광고 신호로 봐요.</span><i class="ag-tag t-step">실행 중 단계</i></li>
+            <li><code>hangeut-write</code><b>본문 작성</b><span>한 줄 판정 너머 상세 페이지 본문을 짧은 문단과 소제목으로 씁니다.</span><i class="ag-tag t-step">실행 중 단계</i></li>
+            <li><code>hangeut-shops</code><b>가게 조사</b><span>사 먹을 수 있는 디저트·음식이면 파는 곳 목록을 실제 검색으로 채웁니다.</span><i class="ag-tag t-step">실행 중 단계</i></li>
+            <li><code>hangeut-curate</code><b>정리</b><span>결과를 사이트 형식(JSON)에 맞추고 이미 다룬 항목과 겹치는 것을 뺍니다.</span><i class="ag-tag t-step">실행 중 단계</i></li>
+          </ul>
+        </section>
+        <section class="ag-grp k-ai" aria-labelledby="ag-g2">
+          <h4 id="ag-g2">에이전트 2 · 의심 검증 <small>2</small></h4>
+          <ul>
+            <li><code>hangeut-verify</code><b>최신성 검증</b><span>“진짜 지금 뜨나?” 부정 키워드까지 넣어 따로 다시 검색하고, 한물갔으면 빼지 않고 유행 단계를 낮춰 적습니다.</span><i class="ag-tag t-step">실행 중 단계</i></li>
+            <li><code>hangeut-source</code><b>출처 검증</b><span>링크가 살아 있고 본문이 그 주제를 다루는지 확인합니다. 무관하면 검색에 실제로 나온 URL로만 바꿔요.</span><i class="ag-tag t-step">실행 중 단계</i></li>
+          </ul>
+        </section>
+        <section class="ag-grp k-code" aria-labelledby="ag-g3">
+          <h4 id="ag-g3">게시 · 사람 검수 <small>2</small></h4>
+          <ul>
+            <li><code>hangeut-build</code><b>게시 요청</b><span>코드 게이트(auto-build)를 불러 통과한 것만 DB에 넣고 배포합니다. 판단은 스크립트가 해요.</span><i class="ag-tag t-cmd">디스코드 명령</i></li>
+            <li><code>hangeut-approve</code><b>검수 카드</b><span>보류된 후보를 게시·버리기·나중에 버튼으로 하나씩 묻고, 고른 이유를 기록합니다.</span><i class="ag-tag t-cmd">디스코드 명령</i></li>
+          </ul>
+        </section>
+        <section class="ag-grp ag-wide k-ai" aria-labelledby="ag-g4">
+          <h4 id="ag-g4">매일 고리 · 자기개선 <small>2</small></h4>
+          <ul>
+            <li><code>hangeut-restage</code><b>단계 재판정</b><span>분석한 지 오래된 트렌드 5건의 유행 단계를 최근 검색 신호로 다시 판단합니다. 반영 전 검사는 스크립트가 해요.</span><i class="ag-tag t-auto">자동 · 매일</i></li>
+            <li><code>hangeut-learn</code><b>교훈 기록</b><span>사람의 정정(“이건 광고 아냐”)을 교훈 노트에 적어, 다음 수집이 먼저 읽게 합니다.</span><i class="ag-tag t-cmd">디스코드 명령</i></li>
+          </ul>
+        </section>
+        <section class="ag-grp ag-wide" aria-labelledby="ag-g5">
+          <h4 id="ag-g5">필요할 때 부르는 스킬 <small>4</small></h4>
+          <ul>
+            <li><code>hangeut-blog</code><b>블로그 발행</b><span>게시된 트렌드 한 건의 검색 제목·태그·설명을 정해 티스토리에 올립니다.</span><i class="ag-tag t-cmd">디스코드 명령</i></li>
+            <li><code>hangeut-bgm</code><b>배경음악</b><span>쇼츠·릴스에서 유행하는 배경음악을 모으고 유튜브로 최신성을 확인합니다.</span><i class="ag-tag t-cmd">디스코드 명령</i></li>
+            <li><code>hangeut-design</code><b>디자인 제안</b><span>새 카테고리·카드 디자인을 사이트 디자인 규칙에 맞춰 제안합니다.</span><i class="ag-tag t-cmd">디스코드 명령</i></li>
+            <li><code>hangeut-pulse</code><b>창업 펄스</b><span>창업으로 이어질 트렌드를 분야별로 깊게 분석하던 스킬입니다. 펄스 페이지를 내려 지금은 쉬고 있어요.</span><i class="ag-tag t-off">쉬는 중</i></li>
+          </ul>
+        </section>
+      </div>
+    </section>
+
+    <section class="ab-sec surface" aria-labelledby="ab-steps">
+      <div class="sec-head"><h2 id="ab-steps">단계별로 보면</h2></div>
+      <div class="ab-grid">
+        <article class="ab-card k-ai">
+          <h3><span class="fl-n">1</span>수집 · 분석</h3>
+          <ul>
+            <li>하루 3번(13:30 · 17:30 · 21:30) 수집, 슬롯마다 다른 분야</li>
+            <li>7개 분류 순환, 한쪽 쏠림 방지</li>
+            <li>슬롯당 3~5건 올리고, 근거를 못 채우면 제외</li>
+            <li>로컬 PC에서 돌아, 꺼져 있으면 그 회차는 건너뜀</li>
+          </ul>
+        </article>
+        <article class="ab-card k-ai">
+          <h3><span class="fl-n">2</span>의심하며 검증</h3>
+          <ul>
+            <li>최신성: 독립 재검색, 한물간 건 제외·강등</li>
+            <li>출처: 링크가 열려도 주제와 무관하면 교체</li>
+          </ul>
+        </article>
+        <article class="ab-card k-code">
+          <h3><span class="fl-n">3</span>코드 게이트</h3>
+          <ul>
+            <li>죽은 링크·무관한 출처 걸러냄</li>
+            <li>수치·매체명·확산 표현이 출처 본문에 있는지 문자열 대조</li>
+            <li>하나라도 못 채우면 자동 보류, 판단은 스크립트가 담당</li>
+            <li>한계: 문자열 대조라 뜻이 바뀐 오류는 못 잡음, 그래서 사람이 확인</li>
+          </ul>
+        </article>
+        <article class="ab-card k-human">
+          <h3><span class="fl-n">4</span>사람 승인</h3>
+          <ul>
+            <li>보류된 후보만 디스코드 버튼(게시 · 버리기 · 나중에)으로 결정</li>
+            <li>12시간 동안 반응이 없으면 자동 게시(‘나중에’를 누른 건 게시하지 않음)</li>
+            <li>결정은 기록으로 남고, 이유 메모를 달면 다음 수집에 반영</li>
+            <li>승인해도 살아 있는 출처 1개 이상 필수</li>
+          </ul>
+        </article>
+        <article class="ab-card k-code ab-wide">
+          <h3><span class="fl-n">5</span>배포 · 매일 재판정</h3>
+          <ul>
+            <li>정적 페이지 생성 후 Vercel 배포</li>
+            <li>매일 오래된 트렌드 5건 유행 단계 재판정, 광고 분석 하루 1건 재확인</li>
+            <li>오래된 글은 숨기지 않고 “갱신 필요” 표시</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="ab-sec surface" aria-labelledby="ab-score">
+      <div class="sec-head"><h2 id="ab-score">점수를 세 가지로 나눈 이유</h2></div>
+      <p class="ab-p">“광고 같은데 맛은 좋다”처럼 광고 여부와 만족은 별개. 한 점수로 합치면 둘 다 틀리게 읽혀 따로 표시.</p>
+      <div class="ab-scores">
+        <article class="sc sc-ad"><h3>광고 의심도</h3><p>협찬 표기, 문장 반복, 업체 제공 사진, 후기 몰림, 단일 작성자 쏠림 확인. “광고일 수 있다”는 가능성만 표시, 단정 안 함.</p></article>
+        <article class="sc sc-tr"><h3>후기 신뢰도</h3><p>확인된 방문 후기 수와 작성자 독립성 확인. 후기가 적으면 “판단 보류”.</p></article>
+        <article class="sc sc-sat"><h3>만족도</h3><p>확인된 후기의 분위기를 긍정·부정·혼재·판단 불가로 구분. 광고 신호와 분리.</p></article>
+      </div>
+    </section>
+
+    <section class="ab-sec surface" aria-labelledby="ab-trust">
+      <div class="sec-head"><h2 id="ab-trust">지키는 원칙</h2></div>
+      <ul class="ab-cards">
+        <li><b>점수는 추정치</b><span>공개 정보 기반 계산값, 확정 판정 아님</span></li>
+        <li><b>출처 없는 서술은 걸러냄</b><span>자동 게시는 검증을 통과한 출처 1개 이상, 사람 승인도 살아 있는 출처 1개 이상 필수</span></li>
+        <li><b>낡은 분석은 낡았다고 표시</b><span>분석일을 고쳐 신선해 보이게 하지 않음</span></li>
+        <li><b>이미지 무단 사용 안 함</b><span>링크와 자체 요약 중심 운영</span></li>
+        <li><b>방문은 익명으로만 집계</b><span>방문·검색어·상세 열람·출처 클릭만 셈. 쿠키·계정·IP 저장 없음, ‘추적 안 함’ 설정이면 보내지 않음</span></li>
+      </ul>
+    </section>
+
+    <section class="ab-cta" aria-label="바로 보기">
+      <a class="btn more-btn" href="list.html?type=ad">광고 분석 보기</a>
+      <a class="btn more-btn" href="list.html?type=trend">요즘 트렌드 보기</a>
+      <a class="btn more-btn" href="dictionary.html">MZ 사전 열기</a>
+    </section>
+
+    <div class="disc footer-disclaimer"><span>모든 점수는 공개 정보 기반 <b>추정치</b>이며 확정 판정이 아닙니다. 광고 의심도는 “광고일 수 있다”는 가능성일 뿐, 특정 업체의 광고를 단정하지 않습니다.</span></div>
+
+    <footer class="site"><a class="fwm footer-brand" href="index.html" aria-label="한끗 소개 첫 화면">한<b>끗</b></a><div class="footer-copy">AZ와 MZ는 한 끗 차이 · 트렌드 번역소<br>SNS 이미지 무단 사용 없이 링크·자체요약 중심으로 운영합니다.</div></footer>
+  </main>
+
+<script src="assets/metrics-config.js?v=sb1-20261207"></script>
+<script src="assets/metrics.js?v=sb1-20261207" defer></script>
+<script src="data/trends.js"></script>
+<script src="assets/app.js?v=fix17-20261208"></script>
+<script src="assets/supabase-config.js?v=cm2-20261208"></script>
+<script src="assets/social.js?v=cm19-20261208"></script>
+<script src="assets/char.js?v=fix17-20261208" defer></script>
+<script>
+  H.boot();
+  // 에이전트 흐름 도식: 화면에 3할 이상 들어오면 노드가 차례로 나타난다(모션 줄이기·미지원 환경에서는 그냥 보인다)
+  (function(){
+    const c=document.querySelector('.fl-canvas');
+    if(!c || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    c.classList.add('fl-arm');
+    const io=new IntersectionObserver(es=>{ if(es[0].isIntersecting){ c.classList.add('fl-play'); io.disconnect(); } },{threshold:.3});
+    io.observe(c);
+  })();
+</script>
+</body>
+</html>

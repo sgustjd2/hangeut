@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#151a23" media="(prefers-color-scheme: dark)" />
+<meta name="robots" content="noindex" />
+<title>로그인 · 회원가입 — 한끗</title>
+<link rel="icon" href="favicon.ico?v=char1" sizes="16x16 32x32 48x48" />
+<link rel="icon" type="image/png" href="icon-192.png?v=char1" sizes="192x192" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=char1" />
+<link rel="manifest" href="site.webmanifest" />
+<link rel="stylesheet" href="assets/styles.css?v=font1-20261208" />
+<link rel="stylesheet" href="assets/fun.css?v=mob1-20261207" />
+<link rel="stylesheet" href="assets/social.css?v=type1-20261208" />
+</head>
+<body class="app-redesign account-page fit-page">
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <div data-mast></div>
+  <main class="wrap" id="main" tabindex="-1">
+    <div class="account acc-login">
+    <section class="surface acc-auth" aria-labelledby="auth-h">
+      <div class="acc-hero">
+        <img class="acc-mascot" src="assets/char/cheer.webp" alt="" width="120" height="120" decoding="async" />
+        <span class="acc-brand">한<b>끗</b> 회원</span>
+        <h1 id="auth-h">로그인하고 <br>트렌드에 한마디 보태요</h1>
+        <p>아이디와 비밀번호만 정하면 바로 가입돼요.</p>
+      </div>
+      <div class="acc-action" id="account">
+        <div class="notice" id="aNotice" role="status" hidden></div>
+        <div id="id-area">
+          <div class="acc-mode" role="group" aria-label="로그인 또는 회원가입">
+            <button type="button" class="acc-mode-b" data-mode="in" aria-pressed="true">로그인</button>
+            <button type="button" class="acc-mode-b" data-mode="up" aria-pressed="false">회원가입</button>
+          </div>
+          <form class="acc-form" id="id-form" novalidate>
+            <div class="field"><label for="uid">아이디</label>
+              <input id="uid" name="uid" type="text" inputmode="latin" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" maxlength="20" required aria-describedby="uid-hint id-err">
+              <p class="hint" id="uid-hint">영문 소문자·숫자·밑줄(_) 4~20자</p></div>
+            <div class="field"><label for="upw">비밀번호</label>
+              <input id="upw" name="upw" type="password" autocomplete="current-password" minlength="8" maxlength="72" required aria-describedby="upw-hint id-err">
+              <p class="hint" id="upw-hint" hidden>8자 이상</p></div>
+            <div class="field" id="upw2-f" hidden><label for="upw2">비밀번호 확인</label>
+              <input id="upw2" name="upw2" type="password" autocomplete="new-password" maxlength="72" aria-describedby="id-err"></div>
+            <label class="acc-remember"><input type="checkbox" id="remember-id" aria-describedby="remember-hint"> 아이디 저장</label>
+            <p class="hint" id="remember-hint">아이디로 로그인할 때 이 기기에 저장돼요. Google 로그인에는 쓰이지 않아요.</p>
+            <p class="err" id="id-err" role="alert"></p>
+            <button class="btn primary block acc-submit" type="submit" id="id-submit">로그인</button>
+            <p class="acc-warn" id="id-warn" hidden>비밀번호를 잊으면 찾을 수 없어요. 꼭 기억해 두세요.</p>
+          </form>
+        </div>
+        <div class="acc-or" id="g-or"><span>또는</span></div>
+        <div id="g-area">
+          <button class="btn g-btn block" type="button" id="g-login">
+            <svg class="g-logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+            <span>Google로 계속하기</span>
+          </button>
+          <p class="err" id="g-err" role="alert"></p>
+        </div>
+        <div id="inapp" hidden>
+          <p class="sent-help">이 앱 안의 브라우저에서는 Google 로그인이 막혀 있어요. 위의 아이디로 로그인하거나, 오른쪽 위 메뉴의 <b>‘다른 브라우저로 열기’</b>를 눌러 주세요.</p>
+          <button class="btn block" type="button" id="copy-url">주소 복사</button>
+        </div>
+        <p class="terms" id="g-terms">계속하면 만 14세 이상이며 <a href="privacy.html">개인정보 처리방침</a>에 동의한 것으로 봐요.</p>
+        <a class="acc-skip" id="skip" href="today.html">로그인 없이 둘러보기 <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="acc-perks">
+        <h2 class="sr-only">로그인하면 할 수 있는 것</h2>
+        <ul>
+          <li><span class="acc-ico" aria-hidden="true"><span class="nav-icon icon-heart"></span></span><span><b>좋아요</b>마음에 든 트렌드 모아 보기</span></li>
+          <li><span class="acc-ico" aria-hidden="true"><span class="nav-icon icon-message-square"></span></span><span><b>후기</b>직접 가 본 경험 남기기</span></li>
+          <li><span class="acc-ico" aria-hidden="true"><span class="nav-icon icon-scan-search"></span></span><span><b>분석 요청</b>궁금한 트렌드 맡기기</span></li>
+        </ul>
+      </div>
+    </section>
+    <ul class="acc-facts" aria-label="가입 전에 알아 두세요">
+      <li>이메일·실명을 받지 않아요</li>
+      <li>비밀번호는 암호화해서 보관해요</li>
+      <li>탈퇴하면 기록이 바로 지워져요</li>
+    </ul>
+    </div>
+    <footer class="site"><a class="fwm footer-brand" href="index.html" aria-label="한끗 소개 첫 화면">한<b>끗</b></a><div class="footer-copy">AZ와 MZ는 한 끗 차이 · 트렌드 번역소<br><a href="privacy.html">개인정보 처리방침</a></div></footer>
+  </main>
+
+<script src="assets/metrics-config.js?v=sb1-20261207"></script>
+<script src="assets/metrics.js?v=sb1-20261207" defer></script>
+<script src="data/trends.js"></script>
+<script src="assets/app.js?v=fix17-20261208"></script>
+<script src="assets/supabase-config.js?v=cm2-20261208"></script>
+<script src="assets/social.js?v=cm19-20261208"></script>
+<script>
+  H.boot();
+  const S = H.social, $ = (s) => H.q(s);
+  const params = new URLSearchParams(location.search);
+  const back = S.safeNext(params.get('next'));
+  const next = back || 'me.html';
+  const go = () => location.replace('/' + next);
+  const notice = (txt, kind) => { const n = $('#aNotice'); n.textContent = txt; n.className = 'notice ' + (kind || 'ok'); n.hidden = !txt; };
+  // 로그인 없이 둘러보기: 보던 글이 있으면 그 글로(me.html 로 보내면 다시 이 화면으로 돌아오므로 기본은 오늘의 한끗)
+  $('#skip').href = '/' + (back && !/^(?:me|login)\.html/.test(back) ? back : 'today.html');
+  // Google 에서 돌아오면 주소 해시(#access_token… 또는 #error…)를 SDK 가 처리한다. 오류는 ?error= 로 올 때도 있다
+  const hash = new URLSearchParams(location.hash.slice(1));
+  const fail = hash.get('error') ? hash : (params.get('error') ? params : null);
+
+  if (!S.enabled) {
+    $('.account').classList.remove('acc-login');   // 준비 중 화면은 예전처럼 가운데 한 줄(480px)
+    $('#account').innerHTML = `<div class="empty"><h3>회원 기능을 준비하고 있어요</h3><p>곧 댓글과 좋아요를 남길 수 있게 열 예정이에요.</p><a class="btn primary" href="today.html">오늘의 한끗 보기</a></div>`;
+    document.querySelectorAll('.acc-perks,.acc-facts').forEach((el) => { el.hidden = true; });
+  } else {
+    const returning = !!hash.get('access_token');
+    const blocks = ['#id-area', '#g-or', '#g-area', '#g-terms', '#skip'];
+    const setBlocks = (show) => blocks.forEach((q) => { $(q).hidden = !show; });
+    // 이미 로그인한 채로 다시 왔거나 Google 에서 막 돌아왔으면 입력란 대신 확인 중 문구 → 바로 이동
+    const checking = !fail && (returning || S.hasSession());
+    if (fail) notice(fail.get('error') === 'access_denied' ? '로그인을 취소했어요. 다시 시도해 주세요.' : S.msg({ code: fail.get('error_code') || '', message: fail.get('error_description') || fail.get('error') }), 'bad');
+    else if (checking) { notice(returning ? '로그인하는 중이에요…' : '로그인 확인 중이에요…'); setBlocks(false); }
+    // 앱 안 브라우저: Google 은 막히지만 아이디 로그인은 된다
+    const showForm = () => { setBlocks(true); if (S.inApp()) { $('#g-area').hidden = true; $('#inapp').hidden = false; } };
+    if (!checking && S.inApp()) showForm();
+    S.ready().then(() => {
+      if (S.user) {
+        if (returning) {
+          // 가입과 로그인이 같은 흐름이라 계정이 막 만들어졌는지로 구분한다
+          const u = S.user, fresh = u.created_at && u.last_sign_in_at && Math.abs(Date.parse(u.last_sign_in_at) - Date.parse(u.created_at)) < 60000;
+          S.flash(fresh ? '가입했어요. 반가워요' : '로그인했어요');
+        }
+        go();
+      } else if (checking) { notice(''); showForm(); }   // 저장된 세션이 만료돼 지워진 경우
+    }, (e) => { notice(S.msg(e), 'bad'); if (checking) showForm(); });
+
+    /* ---------- 아이디·비밀번호 ---------- */
+    const form = $('#id-form'), idErr = $('#id-err'), submit = $('#id-submit');
+    let mode = 'in';
+    const setMode = (m) => {
+      mode = m;
+      document.querySelectorAll('.acc-mode-b').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
+      const up = m === 'up';
+      submit.textContent = up ? '가입하기' : '로그인';
+      $('#upw2-f').hidden = !up; $('#upw-hint').hidden = !up; $('#id-warn').hidden = !up;
+      $('#upw').autocomplete = up ? 'new-password' : 'current-password';
+      $('#uid-hint').hidden = !up;
+      idErr.textContent = '';
+    };
+    setMode('in');
+    // 아이디 저장: 이 기기에 아이디만 남긴다(비밀번호는 저장하지 않음 — 브라우저 비밀번호 관리자에 맡긴다)
+    const SAVED = 'hk-saved-id', remember = $('#remember-id');
+    try { const v = localStorage.getItem(SAVED); if (v && S.ID_RE.test(v)) { $('#uid').value = v; remember.checked = true; } } catch (e) {}
+    const keepId = (id) => { try { if (remember.checked) localStorage.setItem(SAVED, id); else localStorage.removeItem(SAVED); } catch (e) {} };
+    document.querySelectorAll('.acc-mode-b').forEach((b) => b.addEventListener('click', () => { setMode(b.dataset.mode); $('#uid').focus(); }));
+    form.addEventListener('input', () => { idErr.textContent = ''; });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const uid = $('#uid'), pw = $('#upw'), pw2 = $('#upw2');
+      const id = uid.value.trim().toLowerCase();
+      const bad = (msg, el) => { idErr.textContent = msg; el.focus(); };
+      if (!S.ID_RE.test(id)) return bad(mode === 'up' ? '아이디는 영문 소문자·숫자·밑줄(_)로 4~20자예요.' : '아이디를 확인해 주세요.', uid);
+      if (pw.value.length < (mode === 'up' ? 8 : 1)) return bad(mode === 'up' ? '비밀번호는 8자 이상으로 정해 주세요.' : '비밀번호를 적어 주세요.', pw);
+      if (mode === 'up' && pw.value !== pw2.value) return bad('비밀번호 확인이 맞지 않아요.', pw2);
+      submit.disabled = true;
+      try {
+        if (mode === 'up') { await S.signUpId(id, pw.value); S.flash('가입했어요. 반가워요'); }
+        else { await S.signInId(id, pw.value); S.flash('로그인했어요'); }
+        keepId(id);
+        go();
+      } catch (x) {
+        idErr.textContent = S.msg(x); submit.disabled = false;
+        // 고칠 칸으로 초점: 없는/겹치는 아이디는 아이디 칸, 그 밖(비밀번호 틀림 등)은 비밀번호 칸
+        (/already|signup_no_session/i.test(String(x.code || '') + String(x.message || x)) ? uid : pw).focus();
+      }
+    });
+
+    /* ---------- Google ---------- */
+    const btn = $('#g-login'), err = $('#g-err');
+    if (S.inApp()) {
+      // 카카오톡은 바깥 브라우저로 바로 열 수 있다(아이디 로그인은 그대로 쓸 수 있으므로 자동으로 넘기지 않는다)
+      $('#copy-url').onclick = async (e) => {
+        try { await navigator.clipboard.writeText(location.href); e.target.textContent = '복사했어요'; }
+        catch (x) {
+          // 클립보드가 막힌 앱 브라우저: prompt() 도 막히는 곳이 많아 주소를 입력칸에 보여 주고 골라 둔다
+          let f = $('#copy-field');
+          if (!f) { f = document.createElement('input'); f.id = 'copy-field'; f.readOnly = true; f.className = 'acc-copy'; f.setAttribute('aria-label', '이 페이지 주소'); e.target.after(f); }
+          f.value = location.href; f.focus(); f.select(); e.target.textContent = '주소를 길게 눌러 복사해 주세요';
+        }
+      };
+    }
+    btn.addEventListener('click', async () => {
+      err.textContent = ''; btn.disabled = true;
+      try { await S.signInGoogle(next); }   // 성공하면 Google 화면으로 넘어간다
+      catch (x) { err.textContent = S.msg(x); btn.disabled = false; }
+    });
+  }
+</script>
+</body>
+</html>

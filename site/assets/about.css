@@ -1,0 +1,256 @@
+/* 한끗 — 작동 방식 페이지 (about.html). 기존 디자인 토큰만 쓴다.
+   색 규칙: 에이전트 = --accent(빨강) · 코드 = --ink(남색) · 사람 = --trust(초록). 글자는 항상 --ink/--body, 색은 선·점·배경에만 쓴다. */
+.about{--k-ai:var(--accent);--k-code:var(--ink);--k-human:var(--trust);
+  --k-ai-bg:var(--accent-soft);--k-code-bg:color-mix(in srgb,var(--ink) 7%,var(--card));--k-human-bg:var(--trust-soft)}
+.about .k-ai{--k:var(--k-ai);--k-bg:var(--k-ai-bg)}
+.about .k-code{--k:var(--k-code);--k-bg:var(--k-code-bg)}
+.about .k-human{--k:var(--k-human);--k-bg:var(--k-human-bg)}
+.about .ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.about h3{margin:0}
+
+/* 히어로 */
+.about .ab-hero h1{font-size:clamp(30px,4.6vw,46px);line-height:1.22;letter-spacing:-.02em}
+.about .ab-lede{max-width:44em;margin:16px 0 0;color:var(--body);font-size:clamp(15.5px,1.2vw + 12px,18px);line-height:1.8;word-break:keep-all}
+.about .ab-lede b{color:var(--ink)}
+.about .ab-roles{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.about .ab-roles li{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.about .ab-roles .ic{grid-row:span 2;width:34px;height:34px;padding:8px;border-radius:50%;color:var(--k);background:var(--k-bg)}
+.about .ab-roles .r-ai{--k:var(--k-ai);--k-bg:var(--k-ai-bg)}
+.about .ab-roles .r-code{--k:var(--k-code);--k-bg:var(--k-code-bg)}
+.about .ab-roles .r-human{--k:var(--k-human);--k-bg:var(--k-human-bg)}
+.about .ab-roles b{font-size:15px;line-height:1.3}
+.about .ab-roles span{color:var(--muted);font-size:13px;line-height:1.4}
+
+/* 섹션 */
+.about .ab-sec{margin-top:16px;padding:6px clamp(16px,2.4vw,26px) clamp(18px,2.4vw,26px)}
+.about .ab-p{margin:2px 0 0;max-width:46em;color:var(--body);line-height:1.85;font-size:16px;word-break:keep-all}
+
+/* ── 에이전트 흐름 도식 ── */
+.about .fl{margin:6px 0 0}
+.about .fl-stages{list-style:none;margin:0;padding:0;display:grid;gap:30px}
+.about .fl-stage{position:relative;display:grid;gap:8px;align-content:start;padding:16px 14px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.about .fl-stage::after{content:"";position:absolute;left:50%;bottom:-21px;width:10px;height:10px;margin-left:-5px;border-right:2.5px solid var(--faint);border-bottom:2.5px solid var(--faint);rotate:45deg}
+.about .fl-stage:last-child::after{display:none}
+.about .fl-n{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--paper-soft);border:1px solid var(--line);color:var(--ink);font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.about .fl-stage h3{font-size:16.5px;line-height:1.3;word-break:keep-all}
+.about .fl-who{justify-self:start;display:inline-flex;align-items:center;gap:6px;color:var(--body);font-size:12.5px;font-weight:600}
+.about .fl-who::before,.about .fl-loop b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--k);flex:none}
+.about .fl-chips{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:6px}
+.about .fl-chips li{display:grid;gap:1px;padding:8px 10px;border-radius:8px;background:var(--paper-soft);font-size:13.5px;font-weight:700;line-height:1.35;color:var(--ink);word-break:keep-all}
+.about .fl-chips small{font-size:12px;font-weight:500;color:var(--body);line-height:1.4}
+.about .fl-chips li.ok,.about .fl-chips li.hold{grid-template-columns:auto 1fr;column-gap:7px}
+.about .fl-chips li.ok::before,.about .fl-chips li.hold::before{content:"";grid-row:1/span 2;width:7px;height:7px;margin-top:.5em;border-radius:50%;background:var(--trust)}
+.about .fl-chips li.hold::before{background:var(--amber,#bf8424)}
+
+/* 되돌아오는 고리 */
+.about .fl-loop{position:relative;margin-top:26px;padding:16px 14px 14px;border:1.5px dashed color-mix(in srgb,var(--ink) 28%,transparent);border-radius:14px;background:var(--paper-soft)}
+.about .fl-loop-label{display:inline-flex;align-items:center;gap:7px;margin-bottom:10px;font-size:14px;font-weight:800;color:var(--ink)}
+.about .fl-loop ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.about .fl-loop li{display:grid;gap:2px;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.about .fl-loop b{display:flex;align-items:center;gap:7px;font-size:14px}
+.about .fl-loop span{color:var(--body);font-size:13px;line-height:1.5}
+.about .fl figcaption{margin:14px 2px 0;color:var(--muted);font-size:13px;line-height:2}
+.about .lg{display:inline-flex;align-items:center;gap:5px;margin-left:8px;color:var(--ink);font-weight:700}
+.about .lg::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--k)}
+
+/* 단계 카드 */
+.about .ab-grid{display:grid;gap:12px;margin-top:4px}
+.about .ab-card{padding:16px 16px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.about .ab-card h3{display:flex;align-items:center;gap:9px;font-size:16.5px;margin-bottom:8px}
+.about .ab-card ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.about .ab-card li{position:relative;padding-left:15px;color:var(--body);font-size:15px;line-height:1.75;word-break:keep-all}
+.about .ab-card li::before{content:"";position:absolute;left:1px;top:.78em;width:6px;height:6px;border-radius:50%;background:var(--k,var(--accent))}
+
+/* 점수 3축 */
+.about .ab-scores{display:grid;gap:12px;margin-top:16px}
+.about .sc{padding:16px;border-radius:12px;background:var(--paper-soft)}
+.about .sc h3{display:flex;align-items:center;gap:8px;font-size:16.5px;margin-bottom:6px}
+.about .sc h3::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+.about .sc p{margin:0;color:var(--body);font-size:15px;line-height:1.75;word-break:keep-all}
+.about .sc-ad{--c:var(--ad)}.about .sc-tr{--c:var(--trust)}.about .sc-sat{--c:var(--amber,#bf8424)}
+
+/* 원칙 */
+.about .ab-cards{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:10px}
+.about .ab-cards li{display:grid;align-content:start;gap:3px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.about .ab-cards b{font-size:15.5px}
+.about .ab-cards span{color:var(--body);font-size:14.5px;line-height:1.7;word-break:keep-all}
+
+
+
+.about .ab-cta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 0}
+.about .ab-cta .more-btn{min-height:56px;padding:12px 14px;justify-content:center;text-align:center;line-height:1.35;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-size:15px;font-weight:700}
+@media (hover:hover){.about .ab-cta .more-btn:hover{background:var(--paper-soft);border-color:color-mix(in srgb,var(--ink) 35%,var(--line))}}
+@media (max-width:520px){
+  .about .ab-cta{gap:8px}
+  .about .ab-cta .more-btn{min-height:64px;padding:10px 6px;flex-direction:column;gap:4px;font-size:13.5px}
+}
+@media (max-width:380px){
+  .about .ab-cta{grid-template-columns:minmax(0,1fr)}
+  .about .ab-cta .more-btn{min-height:52px;padding:10px 16px;flex-direction:row;gap:10px;font-size:15px}
+}
+
+/* 넓은 화면 */
+@media (min-width:700px){
+  .about .ab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about .ab-wide{grid-column:1/-1}
+  .about .ab-scores{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .about .ab-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about .fl-loop ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:900px){
+  .about .ab-hero,.about .ab-sec,.about .ab-cta{max-width:1040px;margin-left:auto;margin-right:auto}
+  .about .ab-sec{margin-top:18px}
+}
+@media (max-width:520px){
+  .about .ab-roles{gap:8px}
+  .about .ab-roles li{grid-template-columns:1fr;row-gap:4px;padding:12px 10px;justify-items:start}
+  .about .ab-roles .ic{grid-row:auto}
+  .about .ab-roles span{font-size:12.5px}
+}
+@media (max-width:360px){
+  .about .ab-roles{grid-template-columns:minmax(0,1fr)}
+  .about .ab-roles li{grid-template-columns:auto 1fr;column-gap:10px;align-items:center}
+  .about .ab-roles .ic{grid-row:1/3}
+}
+
+.about .fl-up,.about .fl-down{display:none}
+@media (min-width:700px) and (max-width:979px){
+  .about .fl-chips{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+}
+
+/* ── 노드 캔버스 도식 (넓은 칸에서만 보이고, 좁으면 위 카드 흐름이 대신 보인다) ── */
+.about .fl{container-type:inline-size}
+.about .fl-canvas{display:none;padding:14px 10px 8px;border:1px solid var(--line);border-radius:14px;
+  background-color:var(--paper-soft);
+  background-image:radial-gradient(circle,color-mix(in srgb,var(--ink) 16%,transparent) 1px,transparent 1.3px);background-size:18px 18px}
+@container (min-width:860px){
+  .about .fl-canvas{display:block}
+  .about .fl-cards{display:none}
+}
+.fl-svg{display:block;width:100%;height:auto;color:var(--ink);overflow:visible}
+.fl-svg .k-ai{--k:var(--accent)}
+.fl-svg .k-tr{--k:var(--amber,#bf8424)}
+.fl-svg .k-co,.fl-svg .k-ag2{--k:var(--ink)}
+.fl-svg .k-hu{--k:var(--trust)}
+.fl-svg .bx,.fl-svg .cc{fill:var(--card);stroke:var(--line);stroke-width:1.5;filter:drop-shadow(0 4px 10px color-mix(in srgb,var(--ink) 10%,transparent))}
+.fl-svg .ib{fill:color-mix(in srgb,var(--k) 13%,var(--card))}
+.fl-svg .gl{color:var(--k);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fl-svg .tg{font-size:13px;font-weight:700;fill:color-mix(in srgb,var(--k) 72%,var(--ink))}
+.fl-svg .nb{fill:var(--card);stroke:var(--line)}
+.fl-svg .nn{font-size:12px;font-weight:700;fill:var(--ink)}
+.fl-svg .t1{font-size:15px;font-weight:800;fill:var(--ink)}
+.fl-svg .t2{font-size:12px;font-weight:500;fill:var(--body)}
+.fl-svg .ln{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round}
+.fl-svg .dash{stroke-width:2;stroke-dasharray:6 6;stroke:color-mix(in srgb,var(--ink) 70%,transparent)}
+.fl-svg .rg{fill:var(--card);stroke:var(--ink);stroke-width:2.5}
+.fl-svg .pl{fill:var(--card);stroke:var(--line)}
+.fl-svg .pt{font-size:11.5px;font-weight:700;fill:var(--body)}
+.fl-svg .s1{font-size:13px;font-weight:700;fill:var(--ink)}
+.fl-svg .s2{font-size:11.5px;font-weight:500;fill:var(--muted)}
+@media (prefers-reduced-motion:no-preference){
+  .fl-svg .flow{animation:flDash 1.2s linear infinite}
+}
+@keyframes flDash{to{stroke-dashoffset:-12}}
+
+/* ── 에이전트 두 칸 펼쳐 보기 + 스킬 16개 ── */
+.about .ag{container-type:inline-size}
+.about .ag-pair{display:grid;gap:16px;margin-top:12px}
+.about .ag-fig{margin:0;min-width:0}
+.about .ag-frame{overflow-x:auto;padding:18px 18px 14px;border:1px solid var(--line);border-radius:14px;
+  background-color:var(--paper-soft);
+  background-image:radial-gradient(circle,color-mix(in srgb,var(--ink) 16%,transparent) 1px,transparent 1.3px);background-size:18px 18px}
+.about .ag-frame:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.about .ag-svg{min-width:760px}
+.fl-svg .sk{fill:color-mix(in srgb,var(--accent) 7%,var(--card));stroke:color-mix(in srgb,var(--accent) 60%,var(--line));stroke-width:1.8;filter:drop-shadow(0 4px 10px color-mix(in srgb,var(--ink) 8%,transparent))}
+.fl-svg .tl{fill:var(--card);stroke:color-mix(in srgb,var(--ink) 55%,var(--line));stroke-width:1.6;stroke-dasharray:4 3}
+.fl-svg .k-tl{--k:var(--ink)}
+.fl-svg .ot{stroke:color-mix(in srgb,var(--ink) 45%,var(--line));stroke-width:1.6}
+.fl-svg .pl-sk{fill:color-mix(in srgb,var(--accent) 10%,var(--card));stroke:color-mix(in srgb,var(--accent) 55%,var(--line))}
+.fl-svg .pt-sk{fill:color-mix(in srgb,var(--accent) 75%,var(--ink))}
+.about .ag-key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:4px 0 0;color:var(--body);font-size:13.5px;font-weight:600}
+.about .ag-k{display:inline-flex;align-items:center;gap:7px}
+.about .ag-k::before{content:"";flex:none;width:18px;height:13px;border-radius:4px;border:1.8px solid}
+.about .ag-k.k-skill::before{background:color-mix(in srgb,var(--accent) 7%,var(--card));border-color:color-mix(in srgb,var(--accent) 60%,var(--line))}
+.about .ag-k.k-tool::before{width:18px;height:13px;border-radius:5px;background:var(--card);border:1.6px dashed color-mix(in srgb,var(--ink) 55%,var(--line))}
+.about .ag-k.k-out::before{background:var(--card);border-color:color-mix(in srgb,var(--ink) 45%,var(--line))}
+.fl-svg .s2b{font-size:11.5px;font-weight:600;fill:var(--body)}
+.fl-svg .sl{font-size:13px;font-weight:600;letter-spacing:.01em;fill:color-mix(in srgb,var(--accent) 70%,var(--ink));font-family:SFMono-Regular,Consolas,"Liberation Mono",Menlo,monospace}
+/* 좁은 칸: 글자가 작아지는 도식 대신 같은 내용을 카드로 (위 흐름도와 같은 방식) */
+.about .ag-mob{display:none;padding:14px 16px 12px;border:1px solid var(--line);border-radius:14px;background:var(--paper-soft)}
+.about .ag-mh{display:grid;gap:2px;margin:0 0 10px}
+.about .ag-mh span{color:var(--accent-text);font-size:12.5px;font-weight:700}
+.about .ag-mh b{font-size:16.5px;color:var(--ink)}
+.about .ag-mh small{color:var(--muted);font-size:13px;line-height:1.5;word-break:keep-all}
+.about .ag-ml{margin:10px 0 6px;color:var(--muted);font-size:12.5px;font-weight:700}
+.about .ag-mob ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0;padding:0;list-style:none}
+.about .ag-mob li{display:grid;gap:1px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.about .ag-mob li b{font-size:14px;color:var(--ink)}
+.about .ag-mob li span{font-size:12.5px;line-height:1.45;color:var(--body);word-break:keep-all;overflow-wrap:anywhere}
+.about .ag-mob ul.sk li{border:1.8px solid color-mix(in srgb,var(--accent) 55%,var(--line));background:color-mix(in srgb,var(--accent) 7%,var(--card))}
+.about .ag-mob ul.tl li{border:1.5px dashed color-mix(in srgb,var(--ink) 45%,var(--line))}
+.about .ag-mn{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--body);word-break:keep-all}
+@container (max-width:799px){.about .ag-frame{display:none}.about .ag-mob{display:block}}
+
+.about .ag-h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:26px 0 6px;font-size:17px}
+.about .ag-h3 span{color:var(--muted);font-size:13px;font-weight:500}
+.about code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
+.about .ag-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 12px;color:var(--body);font-size:13px;line-height:1.6}
+.about .ag-lg{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.about .ag-tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-style:normal;font-weight:700;line-height:1.6;white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.about .ag-tag.t-auto{background:var(--accent-soft);border-color:transparent;color:var(--ink)}
+.about .ag-tag.t-step{background:var(--paper-soft)}
+.about .ag-tag.t-cmd{background:var(--trust-soft);border-color:transparent}
+.about .ag-tag.t-off{color:var(--muted);border-style:dashed}
+.about .ag-skills{display:grid;gap:12px}
+.about .ag-grp{padding:14px 14px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);min-width:0}
+.about .ag-grp h4{display:flex;align-items:center;gap:7px;margin:0 0 10px;font-size:15px}
+.about .ag-grp h4::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--k,var(--muted));flex:none}
+.about .ag-grp h4 small{color:var(--muted);font-size:12.5px;font-weight:600}
+.about .ag-grp ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.about .ag-grp li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;row-gap:2px;padding:9px 11px;border-radius:9px;background:var(--paper-soft)}
+.about .ag-grp li code{grid-column:1;color:var(--muted);font-size:11.5px;overflow-wrap:anywhere}
+.about .ag-grp li b{grid-column:1;font-size:14px;line-height:1.35}
+.about .ag-grp li span{grid-column:1/-1;color:var(--body);font-size:13.5px;line-height:1.6;word-break:keep-all}
+.about .ag-grp li .ag-tag{grid-column:2;grid-row:1/span 2;align-self:start}
+@container (min-width:700px){
+  .about .ag-skills{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about .ag-wide{grid-column:1/-1}
+  .about .ag-wide ul{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* 구성도: 지휘 → 1번 스킬 → 2번 … → 도구 → 결과 순서로 한 칸씩 밝아진다(모션 줄이기면 멈춘 그림). --d = 그 칸의 차례 */
+.fl-svg .thin{stroke-width:1.4}
+.fl-svg .pl-v{fill:var(--card);stroke:color-mix(in srgb,var(--accent) 55%,var(--line));stroke-dasharray:4 3}
+.about .ag-mob ul.sk li.ins{border-style:dashed;background:var(--card)}
+@media (prefers-reduced-motion:no-preference){
+  .ag-svg .subs .ln{animation:flDash .9s linear infinite}
+  .ag-svg .ln.q,.ag-svg .q .ln{animation:flDash .9s linear infinite,agSeq 6.4s ease-in-out var(--d,0s) infinite}
+  .ag-svg .sk.q,.ag-svg .pl-v.q{animation:agBox 6.4s ease-in-out var(--d,0s) infinite}
+  .ag-svg .tl.q,.ag-svg .ot.q,.ag-svg .tc.q,.ag-svg .pl-tl.q{animation:agTool 6.4s ease-in-out var(--d,0s) infinite}
+}
+@keyframes agSeq{
+  0%,22%,100%{stroke:color-mix(in srgb,var(--ink) 70%,transparent);stroke-width:2}
+  4%,14%{stroke:var(--accent);stroke-width:2.8}
+}
+@keyframes agBox{
+  0%,24%,100%{stroke:color-mix(in srgb,var(--accent) 60%,var(--line));stroke-width:1.8}
+  5%,15%{stroke:var(--accent);stroke-width:3.2}
+}
+@keyframes agTool{
+  0%,24%,100%{stroke:color-mix(in srgb,var(--ink) 50%,var(--line));stroke-width:1.6}
+  5%,15%{stroke:var(--accent);stroke-width:2.6}
+}
+
+/* 단계마다 쓰는 도구 칩(점선) */
+.fl-svg .tc,.fl-svg .pl-tl{fill:var(--card);stroke:color-mix(in srgb,var(--ink) 50%,var(--line));stroke-width:1.6;stroke-dasharray:4 3}
+.fl-svg .tc1{font-size:13px;font-weight:700;fill:var(--ink)}
+.fl-svg .tc2{font-size:11.5px;font-weight:500;fill:var(--muted)}
+.about .ag-ml span{font-weight:500}
+.about .ag-steps{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.about .ag-steps li{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;padding:9px 11px;border:1.8px solid color-mix(in srgb,var(--accent) 55%,var(--line));border-radius:10px;background:color-mix(in srgb,var(--accent) 7%,var(--card))}
+.about .ag-steps li b{font-size:14px;color:var(--ink)}
+.about .ag-steps li span{flex-basis:100%;font-size:12.5px;line-height:1.45;color:var(--body);word-break:keep-all}
+.about .ag-steps li i{font-style:normal;font-size:12px;font-weight:600;color:var(--ink);padding:2px 8px;border:1.5px dashed color-mix(in srgb,var(--ink) 45%,var(--line));border-radius:999px;background:var(--card)}
+.about .ag-steps li.ins{border-style:dashed;background:var(--card)}
+.about .ag-steps li.out{border-color:color-mix(in srgb,var(--ink) 45%,var(--line));background:var(--card)}
+.about .ag-steps li.tl-only{padding:0;border:0;background:none}

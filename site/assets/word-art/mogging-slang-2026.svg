@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240">
+  <rect width="320" height="240" fill="#fdfcf8"/>
+  <style>
+    .ink {
+      fill: none;
+      stroke: #1c1c1c;
+      stroke-width: 1.65;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .paper { fill: #fdfcf8 }
+    .accent { fill: #b96952 }
+    .detail { stroke-width: .85 }
+    .scarf {
+      transform-box: fill-box;
+      transform-origin: 4% 10%;
+      animation: breeze 6s ease-in-out infinite;
+    }
+    .glints {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: gleam 6s ease-in-out infinite;
+    }
+    .observer {
+      transform-box: fill-box;
+      transform-origin: 50% 95%;
+      animation: notice 6s ease-in-out infinite;
+    }
+    @keyframes breeze {
+      0%, 100% { transform: rotate(-2deg) }
+      45% { transform: rotate(5deg) }
+      75% { transform: rotate(0deg) }
+    }
+    @keyframes gleam {
+      0%, 100% { opacity: .35 }
+      40%, 60% { opacity: 1 }
+    }
+    @keyframes notice {
+      0%, 20%, 100% { transform: rotate(0deg) }
+      45%, 65% { transform: rotate(-3deg) }
+    }
+    @media (prefers-reduced-motion: reduce){ * { animation: none !important } }
+  </style>
+  <defs>
+    <filter id="ink-wobble" x="-4%" y="-4%" width="108%" height="108%">
+      <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="8" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale=".35" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+
+  <g class="ink" filter="url(#ink-wobble)">
+    <!-- A low presentation platform. -->
+    <path class="paper" d="M94 192 Q155 190 202 192 L205 202 Q151 205 91 203 Z"/>
+    <path class="detail" d="M96 197 Q151 199 201 197"/>
+    <path class="detail" d="M47 207 Q81 206 86 207 M210 207 Q251 205 274 207"/>
+
+    <!-- A small stool and a quietly extravagant hat. -->
+    <path d="M54 160 Q66 158 79 160 L80 165 Q66 167 53 165 Z" class="paper"/>
+    <path d="M57 166 Q56 181 53 194 M75 166 Q77 181 79 194"/>
+    <path class="detail" d="M56 183 Q66 184 77 182"/>
+    <path class="paper" d="M49 156 Q65 151 84 155 Q87 158 79 160 Q61 163 49 159 Q45 158 49 156 Z"/>
+    <path class="paper" d="M57 155 L59 144 Q61 140 67 142 L76 145 L77 155"/>
+    <path class="detail" d="M58 151 Q67 153 76 151"/>
+
+    <!-- The striking outfit: small faceless head, long open limbs. -->
+    <path class="paper" d="M144 58 Q139 62 141 70 Q143 77 149 77 Q155 75 155 67 Q155 60 150 58 Z"/>
+    <path d="M140 66 Q138 58 144 55 Q150 52 156 59 L156 63"/>
+    <path class="detail" d="M141 59 Q146 60 151 57"/>
+    <path d="M145 77 L144 83 M151 77 L153 82"/>
+
+    <!-- Rear leg: two separate, gently bowed pen strokes. -->
+    <path class="paper" stroke="none" d="M143 133 Q148 153 140 174 L134 188 L140 190 Q151 174 154 159 L153 133 Z"/>
+    <path d="M143 135 Q148 154 140 174 L134 187 M153 135 Q158 155 148 177 L140 189"/>
+    <path class="paper" d="M134 186 Q138 187 141 190 L139 194 Q129 196 125 194 Q124 191 134 186 Z"/>
+
+    <!-- Front leg, planted beneath the pose. -->
+    <path class="paper" stroke="none" d="M157 133 Q158 156 165 171 L171 188 L177 187 Q175 165 170 151 L169 133 Z"/>
+    <path d="M157 136 Q158 155 165 172 L171 187 M169 135 Q173 153 176 169 L177 186"/>
+    <path class="paper" d="M171 186 Q175 187 178 185 Q183 188 190 189 Q193 192 189 194 L172 194 Q169 192 171 186 Z"/>
+
+    <!-- A sculpted coat follows the spread of the legs. -->
+    <path class="accent" d="M140 82 Q134 84 130 89 L134 111 Q134 130 128 149 Q140 153 151 148 L155 134 Q160 145 166 149 L181 144 Q171 125 168 110 L164 87 L154 81 Q148 85 140 82 Z"/>
+    <path class="detail" d="M141 84 L148 99 L153 90 L157 96 L157 126"/>
+    <path class="detail" d="M140 115 Q144 117 148 116 M165 112 L170 114"/>
+    <circle cx="157" cy="105" r="1" fill="#1c1c1c" stroke="none"/>
+    <circle cx="158" cy="115" r="1" fill="#1c1c1c" stroke="none"/>
+    <path class="detail" d="M137 132 Q136 141 133 146 M166 131 Q170 139 176 143"/>
+
+    <!-- One hand on the hip, the other relaxed. -->
+    <path class="accent" d="M134 86 Q127 87 122 100 L115 117 L123 121 Q132 108 138 98"/>
+    <path class="paper" stroke="none" d="M116 117 Q113 128 113 140 L119 141 Q121 130 123 120 Z"/>
+    <path d="M116 119 Q113 129 113 139 M123 121 Q121 132 119 141"/>
+    <path d="M113 139 Q110 146 114 149 Q118 149 119 142"/>
+    <path class="accent" d="M163 86 Q170 85 178 96 L188 108 Q188 112 183 115 L169 122 L165 115 L179 108 L168 100"/>
+    <path class="paper" d="M169 116 Q163 115 160 119 M169 122 Q163 124 160 122"/>
+
+    <!-- A narrow scarf lifts in a little passing breeze. -->
+    <path class="paper" d="M142 80 Q148 83 155 80 L158 85 Q150 89 142 85 Z"/>
+    <g class="scarf">
+      <path class="paper" d="M154 83 Q172 82 181 73 Q187 68 193 72 Q184 87 158 91 Z"/>
+      <path class="detail" d="M160 86 Q177 83 185 76"/>
+      <path class="detail" d="M188 73 L191 75 M185 76 L188 78"/>
+    </g>
+
+    <!-- Sparse marks make the meaning readable without words. -->
+    <g class="glints">
+      <path d="M121 55 L117 48 M112 68 L104 66 M169 51 L174 43"/>
+      <path class="detail" d="M179 59 L186 55 M104 81 L99 82"/>
+      <path d="M191 129 Q191 134 187 135 Q192 136 193 141 Q193 136 198 134 Q193 134 191 129 Z" stroke-width="1.4"/>
+    </g>
+
+    <!-- A plain-clothed onlooker turns toward the outfit. -->
+    <g class="observer">
+      <path class="paper" d="M229 100 Q222 100 221 108 Q220 116 226 119 Q232 121 235 113 Q237 105 232 101 Z"/>
+      <path d="M222 108 Q219 102 224 98 Q230 95 235 102"/>
+      <path d="M226 120 L225 125 M231 119 L232 125"/>
+      <path class="paper" d="M224 124 Q217 126 216 135 L219 154 Q229 158 241 154 L239 133 Q237 125 232 124"/>
+      <path class="detail" d="M224 126 Q228 131 233 126"/>
+      <path d="M220 156 Q219 171 218 183 L218 198 M226 157 Q226 174 225 184 L224 198"/>
+      <path class="paper" d="M218 197 Q215 199 211 199 Q208 202 212 203 L224 203 L224 198"/>
+      <path d="M232 157 Q234 172 236 181 L238 198 M239 156 Q241 172 242 181 L244 197"/>
+      <path class="paper" d="M238 197 L244 197 Q247 200 251 200 Q254 203 250 204 L239 203 Z"/>
+      <path d="M217 131 Q211 141 208 151 M222 137 Q218 148 214 154"/>
+      <path d="M208 151 Q206 155 209 158 Q213 159 214 154"/>
+      <path d="M240 133 Q245 144 246 155 M236 140 Q240 149 240 156"/>
+      <path d="M240 156 Q239 162 242 163 Q246 163 246 156"/>
+    </g>
+  </g>
+</svg>
