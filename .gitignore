@@ -4,3 +4,6 @@
 node_modules/
 .DS_Store
 *.log
+
+# 운영 DB(Supabase)에서 생성되는 데이터는 공개하지 않는다
+site/data/trends.js
