@@ -44,7 +44,7 @@
       <button class="btn block req-more" type="button" hidden>더 보기</button>
     </section>
     </div>
-    <footer class="site"><a class="fwm footer-brand" href="index.html" aria-label="한끗 소개 첫 화면">한<b>끗</b></a><div class="footer-copy">AZ와 MZ는 한 끗 차이 · 트렌드 번역소<br><a href="privacy.html">개인정보 처리방침</a></div></footer>
+    <footer class="site"><a class="fwm footer-brand" href="/" aria-label="한끗 소개 첫 화면">한<b>끗</b></a><div class="footer-copy">AZ와 MZ는 한 끗 차이 · 트렌드 번역소<br><a href="privacy">개인정보 처리방침</a></div></footer>
   </main>
 
 <script src="assets/metrics-config.js?v=sb1-20261207"></script>
@@ -63,7 +63,7 @@
 
   if (!S.enabled) {
     document.querySelectorAll('#reqForm,#reqBoard').forEach((el) => el.remove());   // 머리 카드는 두고 준비 중 안내만
-    $('.req').insertAdjacentHTML('beforeend', `<div class="empty"><h3>요청 게시판을 준비하고 있어요</h3><p>회원 기능을 열면 함께 열려요.</p><a class="btn primary" href="today.html">오늘의 한끗 보기</a></div>`);
+    $('.req').insertAdjacentHTML('beforeend', `<div class="empty"><h3>요청 게시판을 준비하고 있어요</h3><p>회원 기능을 열면 함께 열려요.</p><a class="btn primary" href="today">오늘의 한끗 보기</a></div>`);
   } else {
     const row = (r) => {
       const mine = S.user && r.user_id === S.user.id;
@@ -71,7 +71,7 @@
       const nick = (r.profiles && r.profiles.nickname) || '알 수 없음';
       // 링크는 http(s) 만 그린다(DB 도 같은 규칙). 사용자 글이므로 ugc nofollow
       const link = /^https?:\/\//i.test(r.link || '') ? `<a class="req-link" href="${H.esc(r.link)}" target="_blank" rel="ugc nofollow noopener noreferrer">${H.esc(r.link)}</a>` : '';
-      const done = r.status === 'done' && r.trend_id ? `<a class="req-go" href="/trend/${encodeURIComponent(r.trend_id)}.html">분석 보러 가기</a>` : '';
+      const done = r.status === 'done' && r.trend_id ? `<a class="req-go" href="/trend/${encodeURIComponent(r.trend_id)}">분석 보러 가기</a>` : '';
       const act = mine && r.status === 'open' ? '<button class="cmt-act req-del" type="button">삭제</button>' : '';
       return `<li class="cmt req-item${r.is_hidden ? ' is-hidden' : ''}" data-id="${r.id}">
         <div class="cmt-head"><span class="req-kind">${KIND[r.kind] || ''}</span><span class="req-status ${cls}">${label}</span>${act}</div>

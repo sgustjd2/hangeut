@@ -56,7 +56,7 @@
     '</div>' +
     '<div class="rl-bar">' +
       '<button type="button" class="rl-play" aria-label="모션 재생"></button>' +
-      '<a class="rl-cta" href="list.html?type=ad">광고 분석 보기</a>' +
+      '<a class="rl-cta" href="list?type=ad">광고 분석 보기</a>' +
     '</div>';
   root.hidden = false;
 

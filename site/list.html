@@ -15,11 +15,11 @@
 <meta property="og:locale" content="ko_KR" />
 <meta property="og:title" content="전체 목록 — 한끗" />
 <meta property="og:description" content="한끗의 광고 분석과 요즘 트렌드 전체 목록을 카테고리와 페이지로 둘러보세요." />
-<link rel="canonical" href="https://az2mz.vercel.app/list.html?type=trend" />
+<link rel="canonical" href="https://az2mz.vercel.app/list?type=trend" />
 <script type="application/ld+json" data-seo-ld>
-{"@context":"https://schema.org","@type":"CollectionPage","@id":"https://az2mz.vercel.app/list.html?type=trend#page","url":"https://az2mz.vercel.app/list.html?type=trend","name":"전체 목록 — 한끗","description":"한끗의 광고 분석·요즘 트렌드 전체 목록. 카테고리로 좁히고 페이지로 넘겨 보세요.","inLanguage":"ko-KR","isPartOf":{"@type":"WebSite","@id":"https://az2mz.vercel.app/#website","url":"https://az2mz.vercel.app/","name":"한끗"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"한끗","item":"https://az2mz.vercel.app/"},{"@type":"ListItem","position":2,"name":"전체 목록","item":"https://az2mz.vercel.app/list.html?type=trend"}]}}
+{"@context":"https://schema.org","@type":"CollectionPage","@id":"https://az2mz.vercel.app/list?type=trend#page","url":"https://az2mz.vercel.app/list?type=trend","name":"전체 목록 — 한끗","description":"한끗의 광고 분석·요즘 트렌드 전체 목록. 카테고리로 좁히고 페이지로 넘겨 보세요.","inLanguage":"ko-KR","isPartOf":{"@type":"WebSite","@id":"https://az2mz.vercel.app/#website","url":"https://az2mz.vercel.app/","name":"한끗"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"한끗","item":"https://az2mz.vercel.app/"},{"@type":"ListItem","position":2,"name":"전체 목록","item":"https://az2mz.vercel.app/list?type=trend"}]}}
 </script>
-<meta property="og:url" content="https://az2mz.vercel.app/list.html?type=trend" />
+<meta property="og:url" content="https://az2mz.vercel.app/list?type=trend" />
 <meta property="og:image" content="https://az2mz.vercel.app/og.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -66,7 +66,7 @@
 
     <div class="disc footer-disclaimer"><span>모든 점수는 공개 정보 기반 <b>추정치</b>이며 확정 판정이 아닙니다.</span></div>
 
-    <footer class="site"><a class="fwm footer-brand" href="index.html" aria-label="한끗 소개 첫 화면">한<b>끗</b></a><div class="footer-copy">AZ와 MZ는 한 끗 차이 · 트렌드 번역소<br>SNS 이미지 무단 사용 없이 링크·자체요약 중심으로 운영합니다.</div></footer>
+    <footer class="site"><a class="fwm footer-brand" href="/" aria-label="한끗 소개 첫 화면">한<b>끗</b></a><div class="footer-copy">AZ와 MZ는 한 끗 차이 · 트렌드 번역소<br>SNS 이미지 무단 사용 없이 링크·자체요약 중심으로 운영합니다.</div></footer>
   </main>
 
 <script src="assets/metrics-config.js?v=sb1-20261207"></script>
@@ -281,12 +281,12 @@
     u.set('type', type);
     if(activeCat !== '전체') u.set('cat', activeCat);
     if(page > 1) u.set('page', String(page));
-    const canonical=`list.html?${u.toString()}`;  // 검색엔진에는 분류·페이지까지만 알린다
+    const canonical=`list?${u.toString()}`;  // 검색엔진에는 분류·페이지까지만 알린다
     if(type==='ad'){
       FILTERS.forEach(d=>{ if(f[d.key]) u.set(d.key, f[d.key]); });
       if(sort!=='recent') u.set('sort', sort);
     }
-    const next=`list.html?${u.toString()}`;
+    const next=`list?${u.toString()}`;
     if(location.pathname.split('/').pop()+location.search!==next){
       history[replace?'replaceState':'pushState'](null, '', next);
     }
@@ -305,8 +305,8 @@
         inLanguage:'ko-KR', isPartOf:{ '@type':'WebSite', '@id':`${H.SITE_URL}/#website`, url:`${H.SITE_URL}/`, name:'한끗' },
         breadcrumb:{ '@type':'BreadcrumbList', itemListElement:[
           { '@type':'ListItem', position:1, name:'한끗', item:`${H.SITE_URL}/` },
-          { '@type':'ListItem', position:2, name: type==='ad' ? '광고 분석' : '트렌드', item: H.absUrl(`list.html?type=${type}`) },
-          ...(activeCat!=='전체' ? [{ '@type':'ListItem', position:3, name:activeCat, item: H.absUrl(`list.html?type=${type}&cat=${encodeURIComponent(activeCat)}`) }] : [])
+          { '@type':'ListItem', position:2, name: type==='ad' ? '광고 분석' : '트렌드', item: H.absUrl(`list?type=${type}`) },
+          ...(activeCat!=='전체' ? [{ '@type':'ListItem', position:3, name:activeCat, item: H.absUrl(`list?type=${type}&cat=${encodeURIComponent(activeCat)}`) }] : [])
         ]}
       }
     });

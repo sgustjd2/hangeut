@@ -63,8 +63,8 @@
           <p class="sent-help">이 앱 안의 브라우저에서는 Google 로그인이 막혀 있어요. 위의 아이디로 로그인하거나, 오른쪽 위 메뉴의 <b>‘다른 브라우저로 열기’</b>를 눌러 주세요.</p>
           <button class="btn block" type="button" id="copy-url">주소 복사</button>
         </div>
-        <p class="terms" id="g-terms">계속하면 만 14세 이상이며 <a href="privacy.html">개인정보 처리방침</a>에 동의한 것으로 봐요.</p>
-        <a class="acc-skip" id="skip" href="today.html">로그인 없이 둘러보기 <span aria-hidden="true">→</span></a>
+        <p class="terms" id="g-terms">계속하면 만 14세 이상이며 <a href="privacy">개인정보 처리방침</a>에 동의한 것으로 봐요.</p>
+        <a class="acc-skip" id="skip" href="today">로그인 없이 둘러보기 <span aria-hidden="true">→</span></a>
       </div>
       <div class="acc-perks">
         <h2 class="sr-only">로그인하면 할 수 있는 것</h2>
@@ -81,7 +81,7 @@
       <li>탈퇴하면 기록이 바로 지워져요</li>
     </ul>
     </div>
-    <footer class="site"><a class="fwm footer-brand" href="index.html" aria-label="한끗 소개 첫 화면">한<b>끗</b></a><div class="footer-copy">AZ와 MZ는 한 끗 차이 · 트렌드 번역소<br><a href="privacy.html">개인정보 처리방침</a></div></footer>
+    <footer class="site"><a class="fwm footer-brand" href="/" aria-label="한끗 소개 첫 화면">한<b>끗</b></a><div class="footer-copy">AZ와 MZ는 한 끗 차이 · 트렌드 번역소<br><a href="privacy">개인정보 처리방침</a></div></footer>
   </main>
 
 <script src="assets/metrics-config.js?v=sb1-20261207"></script>
@@ -95,18 +95,18 @@
   const S = H.social, $ = (s) => H.q(s);
   const params = new URLSearchParams(location.search);
   const back = S.safeNext(params.get('next'));
-  const next = back || 'me.html';
+  const next = back || 'me';
   const go = () => location.replace('/' + next);
   const notice = (txt, kind) => { const n = $('#aNotice'); n.textContent = txt; n.className = 'notice ' + (kind || 'ok'); n.hidden = !txt; };
-  // 로그인 없이 둘러보기: 보던 글이 있으면 그 글로(me.html 로 보내면 다시 이 화면으로 돌아오므로 기본은 오늘의 한끗)
-  $('#skip').href = '/' + (back && !/^(?:me|login)\.html/.test(back) ? back : 'today.html');
+  // 로그인 없이 둘러보기: 보던 글이 있으면 그 글로(me 로 보내면 다시 이 화면으로 돌아오므로 기본은 오늘의 한끗)
+  $('#skip').href = '/' + (back && !/^(?:me|login)(?:[?#]|$)/.test(back) ? back : 'today');
   // Google 에서 돌아오면 주소 해시(#access_token… 또는 #error…)를 SDK 가 처리한다. 오류는 ?error= 로 올 때도 있다
   const hash = new URLSearchParams(location.hash.slice(1));
   const fail = hash.get('error') ? hash : (params.get('error') ? params : null);
 
   if (!S.enabled) {
     $('.account').classList.remove('acc-login');   // 준비 중 화면은 예전처럼 가운데 한 줄(480px)
-    $('#account').innerHTML = `<div class="empty"><h3>회원 기능을 준비하고 있어요</h3><p>곧 댓글과 좋아요를 남길 수 있게 열 예정이에요.</p><a class="btn primary" href="today.html">오늘의 한끗 보기</a></div>`;
+    $('#account').innerHTML = `<div class="empty"><h3>회원 기능을 준비하고 있어요</h3><p>곧 댓글과 좋아요를 남길 수 있게 열 예정이에요.</p><a class="btn primary" href="today">오늘의 한끗 보기</a></div>`;
     document.querySelectorAll('.acc-perks,.acc-facts').forEach((el) => { el.hidden = true; });
   } else {
     const returning = !!hash.get('access_token');

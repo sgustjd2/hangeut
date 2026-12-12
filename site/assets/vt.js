@@ -8,11 +8,11 @@
   var rank = function (href) {
     try {
       var u = new URL(href, location.href), p = u.pathname;
-      if (/\/trend(\.html|\/)/.test(p)) return 9;              // 상세(정적 trend/*.html·trend.html)
-      var f = p.split('/').pop() || 'index.html';
-      if (f === 'index.html' || f === 'today.html') return 0;
-      if (f === 'list.html') return u.searchParams.get('type') === 'ad' ? 1 : 2;
-      if (f === 'dictionary.html') return 3;
+      if (/\/trend(\.html|\/)?$|\/trend\//.test(p)) return 9;              // 상세(정적 trend/*.html·trend)
+      var f = p.split('/').pop() || 'index';
+      if (f === 'index' || f === 'today') return 0;
+      if (f === 'list') return u.searchParams.get('type') === 'ad' ? 1 : 2;
+      if (f === 'dictionary') return 3;
     } catch (_) {}
     return null;
   };

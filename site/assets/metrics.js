@@ -16,7 +16,7 @@
   } catch (e) { sid = 'x' + Math.random().toString(36).slice(2, 12); }
 
   var path = location.pathname.replace(/\/+$/, '') || '/';
-  var detail = path.match(/^\/trend\/([^/.]+)\.html$/) ? RegExp.$1 : (path.slice(-10) === 'trend.html' ? new URLSearchParams(location.search).get('id') : null);
+  var detail = path.match(/^\/trend\/([^/.]+)(?:\.html)?$/) ? RegExp.$1 : (path === '/trend' ? new URLSearchParams(location.search).get('id') : null);
 
   function send(name, extra) {
     var row = { sid: sid, name: name, page: path.slice(0, 120) };

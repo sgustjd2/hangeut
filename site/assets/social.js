@@ -15,12 +15,12 @@
   const TOKEN_KEY = 'sb-' + REF + '-auth-token';
 
   /* ---------- 경로: 정적 상세(/trend/<id>.html)에서도 사이트 루트 기준으로 ---------- */
-  S.here = () => (location.pathname.replace(/^\/+/, '') || 'index.html') + location.search;
-  S.safeNext = (v) => (/^(?:[a-z-]+\.html|trend\/[A-Za-z0-9_-]+\.html)(\?[\w=&%.\-]*)?(#[\w-]+)?$/.test(v || '') ? v : '');
+  S.here = () => (location.pathname.replace(/^\/+/, '') || '') + location.search;
+  S.safeNext = (v) => (/^(?:[a-z-]+|trend\/[A-Za-z0-9_-]+)(?:\.html)?(\?[\w=&%.\-]*)?(#[\w-]+)?$/.test(v || '') ? v : '');
   S.loginHref = (anchor) => {
     // 로그인 화면에서 다시 부르면 자기 자신을 next 로 삼지 않고, 지금 들고 있는 next 를 그대로 넘긴다
-    if (/^login\.html/.test(S.here())) { const n = S.safeNext(new URLSearchParams(location.search).get('next')); return '/login.html' + (n && !/^login\.html/.test(n) ? '?next=' + encodeURIComponent(n) : ''); }
-    return '/login.html?next=' + encodeURIComponent(S.here() + (anchor ? '#' + anchor : ''));
+    if (/^login(?:[?#]|$)/.test(S.here())) { const n = S.safeNext(new URLSearchParams(location.search).get('next')); return '/login' + (n && !/^login(?:[?#]|$)/.test(n) ? '?next=' + encodeURIComponent(n) : ''); }
+    return '/login?next=' + encodeURIComponent(S.here() + (anchor ? '#' + anchor : ''));
   };
   // 저장된 세션(SDK 없이 헤더 표시용). 없거나 깨졌으면 null
   const stored = () => { try { const v = JSON.parse(global.localStorage.getItem(TOKEN_KEY) || 'null'); return v && v.access_token ? v : null; } catch (e) { return null; } };
@@ -68,10 +68,10 @@
   const must = ({ data, error }) => { if (error) throw error; return data; };
 
   /* ---------- 계정 ---------- */
-  // Google 로그인: 가입과 로그인이 같은 흐름(처음이면 계정이 만들어진다). Google 화면으로 갔다가 login.html 로 돌아온다
+  // Google 로그인: 가입과 로그인이 같은 흐름(처음이면 계정이 만들어진다). Google 화면으로 갔다가 login 로 돌아온다
   S.signInGoogle = async (next) => {
     const c = await S.ready();
-    const to = location.origin + '/login.html' + (next ? '?next=' + encodeURIComponent(next) : '');
+    const to = location.origin + '/login' + (next ? '?next=' + encodeURIComponent(next) : '');
     return must(await c.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: to } }));
   };
   // 아이디·비밀번호: Supabase 는 이메일 칸이 필요해서 아이디를 메일이 가지 않는 주소(<아이디>@hangeut.local)로 바꿔 넣는다.
@@ -100,7 +100,7 @@
     const b = e && e.currentTarget; if (b) b.disabled = true;
     try {
       await S.signOut();
-      if (/^me\.html/.test(S.here())) { S.flash('로그아웃했어요'); location.replace('/today.html'); return; }
+      if (/^me(?:[?#]|$)/.test(S.here())) { S.flash('로그아웃했어요'); location.replace('/today'); return; }
       S.mountMast(); H.toast('로그아웃했어요');
     } catch (x) { if (b) b.disabled = false; H.toast(S.msg(x)); }
   };
@@ -118,7 +118,7 @@
   const AUTO_NICK = new RegExp('^(?:' + NICK_ADJ + ')(?:' + NICK_NOUN + ')(?:[0-9]{3}|[0-9]{6})$');
   S.isDefaultNick = (n) => S.isOldDefaultNick(n) || AUTO_NICK.test(n || '');
   // 닉네임 정하기 링크: 저장하고 나면 지금 보던 자리(anchor)로 돌아올 수 있게 next 를 붙인다
-  S.nickHref = (anchor) => '/me.html?next=' + encodeURIComponent(S.here() + (anchor ? '#' + anchor : '')) + '#nick';
+  S.nickHref = (anchor) => '/me?next=' + encodeURIComponent(S.here() + (anchor ? '#' + anchor : '')) + '#nick';
   // 폼 아래 '어떤 이름으로 남는지' 줄. 바꾸러 갔다가 저장하면 이 자리(anchor)로 돌아올 수 있게 한다
   S.paintAs = (el, nickname, verb, anchor) => {
     if (!el) return;
@@ -201,7 +201,7 @@
     return new Set(must(await c.from('comment_reports').select('comment_id').eq('user_id', uid()).in('comment_id', ids)).map((r) => r.comment_id));
   };
 
-  /* ---------- 분석 요청 게시판(request.html) ---------- */
+  /* ---------- 분석 요청 게시판(request) ---------- */
   S.REQ_PAGE = 30;
   S.listRequests = async (page = 0) => must(await (await S.ready()).from('requests')
     .select('id,user_id,kind,title,link,note,status,trend_id,answer,is_hidden,created_at,profiles!requests_user_id_fkey(nickname)')
@@ -211,7 +211,7 @@
   S.removeRequest = async (id) => must(await (await S.ready()).from('requests').delete().eq('id', id));
   S.fmtTime = (iso) => fmtTime(iso);
 
-  /* ---------- 내 활동(me.html) — RLS 로 본인 행만(숨겨진 내 댓글·요청 포함) ---------- */
+  /* ---------- 내 활동(me) — RLS 로 본인 행만(숨겨진 내 댓글·요청 포함) ---------- */
   S.MY_PAGE = 20;
   const mine = (q, page) => q.eq('user_id', uid()).order('created_at', { ascending: false })
     .range(page * S.MY_PAGE, page * S.MY_PAGE + S.MY_PAGE);   // 한 개 더 받아 '더 보기' 여부를 안다
@@ -240,7 +240,7 @@
       el.dataset.label = base;
       const label = n > 0 ? `${base} · 새 알림 ${n}개` : base;
       el.setAttribute('aria-label', label); el.title = label;
-      if (n > 0) el.href = '/me.html#alerts'; else if (/#alerts$/.test(el.getAttribute('href') || '')) el.href = '/me.html';
+      if (n > 0) el.href = '/me#alerts'; else if (/#alerts$/.test(el.getAttribute('href') || '')) el.href = '/me';
     });
   };
   const paintUnread = () => {
@@ -269,7 +269,7 @@
     const inn = S.client ? !!S.user : S.hasSession();
     if (inn && !S.client && staleSession()) S.ready().then(S.mountMast, () => {});
     const label = inn ? '내 정보' : '로그인 · 회원가입';
-    a.href = inn ? '/me.html' : S.loginHref();
+    a.href = inn ? '/me' : S.loginHref();
     // 넓은 화면은 아이콘만 보인다(글자는 서랍 메뉴 한 줄에서만). 이름은 aria-label·title 로
     a.innerHTML = `<span class="nav-icon icon-user" aria-hidden="true"></span><span class="mast-account-t">${label}</span>`;
     a.setAttribute('aria-label', label); a.title = label;
@@ -284,8 +284,8 @@
     let o = box.querySelector('.mast-logout');
     if (inn && !o) a.after(outBtn('mast-logout')); else if (!inn && o) o.remove();
     const here = location.pathname.split('/').pop();
-    // 링크가 가리키는 페이지에 지금 있을 때만 현재 위치로 표시(로그인 상태로 login.html 에 있으면 '내 정보'는 현재 페이지가 아님)
-    if (here === (inn ? 'me.html' : 'login.html')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    // 링크가 가리키는 페이지에 지금 있을 때만 현재 위치로 표시(로그인 상태로 login 에 있으면 '내 정보'는 현재 페이지가 아님)
+    if (here === (inn ? 'me' : 'login')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     // 좁은 화면(≤1024): 서랍을 열지 않아도 닿게 상단 바에 아이콘 버튼 — 왼쪽부터 내 정보·로그아웃·다크모드·햄버거
     const bar = H.q('.mast > .wrap'), tg = bar && bar.querySelector('.nav-toggle');
     if (tg) {
@@ -302,10 +302,10 @@
     const nav = H.q('#mastNav');
     if (nav && !nav.querySelector('[data-req]')) {
       const r = document.createElement('a');
-      r.href = 'request.html'; r.title = '분석 요청'; r.setAttribute('aria-label', '분석 요청'); r.setAttribute('data-req', '');
+      r.href = 'request'; r.title = '분석 요청'; r.setAttribute('aria-label', '분석 요청'); r.setAttribute('data-req', '');
       r.innerHTML = '<span class="nav-icon icon-message-square" aria-hidden="true"></span><span class="nav-label">분석 요청</span>';
-      if (here === 'request.html') { r.classList.add('is-active'); r.setAttribute('aria-current', 'page'); }
-      nav.insertBefore(r, nav.querySelector('a[href="about.html"]'));
+      if (here === 'request') { r.classList.add('is-active'); r.setAttribute('aria-current', 'page'); }
+      nav.insertBefore(r, nav.querySelector('a[href="about"]'));
     }
   };
 

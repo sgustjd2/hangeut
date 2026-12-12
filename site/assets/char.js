@@ -3,7 +3,7 @@
 (function (w, d) {
   'use strict';
   var path = location.pathname.split('/').pop() || '';
-  if (!path || path === 'index.html' || path === 'trend.html' || location.pathname.indexOf('/trend/') === 0) return;
+  if (!path || path === 'index' || path === 'trend' || location.pathname.indexOf('/trend/') === 0) return;
   try { if (w.localStorage.getItem('hc-off') === '1') return; } catch (e) {}
   var still = w.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -19,9 +19,9 @@
   };
   var ORDER = ['hero', 'mz', 'ajae', 'think', 'ok', 'search', 'warn'];
   var q = new URLSearchParams(location.search);
-  var start = path === 'list.html' ? (q.get('type') === 'ad' ? 'search' : 'mz')
-    : path === 'dictionary.html' ? 'ajae'
-    : path === 'about.html' ? 'ok' : 'hero';
+  var start = path === 'list' ? (q.get('type') === 'ad' ? 'search' : 'mz')
+    : path === 'dictionary' ? 'ajae'
+    : path === 'about' ? 'ok' : 'hero';
 
   var idx = ORDER.indexOf(start), pose = start, n = 0, saidAuto = 0, hideT = 0;
   // 접근성: 버튼 안에 버튼을 넣지 않는다 — 래퍼(div) 안에 '말 걸기' 버튼과 '숨기기' 버튼을 형제로 둔다

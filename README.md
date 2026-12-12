@@ -6,15 +6,18 @@
 
 ## 데모
 
-- 써 보는 곳: https://az2mz.vercel.app/today.html — 가입 없이, 휴대폰에서도 열림. 검색창에 궁금한 말을 넣고 상세 → '근거 출처'로 원문까지 확인
+- 써 보는 곳: https://az2mz.vercel.app/today — 가입 없이, 휴대폰에서도 열림. 검색창에 궁금한 말을 넣고 상세 → '근거 출처'로 원문까지 확인
 - 이 저장소만으로 보기: 아래 "실행 방법" 1)번 (`site/` 스냅숏, 2026-12-08 기준)
 
 | 폴더 | 무엇 | 다시 쓰는 법 |
 |---|---|---|
 | `site/` | 정적 사이트 전체(HTML·CSS·JS, 트렌드 416건 데이터 스냅숏 2026-12-08) | 아래 "실행 방법" |
+| `scripts/serve.mjs` | 의존성 없는 로컬 서버 — `/today` 처럼 `.html` 없는 주소를 열고, 옛 `.html` 주소는 새 주소로 넘김 | `node scripts/serve.mjs` |
 | `skills/` | Hermes 에이전트 스킬 17개(`SKILL.md`) — 수집·초안·출처 확인·재판정·검수·요청 처리 | 내 Hermes `skills/` 에 복사, 경로 변수만 바꿈 |
 | `scripts/trend_categories.py` | 슬롯별 분야 로테이션 표(7개 분야 → 하루 3슬롯) | 표 `ROTATION` 만 고치면 분야가 바뀜 |
 | `gate/` | 근거 대조 게이트 — 에이전트가 쓴 설명의 수치·매체·확산 표현이 출처 본문에 있는지 LLM 없이 대조 | `node gate/check.mjs` |
+
+> **주소 형식(2026-12-12~):** 페이지 주소에서 `.html` 을 뺐습니다(`/today`, `/list?type=ad`, `/trend/<id>`). 운영은 Vercel `cleanUrls` 가 하고, 옛 `.html` 주소는 새 주소로 넘어갑니다. 정적 호스팅에 올릴 때도 같은 기능(`cleanUrls`, 없는 `/trend/<id>` 는 `trend-redirect` 로 보내는 rewrite)이 필요합니다.
 
 ## 어떤 문제를 푸나
 
@@ -31,13 +34,13 @@ Hermes 수집·초안 (skills/hangeut-run, -write, -shops)
 
 ## 실행 방법
 
-필요한 것: Node.js 18 이상(게이트), Python 3(사이트 미리 보기). API 키 없이 실행됩니다.
+필요한 것: Node.js 18 이상(사이트 미리 보기·게이트), Python 3(분야 표 확인). API 키 없이 실행됩니다.
 
 ```bash
 git clone https://github.com/sgustjd2/hangeut.git && cd hangeut
 
-# 1) 사이트 띄우기 → http://localhost:8000/today.html
-python3 -m http.server 8000 -d site
+# 1) 사이트 띄우기 → http://localhost:8000/today  (주소에 .html 이 없는 운영과 같은 방식)
+node scripts/serve.mjs 8000
 
 # 2) 근거 대조 게이트 자체 시험
 node gate/grounding.mjs

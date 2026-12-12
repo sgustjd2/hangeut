@@ -65,8 +65,8 @@
   };
   // 상세 페이지 링크 (모든 페이지가 frontend/ 루트에 있어 상대경로로 동작)
   // 상세 대표 주소 = 정적 페이지(검색엔진이 JS 없이도 본문을 읽음, backend/scripts/build-static-pages.mjs 생성).
-  // 파일이 없으면 vercel.json rewrite 가 trend-redirect.html 로 보내 trend.html?id= 로 넘긴다.
-  H.detailHref = (id)=> `trend/${encodeURIComponent(id)}.html`;
+  // 파일이 없으면 vercel.json rewrite 가 trend-redirect.html 로 보내 trend?id= 로 넘긴다.
+  H.detailHref = (id)=> `trend/${encodeURIComponent(id)}`;
   // 앱형 피드 행 (홈·목록 공용): 말머리(분류)·제목·요약·메타 + 오른쪽 작은 썸네일.
   // 신뢰분석은 판단 라벨과 두 점수를 이름+숫자로(색만으로 구분하지 않음), 트렌드는 유행 단계를 보여준다.
   H.feedRowHTML = (t)=>{
@@ -288,14 +288,14 @@
   H.syncMastCurrent = ()=>{
     const host=H.q('[data-mast]'); if(!host)return;
     const current = new URL(location.href);
-    const currentHref = current.pathname.split('/').pop() || 'index.html';
+    const currentHref = current.pathname.split('/').pop() || 'index';
     const currentListType = current.searchParams.get('type') || 'trend';
     const currentCat = H.normalizeCategory(current.searchParams.get('cat'));
     document.querySelectorAll('#mastNav a, .tabbar a').forEach(a=>{
       a.classList.remove('is-active'); a.removeAttribute('aria-current');
       const target = new URL(a.href, location.href);
       const samePage = target.pathname.split('/').pop()===currentHref;
-      const sameListType = currentHref!=='list.html' || target.searchParams.get('type')===currentListType;
+      const sameListType = currentHref!=='list' || target.searchParams.get('type')===currentListType;
       if(samePage && sameListType){
         a.classList.add('is-active');
         a.setAttribute('aria-current',currentCat!=='전체'?'location':'page');
@@ -303,7 +303,7 @@
     });
     host.querySelectorAll('.nav-categories a').forEach(a=>{
       a.classList.remove('is-active'); a.removeAttribute('aria-current');
-      if(currentHref==='list.html' && currentListType==='trend' && H.normalizeCategory(new URL(a.href).searchParams.get('cat'))===currentCat){
+      if(currentHref==='list' && currentListType==='trend' && H.normalizeCategory(new URL(a.href).searchParams.get('cat'))===currentCat){
         a.classList.add('is-active'); a.setAttribute('aria-current','page');
       }
     });
@@ -313,20 +313,20 @@
     if(!document.body.classList.contains('home-redesign')) document.body.classList.add('app-redesign');
     host.className='mast';
     const menu = [
-      ['today.html','오늘의 한끗','house'],
-      ['list.html?type=ad','광고일까 진짜일까','scan-search','ad'],
-      ['list.html?type=trend','요즘 트렌드','chart-no-axes-combined','trend'],
-      ['dictionary.html','MZ 사전','book-open'],
-      ['about.html','작동 방식','info']
+      ['today','오늘의 한끗','house'],
+      ['list?type=ad','광고일까 진짜일까','scan-search','ad'],
+      ['list?type=trend','요즘 트렌드','chart-no-axes-combined','trend'],
+      ['dictionary','MZ 사전','book-open'],
+      ['about','작동 방식','info']
     ];
     const categories = H.NAV_CATEGORIES;
     // 모바일(≤1024px) 하단 탭 바 — 주 메뉴 4개를 엄지 닿는 곳에. 드로어가 열리면 배경과 함께 inert 처리된다.
-    const tabs = [['today.html','오늘','house'],['list.html?type=ad','광고 분석','scan-search'],['list.html?type=trend','트렌드','chart-no-axes-combined'],['dictionary.html','MZ 사전','book-open']];
+    const tabs = [['today','오늘','house'],['list?type=ad','광고 분석','scan-search'],['list?type=trend','트렌드','chart-no-axes-combined'],['dictionary','MZ 사전','book-open']];
     let tabbar=document.querySelector('.tabbar');
     if(!tabbar){
       tabbar=document.createElement('nav'); tabbar.className='tabbar'; tabbar.setAttribute('aria-label','주요 메뉴 바로가기'); host.after(tabbar);
       // 지금 보고 있는 탭을 다시 누르면 새로고침 대신 맨 위로(앱의 탭 바 관례)
-      const norm = (u)=> u.pathname.replace(/\/index\.html$/, '/') + u.search;
+      const norm = (u)=> u.pathname.replace(/\/index(?:\.html)?$/, '/') + u.search;
       tabbar.addEventListener('click', (e)=>{
         const a = e.target.closest('a'); if(!a) return;
         if(norm(new URL(a.href)) === norm(new URL(location.href))){
@@ -337,13 +337,13 @@
     }
     tabbar.innerHTML=tabs.map(([url,label,icon])=>`<a href="${url}"><span class="nav-icon icon-${icon}" aria-hidden="true"></span><span>${label}</span></a>`).join('');
     host.innerHTML=`<div class="wrap">
-      <div class="mast-brand"><a class="wordmark" href="index.html" aria-label="한끗 소개 첫 화면"><img class="wordmark-mascot" src="assets/char/head.webp" alt="" width="35" height="34">한<b>끗</b></a></div>
+      <div class="mast-brand"><a class="wordmark" href="/" aria-label="한끗 소개 첫 화면"><img class="wordmark-mascot" src="assets/char/head.webp" alt="" width="35" height="34">한<b>끗</b></a></div>
       <button class="mast-theme" type="button" aria-label="테마 전환"></button>
       <button class="nav-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mastPanel"><span class="nav-icon icon-menu" aria-hidden="true"></span></button>
       <div class="mast-panel" id="mastPanel" tabindex="-1">
         <div class="drawer-head"><b>메뉴</b><button class="drawer-close" type="button" aria-label="메뉴 닫기"><span class="nav-icon icon-x" aria-hidden="true"></span></button></div>
         <nav id="mastNav" aria-label="주 메뉴">${menu.map(([url,label,icon,mm])=>`<a href="${url}" title="${label}" aria-label="${label}"${mm?` data-mm="${mm}"`:''}><span class="nav-icon icon-${icon}" aria-hidden="true"></span><span class="nav-label">${label}</span></a>${mm?`<button type="button" class="mm-btn" data-mm="${mm}" aria-controls="mm-${mm}" aria-expanded="false" aria-label="${label} 하위 메뉴"></button>`:''}`).join('')}</nav>
-        <nav class="nav-categories" aria-label="트렌드 카테고리"><span class="nav-section-label">카테고리</span>${categories.map(([cat,icon])=>`<a href="list.html?type=trend&cat=${encodeURIComponent(cat)}"${H.ccAttr(cat)}><span class="nav-icon icon-${icon}" aria-hidden="true"></span><span class="nav-label">${H.esc(cat)}</span></a>`).join('')}</nav>
+        <nav class="nav-categories" aria-label="트렌드 카테고리"><span class="nav-section-label">카테고리</span>${categories.map(([cat,icon])=>`<a href="list?type=trend&cat=${encodeURIComponent(cat)}"${H.ccAttr(cat)}><span class="nav-icon icon-${icon}" aria-hidden="true"></span><span class="nav-label">${H.esc(cat)}</span></a>`).join('')}</nav>
         <div class="mast-actions"><button class="theme-toggle" type="button" aria-label="테마 전환"></button></div>
       </div>
     </div><button class="nav-scrim" type="button" aria-label="메뉴 닫기" tabindex="-1" hidden></button>`;
@@ -403,13 +403,13 @@
       .sort((a,b)=>(b.analyzedAt||'').localeCompare(a.analyzedAt||''));
     const link = (href, title, desc, n, cc)=>`<a class="mm-link" href="${href}"${cc||''}><b>${H.esc(title)}${n!=null?` <i>${n}</i>`:''}</b><span>${H.esc(desc)}</span></a>`;
     const cat = (c)=>{ const n = list.filter(t=>t.cat===c).length;
-      return n ? link(`list.html?type=${kind}&cat=${encodeURIComponent(c)}`, c, MM_DESC[c]||'', null, H.ccAttr(c)) : ''; };
+      return n ? link(`list?type=${kind}&cat=${encodeURIComponent(c)}`, c, MM_DESC[c]||'', null, H.ccAttr(c)) : ''; };
     const col = (head, body)=>`<div class="mm-col"><span class="mm-h">${head}</span>${body}</div>`;
     const cols = ad
       ? col('분야', ['맛집','디저트','카페·핫플'].map(cat).join(''))
-        + col('판단별', link('list.html?type=ad&label=good','믿고 가볼 만함','후기를 믿을 만한 곳')
-          + link('list.html?type=ad&label=warn','주의 필요','광고 신호가 보이는 곳')
-          + link('list.html?type=ad&sort=trust','후기 신뢰 높은순','신뢰 점수부터 보기'))
+        + col('판단별', link('list?type=ad&label=good','믿고 가볼 만함','후기를 믿을 만한 곳')
+          + link('list?type=ad&label=warn','주의 필요','광고 신호가 보이는 곳')
+          + link('list?type=ad&sort=trust','후기 신뢰 높은순','신뢰 점수부터 보기'))
       : col('먹고 놀기', ['맛집','디저트','카페·핫플','패션'].map(cat).join(''))
         + col('말·콘텐츠', ['신조어','노래·챌린지','AI 프롬프트'].map(cat).join(''));
     const top = list.find(t=>H.coverImg(t)) || list[0];   // 사진이 있는 가장 최근 항목

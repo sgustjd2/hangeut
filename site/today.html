@@ -15,11 +15,11 @@
 <meta property="og:locale" content="ko_KR" />
 <meta property="og:title" content="한끗 — 요즘 유행 번역소 | MZ 신조어 뜻·맛집 광고일까 진짜일까" />
 <meta property="og:description" content="SNS 맛집·디저트의 광고 의심도, 후기 신뢰도, 만족도를 따로 보는 트렌드 번역소." />
-<link rel="canonical" href="https://az2mz.vercel.app/today.html" />
+<link rel="canonical" href="https://az2mz.vercel.app/today" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"CollectionPage","@id":"https://az2mz.vercel.app/today.html#page","url":"https://az2mz.vercel.app/today.html","name":"오늘의 한끗","description":"요즘 트렌드와 SNS 맛집·디저트의 광고 의심도·후기 신뢰도를 매일 모아 보는 한끗 서비스 홈. 점수는 추정치입니다.","inLanguage":"ko-KR","isPartOf":{"@type":"WebSite","@id":"https://az2mz.vercel.app/#website","url":"https://az2mz.vercel.app/","name":"한끗"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"한끗","item":"https://az2mz.vercel.app/"},{"@type":"ListItem","position":2,"name":"오늘의 한끗","item":"https://az2mz.vercel.app/today.html"}]}}
+{"@context":"https://schema.org","@type":"CollectionPage","@id":"https://az2mz.vercel.app/today#page","url":"https://az2mz.vercel.app/today","name":"오늘의 한끗","description":"요즘 트렌드와 SNS 맛집·디저트의 광고 의심도·후기 신뢰도를 매일 모아 보는 한끗 서비스 홈. 점수는 추정치입니다.","inLanguage":"ko-KR","isPartOf":{"@type":"WebSite","@id":"https://az2mz.vercel.app/#website","url":"https://az2mz.vercel.app/","name":"한끗"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"한끗","item":"https://az2mz.vercel.app/"},{"@type":"ListItem","position":2,"name":"오늘의 한끗","item":"https://az2mz.vercel.app/today"}]}}
 </script>
-<meta property="og:url" content="https://az2mz.vercel.app/today.html" />
+<meta property="og:url" content="https://az2mz.vercel.app/today" />
 <meta property="og:image" content="https://az2mz.vercel.app/og.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -49,7 +49,7 @@
       <h1>요즘의 발견, 한끗으로 읽다</h1>
       <p>새로운 트렌드와 맛집 후기를 살펴보고, 광고 신호와 실제 반응을 나눠 정리합니다.</p>
       <div class="freshline" id="freshline"></div>
-      <p class="how-line">수집은 에이전트, 검증은 코드, 승인은 사람. <a href="about.html">작동 방식 보기<span aria-hidden="true"> →</span></a></p>
+      <p class="how-line">수집은 에이전트, 검증은 코드, 승인은 사람. <a href="about">작동 방식 보기<span aria-hidden="true"> →</span></a></p>
       <form class="home-search" id="homeSearch" role="search" autocomplete="off" novalidate>
         <label class="hs-sr" for="q">트렌드·맛집 검색</label>
         <input id="q" name="q" type="search" placeholder="두바이, 탕후루, 맛집… 궁금한 말 검색" enterkeyhint="search" />
@@ -80,7 +80,7 @@
     </section>
 
     <section class="home-section surface" id="ad">
-      <div class="sec-head"><h2>최근 광고 분석</h2><a class="sec-link" href="today.html?date=all">수집 기록 <span aria-hidden="true">→</span></a></div>
+      <div class="sec-head"><h2>최근 광고 분석</h2><a class="sec-link" href="today?date=all">수집 기록 <span aria-hidden="true">→</span></a></div>
       <nav class="feed" id="indexList" aria-label="최근 광고 분석"></nav>
       <div class="more-row" id="adMore" hidden></div>
     </section>
@@ -88,7 +88,7 @@
 
     <div class="disc footer-disclaimer"><span>모든 점수는 공개 정보 기반 <b>추정치</b>이며 확정 판정이 아닙니다. 광고 의심도는 "광고일 수 있다"는 가능성일 뿐, 특정 업체의 광고를 단정하지 않습니다.</span></div>
 
-    <footer class="site"><a class="fwm footer-brand" href="index.html" aria-label="한끗 소개 첫 화면">한<b>끗</b></a><div class="footer-copy">AZ와 MZ는 한 끗 차이 · 트렌드 번역소<br>SNS 이미지 무단 사용 없이 링크·자체요약 중심으로 운영합니다.</div></footer>
+    <footer class="site"><a class="fwm footer-brand" href="/" aria-label="한끗 소개 첫 화면">한<b>끗</b></a><div class="footer-copy">AZ와 MZ는 한 끗 차이 · 트렌드 번역소<br>SNS 이미지 무단 사용 없이 링크·자체요약 중심으로 운영합니다.</div></footer>
   </main>
 
 <script src="assets/metrics-config.js?v=sb1-20261207"></script>
@@ -123,7 +123,7 @@
       const g = {};
       H.TRENDS.forEach(t=>{ const d=t.collectedAt||t.analyzedAt||'미상'; (g[d]=g[d]||[]).push(t); });
       const dates = Object.keys(g).sort().reverse();
-      sec.innerHTML = `<div class="sec-head"><span class="no">날짜</span><h2>수집 기록</h2><span class="note">${H.TRENDS.length}개 · <a href="today.html" style="color:var(--accent);font-weight:700">← 전체 트렌드</a></span></div>`
+      sec.innerHTML = `<div class="sec-head"><span class="no">날짜</span><h2>수집 기록</h2><span class="note">${H.TRENDS.length}개 · <a href="today" style="color:var(--accent);font-weight:700">← 전체 트렌드</a></span></div>`
         + dates.map(d=>`<div class="date-group"><div class="date-group-h">${H.esc(H.fmtISO(d))} <span>${g[d].length}개</span></div><div class="collection-list">${g[d].sort((a,b)=>(b.analyzedAt||'').localeCompare(a.analyzedAt||'')).map(collectionRow).join('')}</div></div>`).join('');
       document.title = `수집 기록 — 한끗`;
     } else {
@@ -131,8 +131,8 @@
         ? H.TRENDS.filter(t=>(t.collectedAt||t.analyzedAt)===_date)
         : H.TRENDS.filter(t=>(t.tags||[]).includes(_tag));
       const head = _date ? `${H.esc(H.fmtISO(_date))} 수집` : `#${H.esc(_tag)}`;
-      sec.innerHTML = `<div class="sec-head"><span class="no">${_date?'날짜':'#'}</span><h2>${head}</h2><span class="note">${matched.length}개 · <a href="today.html" style="color:var(--accent);font-weight:700">← 전체 트렌드</a></span></div>`
-        + (matched.length ? `<div class="collection-list">${matched.map(collectionRow).join('')}</div>` : `<div class="strip-empty" style="display:block">해당 ${_date?'날짜':'태그'}의 트렌드가 없어요. <a href="today.html" style="color:var(--accent)">전체 보기</a></div>`);
+      sec.innerHTML = `<div class="sec-head"><span class="no">${_date?'날짜':'#'}</span><h2>${head}</h2><span class="note">${matched.length}개 · <a href="today" style="color:var(--accent);font-weight:700">← 전체 트렌드</a></span></div>`
+        + (matched.length ? `<div class="collection-list">${matched.map(collectionRow).join('')}</div>` : `<div class="strip-empty" style="display:block">해당 ${_date?'날짜':'태그'}의 트렌드가 없어요. <a href="today" style="color:var(--accent)">전체 보기</a></div>`);
       document.title = `${head} — 한끗`;
     }
     const wrap = document.querySelector('#featured').closest('.wrap');  // 본문 wrap (헤더 .wrap 아님)
@@ -169,7 +169,7 @@
       <a class="more" href="${href(f.id)}">전체 분석 읽기 →</a>
     </div>`;
 
-  // 홈은 짧은 미리보기만 노출하고 나머지는 더보기 → 전체 목록(list.html)
+  // 홈은 짧은 미리보기만 노출하고 나머지는 더보기 → 전체 목록(list)
   const HOME_AD_MAX = 5;      // 광고 분석 목록
   const HOME_TREND_MAX = 10;  // 트렌드 피드
   const HOME_RANK_MAX = 10;   // 지금 뜨는 한끗(순번 목록)
@@ -180,7 +180,7 @@
   H.q('#indexList').innerHTML = analyses.slice(0, HOME_AD_MAX).map(H.feedRowHTML).join('');
   const adMore = H.q('#adMore');
   if(analyses.length > HOME_AD_MAX){
-    adMore.innerHTML = `<a class="btn more-btn" href="list.html?type=ad">광고 분석 전체보기 <b>+${analyses.length-HOME_AD_MAX}</b></a>`;
+    adMore.innerHTML = `<a class="btn more-btn" href="list?type=ad">광고 분석 전체보기 <b>+${analyses.length-HOME_AD_MAX}</b></a>`;
     adMore.hidden = false;
   }
 
@@ -205,7 +205,7 @@
     if(list.length > HOME_TREND_MAX){
       const rest = list.length - HOME_TREND_MAX;
       const q = activeCat==='전체' ? '' : `&cat=${encodeURIComponent(activeCat)}`;
-      more.innerHTML = `<a class="btn more-btn" href="list.html?type=trend${q}">트렌드 전체보기 <b>+${rest}</b></a>`;
+      more.innerHTML = `<a class="btn more-btn" href="list?type=trend${q}">트렌드 전체보기 <b>+${rest}</b></a>`;
       more.hidden = false;
     } else {
       more.innerHTML = ''; more.hidden = true;

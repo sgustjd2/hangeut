@@ -87,7 +87,7 @@
     </div>
     </div>
     </div>
-    <footer class="site"><a class="fwm footer-brand" href="index.html" aria-label="한끗 소개 첫 화면">한<b>끗</b></a><div class="footer-copy">AZ와 MZ는 한 끗 차이 · 트렌드 번역소<br><a href="privacy.html">개인정보 처리방침</a></div></footer>
+    <footer class="site"><a class="fwm footer-brand" href="/" aria-label="한끗 소개 첫 화면">한<b>끗</b></a><div class="footer-copy">AZ와 MZ는 한 끗 차이 · 트렌드 번역소<br><a href="privacy">개인정보 처리방침</a></div></footer>
   </main>
 
 <script src="assets/metrics-config.js?v=sb1-20261207"></script>
@@ -107,7 +107,7 @@
 
   if (!S.enabled) {
     $('#account').classList.remove('acc-me');   // 준비 중 화면은 예전처럼 가운데 한 줄(480px)
-    $('#account').innerHTML = `<div class="empty"><h3>회원 기능을 준비하고 있어요</h3><p>곧 댓글과 좋아요를 남길 수 있게 열 예정이에요.</p><a class="btn primary" href="today.html">오늘의 한끗 보기</a></div>`;
+    $('#account').innerHTML = `<div class="empty"><h3>회원 기능을 준비하고 있어요</h3><p>곧 댓글과 좋아요를 남길 수 있게 열 예정이에요.</p><a class="btn primary" href="today">오늘의 한끗 보기</a></div>`;
   } else {
     /* ---------- 프로필 ---------- */
     const paintProfile = (p) => {
@@ -146,14 +146,14 @@
           ${r.is_hidden ? '<span class="cmt-hidden-note">신고가 모여 다른 사람에게는 가려진 댓글이에요.</span>' : ''}
           <span class="me-row-b">${H.esc(r.body)}</span>
           <span class="me-row-m"><time datetime="${H.esc(r.created_at)}">${H.esc(S.fmtTime(r.created_at))}</time></span>`;
-        return t ? `<a class="me-row" href="/trend/${encodeURIComponent(r.trend_id)}.html#c-${Number(r.id)}">${inner}</a>`
+        return t ? `<a class="me-row" href="/trend/${encodeURIComponent(r.trend_id)}#c-${Number(r.id)}">${inner}</a>`
           : `<div class="me-row is-gone">${inner}</div>`;
       },
       requests: (r) => {
         const [label, cls] = STATUS[r.status] || STATUS.open;
-        // 링크는 http(s) 만 그린다(DB 도 같은 규칙). 사용자 글이므로 ugc nofollow — request.html 과 같은 마크업
+        // 링크는 http(s) 만 그린다(DB 도 같은 규칙). 사용자 글이므로 ugc nofollow — request 과 같은 마크업
         const link = /^https?:\/\//i.test(r.link || '') ? `<a class="req-link" href="${H.esc(r.link)}" target="_blank" rel="ugc nofollow noopener noreferrer">${H.esc(r.link)}</a>` : '';
-        const done = r.status === 'done' && r.trend_id ? `<a class="req-go" href="/trend/${encodeURIComponent(r.trend_id)}.html">분석 보러 가기</a>` : '';
+        const done = r.status === 'done' && r.trend_id ? `<a class="req-go" href="/trend/${encodeURIComponent(r.trend_id)}">분석 보러 가기</a>` : '';
         const act = r.status === 'open' ? '<button class="cmt-act req-del" type="button">삭제</button>' : '';
         return `<li class="cmt req-item${r.is_hidden ? ' is-hidden' : ''}" data-id="${Number(r.id)}">
           <div class="cmt-head"><span class="req-kind">${KIND[r.kind] || ''}</span><span class="req-status ${cls}">${label}</span>${act}</div>
@@ -167,7 +167,7 @@
     const EMPTY = {
       likes: () => empty('아직 좋아요한 트렌드가 없어요.', '분석 글에서 좋아요를 누르면 여기 모여요.'),
       comments: () => empty('아직 남긴 댓글이 없어요.', '직접 가 봤거나 써 본 경험을 나눠 주세요.'),
-      requests: () => empty('아직 남긴 요청이 없어요.', '한끗에 없는 트렌드나 가게를 알려 주세요.', '<a class="btn" href="request.html">분석 요청하기</a>')
+      requests: () => empty('아직 남긴 요청이 없어요.', '한끗에 없는 트렌드나 가게를 알려 주세요.', '<a class="btn" href="request">분석 요청하기</a>')
     };
     const FETCH = { likes: (p) => S.myLikes(p), comments: (p) => S.myComments(p), requests: (p) => S.myRequests(p) };
 
@@ -249,11 +249,11 @@
       if (n.kind === 'reply') {
         head = `<b>${H.esc((n.actor && n.actor.nickname) || '누군가')}</b>님이 내 댓글에 답글을 남겼어요`;
         body = (n.reply && n.reply.body) || '';
-        href = t ? `/trend/${encodeURIComponent(n.trend_id)}.html#c-${Number(n.comment_id)}` : '';
+        href = t ? `/trend/${encodeURIComponent(n.trend_id)}#c-${Number(n.comment_id)}` : '';
       } else {
         head = { picked: '분석 요청을 검토하기 시작했어요', done: '요청한 분석이 올라왔어요', declined: '요청한 분석이 어려워요' }[n.status] || '분석 요청 소식';
         body = [title ? `「${title}」` : '', n.status === 'declined' && n.req && n.req.answer ? n.req.answer : ''].filter(Boolean).join(' — ');
-        href = n.status === 'done' && t ? `/trend/${encodeURIComponent(n.trend_id)}.html` : '#requests';
+        href = n.status === 'done' && t ? `/trend/${encodeURIComponent(n.trend_id)}` : '#requests';
       }
       const inner = `<span class="me-row-t me-alert-t">${n.read_at ? '' : '<span class="me-alert-dot" aria-label="새 알림"></span>'}${head}</span>
         ${body ? `<span class="me-row-b">${H.esc(body)}</span>` : ''}
@@ -289,7 +289,7 @@
     const fromHash = location.hash.slice(1);
     if (TABS.includes(fromHash)) cur = fromHash;
     S.ready().then(async () => {
-      if (!S.user) { location.replace('/login.html?next=me.html'); return; }
+      if (!S.user) { location.replace('/login?next=me'); return; }
       // 아이디 계정은 메일 주소 대신 아이디를 보여 준다(@hangeut.local 은 메일이 가지 않는 내부 주소)
       const loginId = S.loginIdOf(S.user);
       $('#meEmail').textContent = loginId ? '아이디 ' + loginId : (S.user.email || '');
@@ -321,10 +321,10 @@
       } catch (x) { err.textContent = S.msg(x); }
       btn.disabled = false;
     });
-    $('#logout').onclick = async () => { try { await S.signOut(); } catch (e) {} S.flash('로그아웃했어요'); location.replace('/today.html'); };
+    $('#logout').onclick = async () => { try { await S.signOut(); } catch (e) {} S.flash('로그아웃했어요'); location.replace('/today'); };
     $('#withdraw').onclick = async () => {
       if (!await S.ask({ title: '정말 탈퇴할까요?', body: '계정과 내가 남긴 좋아요·댓글·분석 요청·신고 기록이 바로 지워지고 되돌릴 수 없어요.', ok: '탈퇴', danger: true })) return;
-      try { await S.deleteAccount(); S.flash('탈퇴했어요. 그동안 고마웠어요.'); location.replace('/today.html'); }
+      try { await S.deleteAccount(); S.flash('탈퇴했어요. 그동안 고마웠어요.'); location.replace('/today'); }
       catch (e) { notice(S.msg(e), 'bad'); }
     };
   }

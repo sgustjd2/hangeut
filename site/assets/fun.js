@@ -40,9 +40,9 @@
   };
 
   function hero() {
-    var page = location.pathname.split('/').pop() || 'index.html';
-    var key = page === 'today.html' ? 'home'
-      : page === 'list.html' ? (new URLSearchParams(location.search).get('type') === 'ad' ? 'ad' : 'trend') : null;
+    var page = location.pathname.split('/').pop() || 'index';
+    var key = page === 'today' ? 'home'
+      : page === 'list' ? (new URLSearchParams(location.search).get('type') === 'ad' ? 'ad' : 'trend') : null;
     var lead = key && d.querySelector('main .lead');
     if (!lead || lead.querySelector('.fx-hero')) return;
     lead.classList.add('has-fx');
